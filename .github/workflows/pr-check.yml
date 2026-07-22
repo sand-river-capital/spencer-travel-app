@@ -1,0 +1,40 @@
+name: PR check
+
+# Deliberately minimal. This is a two-file app with a single author, so there is
+# no always-on review-bot panel here -- just the cheapest check that would have
+# caught the v55 regression, where /rsvp and /chat did not exist, fetch() did
+# not throw on the resulting 404, and the UI reported success anyway.
+#
+# Runs offline: dummy env vars, Flask test client, no Azure calls, no secrets.
+
+on:
+  pull_request:
+    branches: [baseline]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'   # matches the Dockerfile base image
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Syntax check
+        run: python -m py_compile app.py
+
+      - name: Smoke test (routes, headers, auth, validation)
+        run: python tests/smoke_test.py
