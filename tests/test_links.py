@@ -270,11 +270,64 @@ def run():
     check("migrate_links.py contains no raw http(s):// literal",
           "http://" not in src and "https://" not in src)
 
+    # ------------------------------------------- media path guard (pure, structural)
+    print("\nsafe_media_blob_path: fail-closed containment under media/")
+    failures.extend(_media_path_guard_checks())
+
     # ------------------------------------------------- media route + traversal
     print("\n/api/media serves blobs under media/ and rejects traversal")
     failures.extend(_media_route_checks())
 
     return failures
+
+
+def _media_path_guard_checks():
+    """Unit-test the pure traversal guard directly (no HTTP, no blob).
+
+    Every escaping input must resolve to None; every legitimate id must resolve
+    to a path genuinely under media/. This is the structural contract Sonar's
+    S2083 taint check cares about: a request path is proven contained BEFORE it
+    is used to build a blob path. Weaken safe_media_blob_path (e.g. drop the
+    commonpath check, or replace it with a startswith prefix test) and the
+    escaping cases below flip to a non-None blob path and these checks fail --
+    which is the point of a security test.
+    """
+    import app as appmod
+    guard = appmod.safe_media_blob_path
+    root = appmod.MEDIA_BLOB_ROOT + "/"
+    local_fail, check = _make_harness()
+
+    # Legitimate ids resolve to a path under media/.
+    for good in ("hotels/w.jpg", "verbier/hero.jpg", "a.png", "a/b/c/d.webp"):
+        resolved = guard(good)
+        check(f"guard accepts {good!r} under media/",
+              resolved is not None and resolved.startswith(root)
+              and appmod.posixpath.commonpath((appmod.MEDIA_BLOB_ROOT, resolved))
+              == appmod.MEDIA_BLOB_ROOT,
+              resolved)
+
+    # Escaping / malformed ids all resolve to None. The %2f/%2e cases are the
+    # DECODED forms Werkzeug hands the view after URL-decoding an encoded
+    # "..%2f..%2f" or "%2e%2e/" traversal -- i.e. the guard must fail closed on
+    # exactly what a double-encoded attack becomes once it reaches Python.
+    for bad in (
+        "../secrets.json",            # classic parent escape
+        "../../secrets.json",         # decoded "..%2f..%2fsecrets.json"
+        "hotels/../../etc/passwd",    # escape after a legit-looking segment
+        "a/../../../b",               # multi-level escape
+        "media/../../evil",          # re-enters the root name, then still escapes
+        "/etc/passwd",                # absolute path
+        "hotels\\w.jpg",             # backslash (Windows-style traversal)
+        "a b.jpg",                    # whitespace
+        "star*.jpg",                 # wildcard
+        "a\x00.jpg",                 # embedded null byte
+        "....//secrets",             # empty-segment / dot-collapse trick
+        "",                           # empty
+        None,                         # non-string
+    ):
+        check(f"guard rejects {bad!r}", guard(bad) is None, guard(bad))
+
+    return local_fail
 
 
 def _first_item(trips, json_path):
