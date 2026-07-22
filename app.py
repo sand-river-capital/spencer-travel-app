@@ -1,7 +1,19 @@
 #!/usr/bin/env python3
-"""Spencer Travel App Backend - v57 - security fixes + ops hardening.
+"""Spencer Travel App Backend - final hardening pass on top of v57.
 
-Changes vs v56:
+Changes vs v57:
+- Guest redaction inverted from a denylist to an allowlist
+  (_PUBLIC_GUEST_FIELDS). A new field on a guest record is now private by
+  default instead of public by default, and rsvp() redacts its own response too.
+- /api/scores upstream latency is bounded per REQUEST, not per call. The old
+  per-call tuple plus failure short-circuit left the success path (resort query
+  succeeds, snow query stalls) paying two full cycles, so the documented bound
+  was not universal. See _UpstreamBudget.
+- APP_VERSION no longer falls back to a stale hardcoded "v56"; a missing env var
+  now reports "dev" rather than confidently naming the wrong build.
+- tests/integration_rsvp.py: opt-in live RSVP round-trip, excluded from CI.
+
+Changes in v57 vs v56:
 - POST /rsvp no longer echoes the full guest list. It was unauthenticated, so
   any anonymous caller could POST a throwaway name and harvest every guest's
   email. It now returns only the caller's own entry. Public trip payloads have
@@ -37,6 +49,7 @@ Changes in v56 vs v55:
 import os
 import json
 import hmac
+import time
 import secrets
 import logging
 import requests
@@ -75,7 +88,11 @@ app.config.update(
     MAX_CONTENT_LENGTH=256 * 1024,  # cap request bodies at 256 KB
 )
 
-APP_VERSION = os.environ.get("APP_VERSION", "v56")
+# No hardcoded version fallback. The default used to be a literal "v56", which
+# meant /health cheerfully reported v56 for any build whose APP_VERSION env var
+# was missing -- a wrong answer is worse than no answer when you are trying to
+# work out which image is actually live. "dev" is visibly not a release tag.
+APP_VERSION = os.environ.get("APP_VERSION", "dev")
 STORAGE_ACCOUNT = "datalakespencer"
 CONTAINER = "travel"
 
@@ -107,18 +124,32 @@ CHAT_MAX_MESSAGES = 500
 
 # Worst-case bound on the upstream SQL proxy.
 #
-# A single scalar timeout is applied by requests to the connect phase AND the
-# read phase independently, and compute_scores() issues two sequential queries.
-# With the old SYNAPSE_TIMEOUT = 10 that is up to 4 x 10s in theory and 2 x 10s
-# in practice -- which is exactly the ~20.3s cold /api/scores observed in
-# production while ca-sql-proxy is returning 401. Splitting the tuple and
-# short-circuiting after the first failure (see compute_scores) bounds a failing
-# request to a single connect+read cycle: 3.05 + 4.0 = ~7s, comfortably under
-# the 10s the old constant claimed.
+# History: a single scalar SYNAPSE_TIMEOUT = 10 was applied by requests to the
+# connect phase AND the read phase independently, and compute_scores() issues
+# two sequential queries -- which is exactly the ~20.3s cold /api/scores seen in
+# production while ca-sql-proxy returns 401.
+#
+# Per-call timeouts alone do not fix that. Skipping the second query once the
+# first has failed bounds the FAILURE path, but the success path (resort query
+# returns rows, snow query then stalls) still pays two full cycles, so a
+# per-call constant can only ever describe one call, not one request.
+#
+# So the budget is per REQUEST: _UpstreamBudget is created once in
+# compute_scores() and every upstream call draws down the same wall clock. Each
+# call's (connect, read) pair is clamped so connect + read never exceeds what is
+# left, which makes SYNAPSE_TOTAL_BUDGET a true ceiling on time spent upstream
+# regardless of how many queries run or which of them fails.
+#
+# Honest limit: this bounds connect stalls and silent reads -- the observed
+# failure mode. It does NOT bound a server that trickles bytes slowly forever,
+# because requests' read timeout is between-reads, not total. Bounding that
+# needs a streaming read loop, which is not worth it here.
 SYNAPSE_CONNECT_TIMEOUT = 3.05   # 3s + a hair, so it lands between TCP retransmits
 SYNAPSE_READ_TIMEOUT = 4.0
+SYNAPSE_TOTAL_BUDGET = 8.0       # every upstream call in one request, combined
+SYNAPSE_MIN_CALL = 0.5           # below this, skip the call rather than issue it
 SYNAPSE_TIMEOUT = (SYNAPSE_CONNECT_TIMEOUT, SYNAPSE_READ_TIMEOUT)
-SYNAPSE_MAX_WORST_CASE = SYNAPSE_CONNECT_TIMEOUT + SYNAPSE_READ_TIMEOUT
+SYNAPSE_MAX_WORST_CASE = SYNAPSE_TOTAL_BUDGET
 
 # Number of ETag-conflict retries before a blob write gives up and fails cleanly.
 BLOB_WRITE_RETRIES = 4
@@ -238,20 +269,28 @@ def _update_json_atomic(container, path, mutate, default_factory=list,
     raise ConcurrentUpdateError(path)
 
 
-# Fields never returned on an unauthenticated path. The guest list itself is
-# public by design (the RSVP tab renders names, flights and status), but contact
-# details are not, and the frontend never reads them.
-_PRIVATE_GUEST_FIELDS = ("email", "phone")
+# The only guest fields an unauthenticated caller ever sees. This is an
+# ALLOWLIST, not a denylist: a denylist of ("email", "phone") was correct for
+# today's schema but made every future field public by default, so adding
+# `passport` or `notes` to a guest record would silently publish it. Fail-safe
+# means a new field is private until someone deliberately lists it here.
+#
+# Each entry below is rendered by static/index.html and would break the RSVP tab
+# if dropped -- id and name (guest-row key and label), initials (avatar), flight
+# (subtitle), status (pill, plus the confirmed/pending counters). rsvp_at is not
+# rendered; it is kept because it is non-identifying and callers reasonably
+# expect their own timestamp back. Admin routes bypass this entirely.
+_PUBLIC_GUEST_FIELDS = ("id", "name", "initials", "flight", "status", "rsvp_at")
 
 
 def _redact_guest(guest):
     if not isinstance(guest, dict):
         return guest
-    return {k: v for k, v in guest.items() if k not in _PRIVATE_GUEST_FIELDS}
+    return {k: v for k, v in guest.items() if k in _PUBLIC_GUEST_FIELDS}
 
 
 def _redact_guests(guests):
-    """Strip contact PII from whichever shape the guest list arrives in.
+    """Reduce guests to _PUBLIC_GUEST_FIELDS, whatever shape they arrive in.
 
     Trip configs store guests either as a bare list or as {"default_list": [...]}
     / {"list": [...]} -- the frontend accepts all three, so all three are handled
@@ -275,6 +314,12 @@ def _busy(path):
     """Clean, non-leaky failure when optimistic concurrency gives up."""
     logger.warning("gave up updating %s after %d attempts", path, BLOB_WRITE_RETRIES)
     return jsonify({"error": "Busy, please try again"}), 503
+
+
+def _unknown_trip():
+    """Single source of truth for the registry-miss response, so the four routes
+    that gate on trip_id cannot drift apart in wording or status code."""
+    return jsonify({"error": "Unknown trip"}), 404
 
 
 def flatten_trip_config(raw_config):
@@ -308,12 +353,54 @@ _synapse_session = requests.Session()
 _synapse_session.mount("https://", requests.adapters.HTTPAdapter(max_retries=0))
 
 
-def query_synapse(sql):
+class _UpstreamBudget:
+    """One wall-clock budget shared by every upstream call in a single request.
+
+    Created once per compute_scores() call. Each query draws down the same
+    clock, so the ceiling is on the request, not on any individual call.
+    """
+
+    def __init__(self, seconds=SYNAPSE_TOTAL_BUDGET):
+        self._deadline = time.monotonic() + seconds
+
+    def remaining(self):
+        return self._deadline - time.monotonic()
+
+    def timeout(self):
+        """(connect, read) for the next call, or None when the budget is spent.
+
+        connect + read is clamped to what is left rather than each being clamped
+        independently: requests applies the two phases separately, so clamping
+        them separately would still allow 2 x remaining in the worst case.
+        """
+        left = self.remaining()
+        if left < SYNAPSE_MIN_CALL:
+            # Too little left to be worth a round trip; a 50ms connect timeout
+            # only buys a guaranteed failure a few milliseconds sooner.
+            return None
+        # Connect takes at most half of what is left, so there is always room for
+        # a read and connect + read <= left holds by construction. With a fresh
+        # budget both terms sit at their full per-call values.
+        connect = min(SYNAPSE_CONNECT_TIMEOUT, left / 2)
+        read = min(SYNAPSE_READ_TIMEOUT, left - connect)
+        return (connect, read)
+
+
+def query_synapse(sql, budget=None):
+    """Run one query against the SQL proxy.
+
+    `budget` is the per-request deadline. It is optional so the function stays
+    usable standalone, but compute_scores() always passes one.
+    """
+    timeout = budget.timeout() if budget is not None else SYNAPSE_TIMEOUT
+    if timeout is None:
+        logger.warning("synapse query skipped: request budget exhausted")
+        return {"error": "upstream budget exhausted"}
     try:
         resp = _synapse_session.post(
             SQL_PROXY_URL,
             headers={"Content-Type": "application/json", "X-API-Key": SQL_PROXY_KEY},
-            json={"sql": sql}, timeout=SYNAPSE_TIMEOUT,
+            json={"sql": sql}, timeout=timeout,
         )
         if resp.status_code != 200:
             # ca-sql-proxy currently answers 401 (see README, known open item).
@@ -374,21 +461,25 @@ def parse_open_meteo(data, resort_id):
     }
 
 
-def compute_scores():
+def compute_scores(budget=None):
+    # One budget for the whole computation, so the two queries below cannot
+    # between them outlast SYNAPSE_TOTAL_BUDGET no matter which of them stalls.
+    if budget is None:
+        budget = _UpstreamBudget()
     resort_sql = ("SELECT resort_id, resort_name, resort_type, country, apres_score, vertical_m, "
                   "pistes_km, expert_pct, transfer_mins, latitude, longitude, primary_gateway_apt "
                   "FROM meridian.travel.dim_resort")
-    resort_data = query_synapse(resort_sql)
+    resort_data = query_synapse(resort_sql, budget)
     snow_sql = ("SELECT resort_id, AVG(snowfall_cm) as avg_daily_snowfall, "
                 "SUM(snowfall_cm) / NULLIF(COUNT(DISTINCT year), 0) as avg_march_total "
                 "FROM meridian.travel.fact_weather_march_historical GROUP BY resort_id")
     if "rows" in resort_data:
-        snow_data = query_synapse(snow_sql)
+        snow_data = query_synapse(snow_sql, budget)
     else:
         # Short-circuit: without resort rows the loop below produces {} no matter
-        # what the snow query returns, so a second full timeout cycle buys
-        # nothing but latency. This is the doubling behind the 20.3s cold call.
-        # Success is unaffected -- when resort_data has rows, both queries run.
+        # what the snow query returns, so a second timeout cycle buys nothing but
+        # latency. This is the doubling behind the 20.3s cold call. Success is
+        # unaffected -- when resort_data has rows, both queries run.
         logger.warning("skipping snow query: resort query returned no rows")
         snow_data = {"error": "skipped: upstream unavailable"}
     snow_lookup = {}
@@ -626,7 +717,7 @@ def rsvp(trip_id):
     try:
         container = get_blob_client()
         if not _trip_exists(container, trip_id):
-            return jsonify({"error": "Unknown trip"}), 404
+            return _unknown_trip()
 
         initials = "".join(p[0] for p in name.split()[:2]).upper() or name[:2].upper()
         ts = datetime.now(timezone.utc).isoformat()
@@ -659,7 +750,12 @@ def rsvp(trip_id):
         # from an empty one, because apply_rsvp seeds from config.json in that case.
         entry = _update_json_atomic(container, f"guests/{trip_id}.json", apply_rsvp,
                                     default_factory=lambda: None)
-        return jsonify({"success": True, "guest": entry})
+        # Redacted like any other unauthenticated response. The caller only gets
+        # their own record back, and they just supplied its contents, but running
+        # it through the same allowlist means a future guest field cannot leak
+        # here either -- the fail-safe rule has to hold on every public path or
+        # it is not a rule.
+        return jsonify({"success": True, "guest": _redact_guest(entry)})
     except ConcurrentUpdateError:
         return _busy(f"guests/{trip_id}.json")
     except Exception as e:
@@ -681,7 +777,7 @@ def chat(trip_id):
         # caller could POST to any trip_id at all and create unbounded
         # chat/<random>.json blobs -- storage and cost exhaustion.
         if not _trip_exists(container, trip_id):
-            return jsonify({"error": "Unknown trip"}), 404
+            return _unknown_trip()
 
         if request.method == "GET":
             messages = _load_json(container, path, default=[])
@@ -768,7 +864,7 @@ def admin_list_guests(trip_id):
     try:
         container = get_blob_client()
         if not _trip_exists(container, trip_id):
-            return jsonify({"error": "Unknown trip"}), 404
+            return _unknown_trip()
         config = flatten_trip_config(
             _load_json(container, f"trips/{trip_id}/config.json", default={}) or {})
         _apply_live_guests(container, trip_id, config, redact=False)
@@ -790,7 +886,7 @@ def admin_delete_guest(trip_id, guest_id):
     try:
         container = get_blob_client()
         if not _trip_exists(container, trip_id):
-            return jsonify({"error": "Unknown trip"}), 404
+            return _unknown_trip()
 
         def drop_guest(guests):
             if not isinstance(guests, list):
