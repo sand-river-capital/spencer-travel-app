@@ -1,0 +1,2119 @@
+{
+  "_generated": "2026-07-22",
+  "_source": "GET /api/trips on ca-spencer-travel (ski-trip-api:v58)",
+  "_method": "curl -L --max-time 20 with desktop UA, from ca-shell-execute egress",
+  "_note": "DNS negative-control passed (google.com resolves); DEAD_DOMAIN entries are genuine NXDOMAIN.",
+  "totals": {
+    "DEAD_DOMAIN": 14,
+    "LIKELY_ANTIBOT": 8,
+    "DEAD_PATH": 30,
+    "SERVER_ERROR": 1,
+    "OK": 90
+  },
+  "urls": [
+    {
+      "url": "https://lesviellesluges.com/",
+      "http_status": "000",
+      "classification": "DEAD_DOMAIN",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Les Vieilles Luges",
+          "path": "trips[2].restaurants[3].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.atelier-edmond.com/en/",
+      "http_status": "000",
+      "classification": "DEAD_DOMAIN",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "L\u2019Atelier d\u2019Edmond",
+          "path": "trips[7].restaurants[0].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.arlberghospiz.at/en/restaurants/hospiz-alm/",
+      "http_status": "000",
+      "classification": "DEAD_DOMAIN",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Hospiz Alm (Arlberg Hospiz)",
+          "path": "trips[6].restaurants[0].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.cordeealpes.ch/",
+      "http_status": "000",
+      "classification": "DEAD_DOMAIN",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Cord\u00e9e des Alpes",
+          "path": "trips[0].hotels[2].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.feracheval-verbier.ch/",
+      "http_status": "000",
+      "classification": "DEAD_DOMAIN",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Fer \u00e0 Cheval",
+          "path": "trips[0].restaurants[3].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.grandtirolia.com/en/",
+      "http_status": "000",
+      "classification": "DEAD_DOMAIN",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Grand Tirolia",
+          "path": "trips[4].hotels[2].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.lacabanedespraz.com/",
+      "http_status": "000",
+      "classification": "DEAD_DOMAIN",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "La Cabane des Praz",
+          "path": "trips[2].restaurants[2].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.lafruitiere-valdisere.com/",
+      "http_status": "000",
+      "classification": "DEAD_DOMAIN",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "La Fruiti\u00e8re",
+          "path": "trips[7].restaurants[2].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.lamarlenaz.ch/",
+      "http_status": "000",
+      "classification": "DEAD_DOMAIN",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "La Marl\u00e9naz",
+          "path": "trips[0].restaurants[2].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.lecoindesamis.com/",
+      "http_status": "000",
+      "classification": "DEAD_DOMAIN",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Le Coin des Amis",
+          "path": "trips[7].restaurants[4].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.lecarrefour-verbier.ch/",
+      "http_status": "000",
+      "classification": "DEAD_DOMAIN",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Le Carrefour",
+          "path": "trips[0].restaurants[1].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.lerefugedesolaise.com/en/",
+      "http_status": "000",
+      "classification": "DEAD_DOMAIN",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Le Refuge de Solaise",
+          "path": "trips[7].hotels[1].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.ssc.com.fj/",
+      "http_status": "000",
+      "classification": "DEAD_DOMAIN",
+      "occurrences": 2,
+      "locations": [
+        {
+          "context": "Fiji",
+          "path": "trips[13].transportation.ground_transport.airport_to_hotel.options[0].booking_url"
+        },
+        {
+          "context": "Fiji",
+          "path": "trips[13].transportation.ground_transport.hotel_to_airport.options[0].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.united.com/en/us/flights/newark-ewr/geneva-gva",
+      "http_status": "000",
+      "classification": "DEAD_DOMAIN",
+      "occurrences": 5,
+      "locations": [
+        {
+          "context": "Verbier",
+          "path": "trips[0].flights.options[1].booking_url"
+        },
+        {
+          "context": "Chamonix",
+          "path": "trips[2].flights.options[1].booking_url"
+        },
+        {
+          "context": "Courchevel 1850",
+          "path": "trips[3].flights.options[1].booking_url"
+        },
+        {
+          "context": "Val d'Is\u00e8re",
+          "path": "trips[7].flights.options[1].booking_url"
+        },
+        {
+          "context": "Zermatt",
+          "path": "trips[8].flights.options[1].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.austrian.com/",
+      "http_status": "403",
+      "classification": "LIKELY_ANTIBOT",
+      "occurrences": 4,
+      "locations": [
+        {
+          "context": "Alta Badia",
+          "path": "trips[1].flights.options[0].booking_url"
+        },
+        {
+          "context": "Kitzb\u00fchel",
+          "path": "trips[4].flights.options[1].booking_url"
+        },
+        {
+          "context": "Lech am Arlberg",
+          "path": "trips[5].flights.options[1].booking_url"
+        },
+        {
+          "context": "St. Anton",
+          "path": "trips[6].flights.options[1].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.chevalblanc.com/en/maison/courchevel/restaurant/le-1947/",
+      "http_status": "403",
+      "classification": "LIKELY_ANTIBOT",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Le 1947 (Cheval Blanc)",
+          "path": "trips[3].restaurants[0].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.lufthansa.com/",
+      "http_status": "403",
+      "classification": "LIKELY_ANTIBOT",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Kitzb\u00fchel",
+          "path": "trips[4].flights.options[0].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.marriott.com/en-us/hotels/gvawh-w-verbier/overview/",
+      "http_status": "403",
+      "classification": "LIKELY_ANTIBOT",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "W Verbier",
+          "path": "trips[0].hotels[0].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.swiss.com/us/en/flights/new-york-jfk/geneva-gva",
+      "http_status": "403",
+      "classification": "LIKELY_ANTIBOT",
+      "occurrences": 5,
+      "locations": [
+        {
+          "context": "Verbier",
+          "path": "trips[0].flights.options[0].booking_url"
+        },
+        {
+          "context": "Chamonix",
+          "path": "trips[2].flights.options[0].booking_url"
+        },
+        {
+          "context": "Courchevel 1850",
+          "path": "trips[3].flights.options[0].booking_url"
+        },
+        {
+          "context": "Val d'Is\u00e8re",
+          "path": "trips[7].flights.options[0].booking_url"
+        },
+        {
+          "context": "Zermatt",
+          "path": "trips[8].flights.options[0].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.swiss.com/us/en/flights/new-york-jfk/zurich-zrh",
+      "http_status": "403",
+      "classification": "LIKELY_ANTIBOT",
+      "occurrences": 2,
+      "locations": [
+        {
+          "context": "Lech am Arlberg",
+          "path": "trips[5].flights.options[0].booking_url"
+        },
+        {
+          "context": "St. Anton",
+          "path": "trips[6].flights.options[0].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.thefork.com/restaurant/la-table-d-adrien-r747237",
+      "http_status": "403",
+      "classification": "LIKELY_ANTIBOT",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "La Table d'Adrien",
+          "path": "trips[0].restaurants[4].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1522926193341-e9ffd686c60c?w=1200&q=85&fit=crop",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Chamonix",
+          "path": "trips[2].intro.photos[0].src"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1529982048942-977b6f3ecd90?w=1400&q=85&fit=crop",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 3,
+      "locations": [
+        {
+          "context": "Zermatt",
+          "path": "trips[8].hero.photo"
+        },
+        {
+          "context": "Zermatt",
+          "path": "trips[8].intro.cinematic.photo"
+        },
+        {
+          "context": "Zermatt",
+          "path": "trips[8].intro.photos[0].src"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1548777308-b7aa2f7ebd6a?w=1200&q=85&fit=crop",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 4,
+      "locations": [
+        {
+          "context": "Verbier",
+          "path": "trips[0].intro.photos[3].src"
+        },
+        {
+          "context": "Chamonix",
+          "path": "trips[2].intro.photos[2].src"
+        },
+        {
+          "context": "St. Anton",
+          "path": "trips[6].intro.photos[3].src"
+        },
+        {
+          "context": "Val d'Is\u00e8re",
+          "path": "trips[7].intro.photos[3].src"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1522926193341-e9ffd686c60c?w=1400&q=85&fit=crop",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 2,
+      "locations": [
+        {
+          "context": "Chamonix",
+          "path": "trips[2].hero.photo"
+        },
+        {
+          "context": "Chamonix",
+          "path": "trips[2].intro.cinematic.photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1565992441121-4367fe2034ff?w=1200&q=85&fit=crop",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 8,
+      "locations": [
+        {
+          "context": "Verbier",
+          "path": "trips[0].intro.photos[5].src"
+        },
+        {
+          "context": "Alta Badia",
+          "path": "trips[1].intro.photos[5].src"
+        },
+        {
+          "context": "Chamonix",
+          "path": "trips[2].intro.photos[5].src"
+        },
+        {
+          "context": "Courchevel 1850",
+          "path": "trips[3].intro.photos[5].src"
+        },
+        {
+          "context": "Lech am Arlberg",
+          "path": "trips[5].intro.photos[5].src"
+        },
+        {
+          "context": "St. Anton",
+          "path": "trips[6].intro.photos[5].src"
+        },
+        {
+          "context": "Val d'Is\u00e8re",
+          "path": "trips[7].intro.photos[5].src"
+        },
+        {
+          "context": "Zermatt",
+          "path": "trips[8].intro.photos[5].src"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1568548634530-d4de49e68029?w=1400&q=85&fit=crop",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Bora Bora",
+          "path": "trips[10].intro.cinematic.photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1610127091231-0090700e4835?w=1200&q=85&fit=crop",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Courchevel 1850",
+          "path": "trips[3].intro.photos[0].src"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1610127091231-0090700e4835?w=1400&q=85&fit=crop",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 2,
+      "locations": [
+        {
+          "context": "Courchevel 1850",
+          "path": "trips[3].hero.photo"
+        },
+        {
+          "context": "Courchevel 1850",
+          "path": "trips[3].intro.cinematic.photo"
+        }
+      ]
+    },
+    {
+      "url": "https://www.altabadia.org/en/a-taste-for-skiing/",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "A Taste for Skiing (Gourmet Ski Safari)",
+          "path": "trips[1].restaurants[3].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.backstagehotel.ch/en/after-seven",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "After Seven",
+          "path": "trips[8].restaurants[0].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.adlerkitz.at/en/restaurant-neuwirt/",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Neuwirt",
+          "path": "trips[4].restaurants[2].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.findlerhof.ch/en/",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Findlerhof",
+          "path": "trips[8].restaurants[4].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.ciasasalares.it/en/la-siriola/",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "La Siriola (Ciasa Salares)",
+          "path": "trips[1].restaurants[1].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.hotel-la-sivoliere.com/en/restaurant/",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Le 1920 (La Sivoli\u00e8re)",
+          "path": "trips[3].restaurants[6].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.hotelmontblancchamonix.com/en/restaurant/",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Le Matafan",
+          "path": "trips[2].restaurants[1].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.chezvrony.ch/en/",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Chez Vrony",
+          "path": "trips[8].restaurants[5].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.hotellaperla.it/en/",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Hotel La Perla",
+          "path": "trips[1].hotels[0].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.hotellaperla.it/en/dining/lmurin/",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "L\u2019Murin (La Perla)",
+          "path": "trips[1].restaurants[5].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.lafoliedouce.com/en/val-d-isere/",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "La Folie Douce",
+          "path": "trips[7].restaurants[3].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.lesgrandesalpes.com/en/restaurant/",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Sylvestre Wahid",
+          "path": "trips[3].restaurants[5].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.hotellesbarmes.com/en/restaurants/",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "La Table de l\u2019Ours",
+          "path": "trips[7].restaurants[1].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.raffl.com/en/antoner-hof/",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Raffl\u2019s St. Antoner Hof",
+          "path": "trips[6].hotels[0].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.raffl.com/en/antoner-hof/restaurants/",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Raffl Stube",
+          "path": "trips[6].restaurants[1].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.hameaualbert.fr/en/maison-carrier/",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "La Maison Carrier",
+          "path": "trips[2].restaurants[4].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.hameaualbert.fr/en/restaurants/",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Albert 1er",
+          "path": "trips[2].restaurants[0].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.postlech.com/en/restaurants/",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Post Stuben",
+          "path": "trips[5].restaurants[2].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.tennerhof.com/en/",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Hotel Tennerhof (Relais & Ch\u00e2teaux)",
+          "path": "trips[4].hotels[0].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.stantonamarlberg.com/en/restaurants",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Verwallstube",
+          "path": "trips[6].restaurants[2].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.rotewand.com/en/restaurant/",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Rote Wand Living (Fondue)",
+          "path": "trips[5].restaurants[4].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.tannenhof.com/en/",
+      "http_status": "404",
+      "classification": "DEAD_PATH",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Hotel Tannenhof",
+          "path": "trips[6].hotels[2].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.oetkercollection.com/hotels/lapogee-courchevel/",
+      "http_status": "429",
+      "classification": "LIKELY_ANTIBOT",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "L\u2019Apog\u00e9e (Oetker Collection)",
+          "path": "trips[3].hotels[0].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://gillesvarone.ch/en/",
+      "http_status": "500",
+      "classification": "SERVER_ERROR",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Gilles Varone",
+          "path": "trips[0].restaurants[5].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=800&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 2,
+      "locations": [
+        {
+          "context": "Maldives",
+          "path": "trips[9].hotels.gallery[0].photo"
+        },
+        {
+          "context": "Maldives",
+          "path": "trips[9].intro.gallery[2].photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1418985991508-e47386d96a71?w=1200&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Kitzb\u00fchel",
+          "path": "trips[4].intro.photos[5].src"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 9,
+      "locations": [
+        {
+          "context": "Verbier",
+          "path": "trips[0].hero.photo"
+        },
+        {
+          "context": "Verbier",
+          "path": "trips[0].intro.cinematic.photo"
+        },
+        {
+          "context": "Verbier",
+          "path": "trips[0].intro.photos[4].src"
+        },
+        {
+          "context": "Courchevel 1850",
+          "path": "trips[3].intro.photos[4].src"
+        },
+        {
+          "context": "Kitzb\u00fchel",
+          "path": "trips[4].intro.photos[3].src"
+        },
+        {
+          "context": "Lech am Arlberg",
+          "path": "trips[5].intro.photos[4].src"
+        },
+        {
+          "context": "St. Anton",
+          "path": "trips[6].intro.photos[4].src"
+        },
+        {
+          "context": "Val d'Is\u00e8re",
+          "path": "trips[7].intro.photos[4].src"
+        },
+        {
+          "context": "Zermatt",
+          "path": "trips[8].intro.photos[4].src"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Zanzibar",
+          "path": "trips[12].intro.gallery[3].photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?w=1200&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Kitzb\u00fchel",
+          "path": "trips[4].intro.photos[1].src"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1400&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Fiji",
+          "path": "trips[13].intro.cinematic.photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1491555103944-7c647fd857e6?w=1400&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 9,
+      "locations": [
+        {
+          "context": "Verbier",
+          "path": "trips[0].intro.photos[1].src"
+        },
+        {
+          "context": "Alta Badia",
+          "path": "trips[1].intro.photos[3].src"
+        },
+        {
+          "context": "Chamonix",
+          "path": "trips[2].intro.photos[3].src"
+        },
+        {
+          "context": "Courchevel 1850",
+          "path": "trips[3].intro.photos[2].src"
+        },
+        {
+          "context": "Lech am Arlberg",
+          "path": "trips[5].hero.photo"
+        },
+        {
+          "context": "Lech am Arlberg",
+          "path": "trips[5].intro.cinematic.photo"
+        },
+        {
+          "context": "Lech am Arlberg",
+          "path": "trips[5].intro.photos[0].src"
+        },
+        {
+          "context": "St. Anton",
+          "path": "trips[6].intro.photos[2].src"
+        },
+        {
+          "context": "Val d'Is\u00e8re",
+          "path": "trips[7].intro.photos[2].src"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1400&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Zanzibar",
+          "path": "trips[12].intro.cinematic.photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=1400&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Maldives",
+          "path": "trips[9].hero.photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=1400&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Kitzb\u00fchel",
+          "path": "trips[4].intro.cinematic.photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1520443240718-fce21901db79?w=1200&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Kitzb\u00fchel",
+          "path": "trips[4].intro.photos[0].src"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 8,
+      "locations": [
+        {
+          "context": "Bora Bora",
+          "path": "trips[10].hotels.gallery[1].photo"
+        },
+        {
+          "context": "Bora Bora",
+          "path": "trips[10].intro.gallery[2].photo"
+        },
+        {
+          "context": "Seychelles",
+          "path": "trips[11].hotels.gallery[0].photo"
+        },
+        {
+          "context": "Seychelles",
+          "path": "trips[11].intro.gallery[1].photo"
+        },
+        {
+          "context": "Zanzibar",
+          "path": "trips[12].hotels.gallery[0].photo"
+        },
+        {
+          "context": "Zanzibar",
+          "path": "trips[12].intro.gallery[1].photo"
+        },
+        {
+          "context": "Fiji",
+          "path": "trips[13].hotels.gallery[0].photo"
+        },
+        {
+          "context": "Fiji",
+          "path": "trips[13].intro.gallery[2].photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1520763185298-1b434c919102?w=1200&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 8,
+      "locations": [
+        {
+          "context": "Verbier",
+          "path": "trips[0].intro.photos[2].src"
+        },
+        {
+          "context": "Alta Badia",
+          "path": "trips[1].intro.photos[2].src"
+        },
+        {
+          "context": "Chamonix",
+          "path": "trips[2].intro.photos[4].src"
+        },
+        {
+          "context": "Courchevel 1850",
+          "path": "trips[3].intro.photos[3].src"
+        },
+        {
+          "context": "Lech am Arlberg",
+          "path": "trips[5].intro.photos[3].src"
+        },
+        {
+          "context": "St. Anton",
+          "path": "trips[6].intro.photos[1].src"
+        },
+        {
+          "context": "Val d'Is\u00e8re",
+          "path": "trips[7].intro.photos[0].src"
+        },
+        {
+          "context": "Zermatt",
+          "path": "trips[8].intro.photos[3].src"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1520763185298-1b434c919102?w=1400&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 2,
+      "locations": [
+        {
+          "context": "Val d'Is\u00e8re",
+          "path": "trips[7].hero.photo"
+        },
+        {
+          "context": "Val d'Is\u00e8re",
+          "path": "trips[7].intro.cinematic.photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1540541338287-41700207dee6?w=1200&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 2,
+      "locations": [
+        {
+          "context": "Soneva Fushi",
+          "path": "trips[9].hotels.featured.photo"
+        },
+        {
+          "context": "Likuliku Lagoon Resort",
+          "path": "trips[13].hotels.featured.photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1542332213-31f87348057f?w=1200&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Alta Badia",
+          "path": "trips[1].intro.photos[0].src"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 2,
+      "locations": [
+        {
+          "context": "Maldives",
+          "path": "trips[9].intro.gallery[0].photo"
+        },
+        {
+          "context": "Fiji",
+          "path": "trips[13].intro.gallery[1].photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1542332213-31f87348057f?w=1400&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 2,
+      "locations": [
+        {
+          "context": "Alta Badia",
+          "path": "trips[1].hero.photo"
+        },
+        {
+          "context": "Alta Badia",
+          "path": "trips[1].intro.cinematic.photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Maldives",
+          "path": "trips[9].intro.gallery[1].photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Zanzibar",
+          "path": "trips[12].intro.gallery[2].photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1548802673-380ab8ebc7b7?w=1200&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 3,
+      "locations": [
+        {
+          "context": "Alta Badia",
+          "path": "trips[1].intro.photos[4].src"
+        },
+        {
+          "context": "Lech am Arlberg",
+          "path": "trips[5].intro.photos[2].src"
+        },
+        {
+          "context": "Zermatt",
+          "path": "trips[8].intro.photos[1].src"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1551524559-8af4e6624178?w=1400&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 3,
+      "locations": [
+        {
+          "context": "Kitzb\u00fchel",
+          "path": "trips[4].hero.photo"
+        },
+        {
+          "context": "St. Anton",
+          "path": "trips[6].hero.photo"
+        },
+        {
+          "context": "St. Anton",
+          "path": "trips[6].intro.cinematic.photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1551524559-8af4e6624178?w=1200&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 9,
+      "locations": [
+        {
+          "context": "Verbier",
+          "path": "trips[0].intro.photos[0].src"
+        },
+        {
+          "context": "Alta Badia",
+          "path": "trips[1].intro.photos[1].src"
+        },
+        {
+          "context": "Chamonix",
+          "path": "trips[2].intro.photos[1].src"
+        },
+        {
+          "context": "Courchevel 1850",
+          "path": "trips[3].intro.photos[1].src"
+        },
+        {
+          "context": "Kitzb\u00fchel",
+          "path": "trips[4].intro.photos[2].src"
+        },
+        {
+          "context": "Lech am Arlberg",
+          "path": "trips[5].intro.photos[1].src"
+        },
+        {
+          "context": "St. Anton",
+          "path": "trips[6].intro.photos[0].src"
+        },
+        {
+          "context": "Val d'Is\u00e8re",
+          "path": "trips[7].intro.photos[1].src"
+        },
+        {
+          "context": "Zermatt",
+          "path": "trips[8].intro.photos[2].src"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1559628233-100c798642d4?w=1400&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Seychelles",
+          "path": "trips[11].intro.cinematic.photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Four Seasons Resort Seychelles",
+          "path": "trips[11].hotels.featured.photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 5,
+      "locations": [
+        {
+          "context": "Bora Bora",
+          "path": "trips[10].hotels.gallery[2].photo"
+        },
+        {
+          "context": "Seychelles",
+          "path": "trips[11].intro.gallery[0].photo"
+        },
+        {
+          "context": "Zanzibar",
+          "path": "trips[12].hotels.gallery[1].photo"
+        },
+        {
+          "context": "Fiji",
+          "path": "trips[13].hotels.gallery[2].photo"
+        },
+        {
+          "context": "Fiji",
+          "path": "trips[13].intro.gallery[3].photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=1200&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Four Seasons Resort Bora Bora",
+          "path": "trips[10].hotels.featured.photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 2,
+      "locations": [
+        {
+          "context": "Maldives",
+          "path": "trips[9].hotels.gallery[2].photo"
+        },
+        {
+          "context": "Bora Bora",
+          "path": "trips[10].intro.gallery[0].photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 5,
+      "locations": [
+        {
+          "context": "Seychelles",
+          "path": "trips[11].hotels.gallery[2].photo"
+        },
+        {
+          "context": "Seychelles",
+          "path": "trips[11].intro.gallery[3].photo"
+        },
+        {
+          "context": "Zanzibar",
+          "path": "trips[12].intro.gallery[0].photo"
+        },
+        {
+          "context": "Fiji",
+          "path": "trips[13].hotels.gallery[1].photo"
+        },
+        {
+          "context": "Fiji",
+          "path": "trips[13].intro.gallery[0].photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1200&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Baraza Resort & Spa",
+          "path": "trips[12].hotels.featured.photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 5,
+      "locations": [
+        {
+          "context": "Bora Bora",
+          "path": "trips[10].hotels.gallery[0].photo"
+        },
+        {
+          "context": "Bora Bora",
+          "path": "trips[10].intro.gallery[1].photo"
+        },
+        {
+          "context": "Seychelles",
+          "path": "trips[11].hotels.gallery[1].photo"
+        },
+        {
+          "context": "Seychelles",
+          "path": "trips[11].intro.gallery[2].photo"
+        },
+        {
+          "context": "Zanzibar",
+          "path": "trips[12].hotels.gallery[2].photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=1400&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Maldives",
+          "path": "trips[9].intro.cinematic.photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1476842634003-7dcca8f832de?w=1400&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Kitzb\u00fchel",
+          "path": "trips[4].intro.photos[4].src"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?w=1400&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Fiji",
+          "path": "trips[13].hero.photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1602002418082-a4443e081dd1?w=800&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 2,
+      "locations": [
+        {
+          "context": "Maldives",
+          "path": "trips[9].hotels.gallery[1].photo"
+        },
+        {
+          "context": "Maldives",
+          "path": "trips[9].intro.gallery[3].photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1589979481223-deb893043163?w=1400&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Seychelles",
+          "path": "trips[11].hero.photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1586861203927-800a5acdcc4d?w=1400&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Zanzibar",
+          "path": "trips[12].hero.photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1589197331516-4d84b72ebde3?w=1400&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Bora Bora",
+          "path": "trips[10].hero.photo"
+        }
+      ]
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1559628233-100c798642d4?w=800&q=85&fit=crop",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Bora Bora",
+          "path": "trips[10].intro.gallery[3].photo"
+        }
+      ]
+    },
+    {
+      "url": "https://www.aureliolech.com/en/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Hotel Aurelio",
+          "path": "trips[5].hotels[2].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://offers.schlosshotel-kitzbuehel.com/en/rozusushi",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Rozu Sushi Lounge (Schlosshotel Kitzb\u00fchel)",
+          "path": "trips[4].restaurants[5].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.burgvitalresort.com/en/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Burg Vital Resort (Oberlech)",
+          "path": "trips[5].hotels[0].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.bichlhof.at/en/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Bichlhof Gourmet Restaurant",
+          "path": "trips[4].restaurants[3].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.brasserieuno.com/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Brasserie Uno",
+          "path": "trips[8].restaurants[2].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.chabichou-courchevel.com/en/restaurants/le-chabichou.html",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Le Chabichou",
+          "path": "trips[3].restaurants[1].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://chalet-adrien.com/en/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Le Chalet d'Adrien",
+          "path": "trips[0].hotels[1].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.delta.com/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Alta Badia",
+          "path": "trips[1].flights.options[1].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.burgvitalresort.com/en/restaurants/griggeler-stuba/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Griggeler Stuba",
+          "path": "trips[5].restaurants[1].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.greifkitz.at/en/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Hotel Goldener Greif",
+          "path": "trips[4].hotels[6].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.dasreisch.com/en",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Das Reisch",
+          "path": "trips[4].hotels[7].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.hameaualbert.fr/en/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Le Hameau Albert 1er",
+          "path": "trips[2].hotels[1].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.hotel-kitzhof.com/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Hotel Kitzhof Mountain Design Resort",
+          "path": "trips[4].hotels[3].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.hotel-kaiserhof.at/en/kitzbuehel/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Hotel Kaiserhof Kitzb\u00fchel",
+          "path": "trips[4].hotels[4].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.hotelmontblancchamonix.com/en/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "H\u00f4tel Mont-Blanc",
+          "path": "trips[2].hotels[0].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.hotelsbarriere.com/en/courchevel/les-neiges.html",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "H\u00f4tel Barri\u00e8re Les Neiges",
+          "path": "trips[3].hotels[2].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.grandhoteldesalpes.com/en/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Grand H\u00f4tel des Alpes",
+          "path": "trips[2].hotels[2].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.hotelstrato.com/en/restaurants/baumani%C3%A8re-1850/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Baumani\u00e8re 1850",
+          "path": "trips[3].restaurants[2].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.hotellesbarmes.com/en/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "H\u00f4tel Les Barmes de l'Ours",
+          "path": "trips[7].hotels[0].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.lek2palace.com/en/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Le K2 Palace",
+          "path": "trips[3].hotels[1].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.lastuademichil.it/en/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "La St\u00fca de Michil (La Perla)",
+          "path": "trips[1].restaurants[2].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.ciasasalares.it/en/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Ciasa Salares (San Cassiano)",
+          "path": "trips[1].hotels[2].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.mooserhotel.at/en/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Das Mooser Hotel",
+          "path": "trips[6].hotels[1].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.mooserhotel.at/en/restaurant/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Mooser Hotel Restaurant",
+          "path": "trips[6].restaurants[3].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.montcervinpalace.ch/en/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Mont Cervin Palace",
+          "path": "trips[8].hotels[0].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.montcervinpalace.ch/en/restaurants-bars/ristorante-capri/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Ristorante Capri",
+          "path": "trips[8].restaurants[3].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.mooserwirt.at/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "MooserWirt (Apr\u00e8s-Ski)",
+          "path": "trips[6].restaurants[4].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.hotelblizzard.com/en/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "H\u00f4tel Le Blizzard",
+          "path": "trips[7].hotels[2].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.postlech.com/en/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Gasthof Post",
+          "path": "trips[5].hotels[1].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.pacificislandair.com/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Fiji",
+          "path": "trips[13].transportation.ground_transport.airport_to_hotel.options[1].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.restaurantcrissier.com/en/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "H\u00f4tel de Ville Crissier",
+          "path": "trips[0].restaurants[6].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.rosalpina.it/en/dining/st-hubertus/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "St. Hubertus (Rosa Alpina)",
+          "path": "trips[1].restaurants[0].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.rosalpina.it/en/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Rosa Alpina (San Cassiano)",
+          "path": "trips[1].hotels[1].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.singaporeair.com/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 5,
+      "locations": [
+        {
+          "context": "Maldives",
+          "path": "trips[9].transportation.flights.options[0].booking_url"
+        },
+        {
+          "context": "Bora Bora",
+          "path": "trips[10].transportation.flights.options[0].booking_url"
+        },
+        {
+          "context": "Seychelles",
+          "path": "trips[11].transportation.flights.options[0].booking_url"
+        },
+        {
+          "context": "Zanzibar",
+          "path": "trips[12].transportation.flights.options[0].booking_url"
+        },
+        {
+          "context": "Fiji",
+          "path": "trips[13].transportation.flights.options[0].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.roesslkitz.at/en/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Hotel Weisses R\u00f6ssl",
+          "path": "trips[4].hotels[1].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.seeverbier.com/restaurants/le-22-table-dhotes-verbier-746560",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Le Vingt-Deux",
+          "path": "trips[0].restaurants[0].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.thaiairways.com/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 5,
+      "locations": [
+        {
+          "context": "Maldives",
+          "path": "trips[9].transportation.flights.options[1].booking_url"
+        },
+        {
+          "context": "Bora Bora",
+          "path": "trips[10].transportation.flights.options[1].booking_url"
+        },
+        {
+          "context": "Seychelles",
+          "path": "trips[11].transportation.flights.options[1].booking_url"
+        },
+        {
+          "context": "Zanzibar",
+          "path": "trips[12].transportation.flights.options[1].booking_url"
+        },
+        {
+          "context": "Fiji",
+          "path": "trips[13].transportation.flights.options[1].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.tennerhof.com/en/culinary.html",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Tennerhof Gourmet Restaurant",
+          "path": "trips[4].restaurants[0].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.ruefikopf.at/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "R\u00fcfialp",
+          "path": "trips[5].restaurants[3].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.lek2palace.com/en/restaurants/kintessence/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Kintessence",
+          "path": "trips[3].restaurants[4].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.lek2palace.com/en/restaurants/le-sarkara/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Le Sarkara",
+          "path": "trips[3].restaurants[3].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.thelondoner.at/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "The Londoner (Apr\u00e8s-Ski)",
+          "path": "trips[4].restaurants[4].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.tiefenbrunner1810.at/en/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Hotel Tiefenbrunner 1810",
+          "path": "trips[4].hotels[5].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.the-omnia.ch/en/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "The Omnia",
+          "path": "trips[8].hotels[2].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.moritzino.it/en/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Club Moritzino",
+          "path": "trips[1].restaurants[4].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.zermatterhof.ch/restaurants-and-bars/?lang=en",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Alpine Gourmet Prato Borni",
+          "path": "trips[8].restaurants[1].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.transmaldivian.com/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 2,
+      "locations": [
+        {
+          "context": "Maldives",
+          "path": "trips[9].transportation.ground_transport.airport_to_hotel.options[0].booking_url"
+        },
+        {
+          "context": "Maldives",
+          "path": "trips[9].transportation.ground_transport.hotel_to_airport.options[0].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.zermatterhof.ch/?lang=en",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Grand Hotel Zermatterhof",
+          "path": "trips[8].hotels[1].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://zumarestaurant.com/locations/kitzbuhel/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Zuma Kitzb\u00fchel",
+          "path": "trips[4].restaurants[1].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.rotewand.com/en/chefs-table/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Rote Wand Chef\u2019s Table",
+          "path": "trips[5].restaurants[0].booking_url"
+        }
+      ]
+    },
+    {
+      "url": "https://www.zilair.com/",
+      "http_status": "200",
+      "classification": "OK",
+      "occurrences": 1,
+      "locations": [
+        {
+          "context": "Seychelles",
+          "path": "trips[11].transportation.ground_transport.airport_to_hotel.options[1].booking_url"
+        }
+      ]
+    }
+  ]
+}
