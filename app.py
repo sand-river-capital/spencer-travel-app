@@ -1,7 +1,25 @@
 #!/usr/bin/env python3
-"""Spencer Travel App Backend - v56 - hardening + RSVP/chat endpoints.
+"""Spencer Travel App Backend - v57 - security fixes + ops hardening.
 
-Changes vs v55:
+Changes vs v56:
+- POST /rsvp no longer echoes the full guest list. It was unauthenticated, so
+  any anonymous caller could POST a throwaway name and harvest every guest's
+  email. It now returns only the caller's own entry. Public trip payloads have
+  contact PII (email/phone) stripped; the full records stay on admin routes.
+- chat() validates trip_id against trips/registry.json before writing, closing
+  an unauthenticated "create unbounded arbitrary blobs" path.
+- All read-modify-write blob updates go through _update_json_atomic(), which
+  uses ETag optimistic concurrency with a bounded retry instead of a
+  last-writer-wins upload. gunicorn runs 8 threads; overlapping RSVPs and chat
+  messages were silently dropping each other.
+- Content-Security-Policy added (see _security_headers for the caveats).
+- DELETE /api/admin/trips/<id>/guests/<guest_id> plus a GET companion, so an
+  RSVP written by a test can actually be removed again.
+- /api/scores worst case is now explicitly bounded: an (connect, read) timeout
+  tuple, no retries, and no second upstream call once the first has failed.
+  Two sequential 10s timeouts were producing the observed ~20s cold call.
+
+Changes in v56 vs v55:
 - FLASK_SECRET_KEY is now REQUIRED from the environment (sourced from a
   kv-spencer keyvaultref) instead of being minted randomly per replica. A random
   key invalidated every admin session on restart and did not survive scale-out.
@@ -24,9 +42,14 @@ import logging
 import requests
 from datetime import datetime, timezone, timedelta
 from flask import Flask, request, jsonify, send_from_directory, session
+from azure.core import MatchConditions
 from azure.identity import DefaultAzureCredential
 from azure.storage.blob import BlobServiceClient
-from azure.core.exceptions import ResourceNotFoundError
+from azure.core.exceptions import (
+    ResourceExistsError,
+    ResourceModifiedError,
+    ResourceNotFoundError,
+)
 
 try:
     from flask_limiter import Limiter
@@ -80,8 +103,25 @@ _conditions_cache = {"data": None, "timestamp": None}
 CACHE_TTL_SECONDS = 300
 EMPTY_CACHE_TTL = 30          # retry a failed/empty scores build sooner, but not every request
 CONDITIONS_CACHE_TTL = 1800
-SYNAPSE_TIMEOUT = 10          # was 30; two sequential calls could stall a request ~60s
 CHAT_MAX_MESSAGES = 500
+
+# Worst-case bound on the upstream SQL proxy.
+#
+# A single scalar timeout is applied by requests to the connect phase AND the
+# read phase independently, and compute_scores() issues two sequential queries.
+# With the old SYNAPSE_TIMEOUT = 10 that is up to 4 x 10s in theory and 2 x 10s
+# in practice -- which is exactly the ~20.3s cold /api/scores observed in
+# production while ca-sql-proxy is returning 401. Splitting the tuple and
+# short-circuiting after the first failure (see compute_scores) bounds a failing
+# request to a single connect+read cycle: 3.05 + 4.0 = ~7s, comfortably under
+# the 10s the old constant claimed.
+SYNAPSE_CONNECT_TIMEOUT = 3.05   # 3s + a hair, so it lands between TCP retransmits
+SYNAPSE_READ_TIMEOUT = 4.0
+SYNAPSE_TIMEOUT = (SYNAPSE_CONNECT_TIMEOUT, SYNAPSE_READ_TIMEOUT)
+SYNAPSE_MAX_WORST_CASE = SYNAPSE_CONNECT_TIMEOUT + SYNAPSE_READ_TIMEOUT
+
+# Number of ETag-conflict retries before a blob write gives up and fails cleanly.
+BLOB_WRITE_RETRIES = 4
 
 RESORT_TO_TRIP = {"kitzbuhel": "kitz-2027", "altabadia": "altabadia-2026"}
 
@@ -130,10 +170,111 @@ def _save_json(container, path, obj):
     container.get_blob_client(path).upload_blob(json.dumps(obj, indent=2), overwrite=True)
 
 
+class ConcurrentUpdateError(Exception):
+    """A blob kept changing underneath us and the retry budget ran out."""
+
+
+def _load_json_versioned(container, path, default=None):
+    """Load a JSON blob together with its ETag.
+
+    Returns (value, etag); etag is None only when the blob genuinely does not
+    exist. Unlike _load_json this re-raises transport errors instead of falling
+    back to `default`: on a write path, mistaking "I could not read it" for "it
+    is not there" would overwrite live data.
+    """
+    try:
+        stream = container.get_blob_client(path).download_blob()
+    except ResourceNotFoundError:
+        return default, None
+    etag = stream.properties.etag
+    try:
+        return json.loads(stream.readall()), etag
+    except Exception as e:
+        # Blob exists but is not parseable. Keep the ETag so the replacement is
+        # still conditional rather than a blind clobber.
+        logger.warning("blob %s is not valid JSON, replacing: %s", path, e)
+        return default, etag
+
+
+def _save_json_versioned(container, path, obj, etag):
+    """Upload JSON only if the blob is still at `etag` (or still absent)."""
+    blob = container.get_blob_client(path)
+    payload = json.dumps(obj, indent=2)
+    if etag is None:
+        # We read "not found", so this must be a create. overwrite=False makes
+        # the SDK send If-None-Match: * and raise if someone created it first.
+        blob.upload_blob(payload, overwrite=False)
+    else:
+        blob.upload_blob(payload, overwrite=True, etag=etag,
+                         match_condition=MatchConditions.IfNotModified)
+
+
+def _update_json_atomic(container, path, mutate, default_factory=list,
+                        retries=BLOB_WRITE_RETRIES):
+    """Read-modify-write a JSON blob under ETag optimistic concurrency.
+
+    `mutate(value)` returns (new_value, result) or None to abort the write and
+    return None (used for "nothing to delete"). The whole read-mutate-write
+    cycle is retried on a precondition failure, because another thread got
+    there first and our base state is stale; the retry count is bounded so a
+    hot blob fails cleanly instead of spinning.
+
+    gunicorn runs one worker with eight threads, so two RSVPs landing together
+    is an ordinary event, not a rare race.
+    """
+    for attempt in range(1, retries + 1):
+        current, etag = _load_json_versioned(container, path, default=default_factory())
+        mutated = mutate(current)
+        if mutated is None:
+            return None
+        new_value, result = mutated
+        try:
+            _save_json_versioned(container, path, new_value, etag)
+            return result
+        except (ResourceModifiedError, ResourceExistsError, ResourceNotFoundError):
+            # 412/409: someone else wrote between our read and our write. Re-read
+            # and re-apply; do NOT keep our stale base state.
+            logger.info("blob %s changed under us, retry %d/%d", path, attempt, retries)
+    raise ConcurrentUpdateError(path)
+
+
+# Fields never returned on an unauthenticated path. The guest list itself is
+# public by design (the RSVP tab renders names, flights and status), but contact
+# details are not, and the frontend never reads them.
+_PRIVATE_GUEST_FIELDS = ("email", "phone")
+
+
+def _redact_guest(guest):
+    if not isinstance(guest, dict):
+        return guest
+    return {k: v for k, v in guest.items() if k not in _PRIVATE_GUEST_FIELDS}
+
+
+def _redact_guests(guests):
+    """Strip contact PII from whichever shape the guest list arrives in.
+
+    Trip configs store guests either as a bare list or as {"default_list": [...]}
+    / {"list": [...]} -- the frontend accepts all three, so all three are handled
+    here rather than assuming the normalised form.
+    """
+    if isinstance(guests, list):
+        return [_redact_guest(g) for g in guests]
+    if isinstance(guests, dict):
+        return {k: (_redact_guests(v) if isinstance(v, list) else v)
+                for k, v in guests.items()}
+    return guests
+
+
 def _fail(e, msg="Something went wrong", code=500):
     """Log the real error server-side; return a generic message to the client."""
     logger.exception("request error: %s", e)
     return jsonify({"error": msg}), code
+
+
+def _busy(path):
+    """Clean, non-leaky failure when optimistic concurrency gives up."""
+    logger.warning("gave up updating %s after %d attempts", path, BLOB_WRITE_RETRIES)
+    return jsonify({"error": "Busy, please try again"}), 503
 
 
 def flatten_trip_config(raw_config):
@@ -145,22 +286,41 @@ def flatten_trip_config(raw_config):
     return raw_config
 
 
-def _apply_live_guests(container, trip_id, config):
-    """Overlay live RSVPs (guests/<id>.json) onto a trip config, if present."""
+def _apply_live_guests(container, trip_id, config, redact=True):
+    """Overlay live RSVPs (guests/<id>.json) onto a trip config, if present.
+
+    `redact` defaults to True because every current caller is an unauthenticated
+    route. Admin callers pass redact=False.
+    """
     live = _load_json(container, f"guests/{trip_id}.json", default=None)
     if isinstance(live, list):
         config["guests"] = live
     config.setdefault("guests", [])
+    if redact:
+        config["guests"] = _redact_guests(config["guests"])
     return config
+
+
+# Explicitly zero retries. requests does not retry by default, but that is an
+# implicit default -- pinning it here means the worst case stays the arithmetic
+# in SYNAPSE_TIMEOUT above and cannot be quietly doubled by an adapter change.
+_synapse_session = requests.Session()
+_synapse_session.mount("https://", requests.adapters.HTTPAdapter(max_retries=0))
 
 
 def query_synapse(sql):
     try:
-        resp = requests.post(
+        resp = _synapse_session.post(
             SQL_PROXY_URL,
             headers={"Content-Type": "application/json", "X-API-Key": SQL_PROXY_KEY},
             json={"sql": sql}, timeout=SYNAPSE_TIMEOUT,
         )
+        if resp.status_code != 200:
+            # ca-sql-proxy currently answers 401 (see README, known open item).
+            # Naming it beats letting resp.json() blow up on an HTML error page;
+            # either way the caller sees no "rows" key and falls back.
+            logger.warning("synapse query rejected: HTTP %s", resp.status_code)
+            return {"error": f"upstream HTTP {resp.status_code}"}
         return resp.json()
     except Exception as e:
         logger.warning("synapse query failed: %s", e)
@@ -222,7 +382,15 @@ def compute_scores():
     snow_sql = ("SELECT resort_id, AVG(snowfall_cm) as avg_daily_snowfall, "
                 "SUM(snowfall_cm) / NULLIF(COUNT(DISTINCT year), 0) as avg_march_total "
                 "FROM meridian.travel.fact_weather_march_historical GROUP BY resort_id")
-    snow_data = query_synapse(snow_sql)
+    if "rows" in resort_data:
+        snow_data = query_synapse(snow_sql)
+    else:
+        # Short-circuit: without resort rows the loop below produces {} no matter
+        # what the snow query returns, so a second full timeout cycle buys
+        # nothing but latency. This is the doubling behind the 20.3s cold call.
+        # Success is unaffected -- when resort_data has rows, both queries run.
+        logger.warning("skipping snow query: resort query returned no rows")
+        snow_data = {"error": "skipped: upstream unavailable"}
     snow_lookup = {}
     if "rows" in snow_data:
         for row in snow_data["rows"]:
@@ -286,8 +454,44 @@ def _scores_cache_fresh():
     return age < ttl
 
 
+# Content-Security-Policy.
+#
+# Read the caveat before tightening this. static/index.html compiles JSX in the
+# browser with @babel/standalone, from a single inline <script type="text/babel">
+# block. That hard-requires BOTH 'unsafe-eval' (Babel evals the compiled output)
+# and 'unsafe-inline' (the JSX source is inline). With those two present this
+# policy is not meaningful XSS protection -- its value is origin restriction:
+# script can only be fetched from this origin and unpkg.com, so a compromised or
+# swapped CDN entry pointing anywhere else is blocked, as is exfiltration via
+# connect-src. Getting real XSS protection means adding a build step.
+#
+# img-src deliberately allows any https origin: trip photos are admin-supplied
+# URLs in the blob config (currently images.unsplash.com, but not guaranteed),
+# and a policy that blanks the hero images is worse than a loose img-src.
+CSP = "; ".join([
+    "default-src 'self'",
+    "script-src 'self' https://unpkg.com 'unsafe-inline' 'unsafe-eval'",
+    "style-src 'self' https://fonts.googleapis.com 'unsafe-inline'",
+    "font-src 'self' https://fonts.gstatic.com data:",
+    "img-src 'self' data: https:",
+    "connect-src 'self'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+    "object-src 'none'",
+])
+
+# Set CSP_REPORT_ONLY=1 to ship the policy as Content-Security-Policy-Report-Only
+# instead of enforcing it -- the escape hatch if a future CDN or asset change
+# would otherwise blank the page.
+CSP_HEADER = ("Content-Security-Policy-Report-Only"
+              if os.environ.get("CSP_REPORT_ONLY") == "1"
+              else "Content-Security-Policy")
+
+
 @app.after_request
 def _security_headers(resp):
+    resp.headers.setdefault(CSP_HEADER, CSP)
     resp.headers.setdefault("X-Content-Type-Options", "nosniff")
     resp.headers.setdefault("X-Frame-Options", "DENY")
     resp.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
@@ -314,10 +518,14 @@ def get_scores():
                         "computed_at": _scores_cache["timestamp"].isoformat()})
     try:
         scores = compute_scores()
-        _scores_cache = {"data": scores, "timestamp": now}
-        return jsonify({"scores": scores, "cached": False, "computed_at": now.isoformat()})
     except Exception as e:
+        # Cache the failure exactly like an empty result. Otherwise every single
+        # request pays the full upstream timeout while ca-sql-proxy is down --
+        # the empty-result path was already cached, this one was not.
+        _scores_cache = {"data": {}, "timestamp": now}
         return _fail(e, "Unable to compute scores")
+    _scores_cache = {"data": scores, "timestamp": now}
+    return jsonify({"scores": scores, "cached": False, "computed_at": now.isoformat()})
 
 
 @app.route("/api/conditions")
@@ -396,6 +604,13 @@ def get_published():
         return _fail(e, "Unable to load published trip")
 
 
+def _trip_exists(container, trip_id):
+    """Registry membership check. Anything that writes a blob keyed on trip_id
+    must call this first, or an anonymous caller can mint arbitrary blobs."""
+    registry = _load_json(container, "trips/registry.json", default=[]) or []
+    return any(e.get("id") == trip_id for e in registry)
+
+
 @app.route("/api/trips/<trip_id>/rsvp", methods=["POST"])
 @_limit("15 per minute")
 def rsvp(trip_id):
@@ -410,31 +625,43 @@ def rsvp(trip_id):
         status = "confirmed"
     try:
         container = get_blob_client()
-        registry = _load_json(container, "trips/registry.json", default=[]) or []
-        if not any(e.get("id") == trip_id for e in registry):
+        if not _trip_exists(container, trip_id):
             return jsonify({"error": "Unknown trip"}), 404
-
-        guests = _load_json(container, f"guests/{trip_id}.json", default=None)
-        if not isinstance(guests, list):
-            cfg = flatten_trip_config(_load_json(container, f"trips/{trip_id}/config.json", default={}) or {})
-            guests = cfg.get("guests", []) if isinstance(cfg.get("guests"), list) else []
 
         initials = "".join(p[0] for p in name.split()[:2]).upper() or name[:2].upper()
         ts = datetime.now(timezone.utc).isoformat()
-        for g in guests:
-            if (g.get("name") or "").strip().lower() == name.lower():
-                g.update({"email": email or g.get("email", ""),
-                          "flight": flight or g.get("flight", ""),
-                          "status": status, "rsvp_at": ts})
-                g.setdefault("id", secrets.token_hex(6))
-                g.setdefault("initials", initials)
-                break
-        else:
-            guests.append({"id": secrets.token_hex(6), "name": name, "email": email,
-                           "flight": flight, "status": status, "initials": initials, "rsvp_at": ts})
 
-        _save_json(container, f"guests/{trip_id}.json", guests)
-        return jsonify({"success": True, "guests": guests})
+        def apply_rsvp(guests):
+            if not isinstance(guests, list):
+                cfg = flatten_trip_config(
+                    _load_json(container, f"trips/{trip_id}/config.json", default={}) or {})
+                guests = cfg.get("guests", []) if isinstance(cfg.get("guests"), list) else []
+            for g in guests:
+                if (g.get("name") or "").strip().lower() == name.lower():
+                    g.update({"email": email or g.get("email", ""),
+                              "flight": flight or g.get("flight", ""),
+                              "status": status, "rsvp_at": ts})
+                    g.setdefault("id", secrets.token_hex(6))
+                    g.setdefault("initials", initials)
+                    entry = g
+                    break
+            else:
+                entry = {"id": secrets.token_hex(6), "name": name, "email": email,
+                         "flight": flight, "status": status, "initials": initials,
+                         "rsvp_at": ts}
+                guests.append(entry)
+            return guests, entry
+
+        # Only the caller's own entry comes back. This route is unauthenticated,
+        # and returning the whole list here let anyone POST a throwaway name and
+        # harvest every guest's email. Full lists live on /api/admin/... only.
+        # default_factory=None-returning: a missing blob must stay distinguishable
+        # from an empty one, because apply_rsvp seeds from config.json in that case.
+        entry = _update_json_atomic(container, f"guests/{trip_id}.json", apply_rsvp,
+                                    default_factory=lambda: None)
+        return jsonify({"success": True, "guest": entry})
+    except ConcurrentUpdateError:
+        return _busy(f"guests/{trip_id}.json")
     except Exception as e:
         return _fail(e, "Unable to save RSVP")
 
@@ -442,29 +669,38 @@ def rsvp(trip_id):
 @app.route("/api/trips/<trip_id>/chat", methods=["GET", "POST"])
 @_limit("40 per minute")
 def chat(trip_id):
+    data = request.get_json(silent=True) or {}
+    sender = (data.get("sender") or "").strip()[:80]
+    message = (data.get("message") or "").strip()[:2000]
+    if request.method == "POST" and (not sender or not message):
+        return jsonify({"error": "sender and message are required"}), 400
     try:
         container = get_blob_client()
         path = f"chat/{trip_id}.json"
+        # Same registry gate rsvp() has always had. Without it an anonymous
+        # caller could POST to any trip_id at all and create unbounded
+        # chat/<random>.json blobs -- storage and cost exhaustion.
+        if not _trip_exists(container, trip_id):
+            return jsonify({"error": "Unknown trip"}), 404
+
         if request.method == "GET":
             messages = _load_json(container, path, default=[])
             if not isinstance(messages, list):
                 messages = []
             return jsonify({"messages": messages})
 
-        data = request.get_json(silent=True) or {}
-        sender = (data.get("sender") or "").strip()[:80]
-        message = (data.get("message") or "").strip()[:2000]
-        if not sender or not message:
-            return jsonify({"error": "sender and message are required"}), 400
+        def append_message(messages):
+            if not isinstance(messages, list):
+                messages = []
+            messages.append({"sender": sender, "message": message,
+                             "timestamp": datetime.now(timezone.utc).isoformat()})
+            messages = messages[-CHAT_MAX_MESSAGES:]
+            return messages, messages
 
-        messages = _load_json(container, path, default=[])
-        if not isinstance(messages, list):
-            messages = []
-        messages.append({"sender": sender, "message": message,
-                         "timestamp": datetime.now(timezone.utc).isoformat()})
-        messages = messages[-CHAT_MAX_MESSAGES:]
-        _save_json(container, path, messages)
+        messages = _update_json_atomic(container, path, append_message)
         return jsonify({"messages": messages})
+    except ConcurrentUpdateError:
+        return _busy(f"chat/{trip_id}.json")
     except Exception as e:
         return _fail(e, "Chat unavailable")
 
@@ -520,6 +756,60 @@ def update_status(trip_id):
         return jsonify({"success": True, "status": new_status})
     except Exception as e:
         return _fail(e, "Unable to update status")
+
+
+@app.route("/api/admin/trips/<trip_id>/guests", methods=["GET"])
+def admin_list_guests(trip_id):
+    """Full guest records, contact details included. Admin-only by design: the
+    public trip payloads have email/phone stripped, so this is the one place the
+    complete list is served."""
+    if not require_auth():
+        return jsonify({"error": "Unauthorized"}), 401
+    try:
+        container = get_blob_client()
+        if not _trip_exists(container, trip_id):
+            return jsonify({"error": "Unknown trip"}), 404
+        config = flatten_trip_config(
+            _load_json(container, f"trips/{trip_id}/config.json", default={}) or {})
+        _apply_live_guests(container, trip_id, config, redact=False)
+        return jsonify({"trip_id": trip_id, "guests": config["guests"]})
+    except Exception as e:
+        return _fail(e, "Unable to load guests")
+
+
+@app.route("/api/admin/trips/<trip_id>/guests/<guest_id>", methods=["DELETE"])
+def admin_delete_guest(trip_id, guest_id):
+    """Remove one guest from guests/<trip_id>.json.
+
+    Exists so a real RSVP can be exercised against production and then undone --
+    before this there was no delete path anywhere in the app, which is why nobody
+    had ever tested POST /rsvp for real. See tests/integration_rsvp.py.
+    """
+    if not require_auth():
+        return jsonify({"error": "Unauthorized"}), 401
+    try:
+        container = get_blob_client()
+        if not _trip_exists(container, trip_id):
+            return jsonify({"error": "Unknown trip"}), 404
+
+        def drop_guest(guests):
+            if not isinstance(guests, list):
+                return None
+            remaining = [g for g in guests
+                         if isinstance(g, dict) and g.get("id") != guest_id]
+            if len(remaining) == len(guests):
+                return None      # no match: skip the write entirely
+            return remaining, len(guests) - len(remaining)
+
+        removed = _update_json_atomic(container, f"guests/{trip_id}.json", drop_guest)
+        if not removed:
+            return jsonify({"error": "Unknown guest"}), 404
+        return jsonify({"success": True, "trip_id": trip_id,
+                        "guest_id": guest_id, "removed": removed})
+    except ConcurrentUpdateError:
+        return _busy(f"guests/{trip_id}.json")
+    except Exception as e:
+        return _fail(e, "Unable to delete guest")
 
 
 @app.route("/api/admin/scores/<resort_id>", methods=["PUT", "PATCH"])
