@@ -33,6 +33,15 @@ jobs:
     # meridian-platform. The guard is structural: it survives statelessness in a
     # way "remember not to loop" does not.
     #
+    #
+    # AUTHORISATION GUARD. The job below runs with contents/pull-requests/issues
+    # write. issue_comment fires for anyone who can comment on the repo, so without
+    # this check the ability to comment is the ability to dispatch an agent that can
+    # write to the codebase. The repo is private, which bounds the blast radius to
+    # collaborators rather than the internet -- but "only my collaborators can
+    # rewrite my app by typing a sentence" is still not the intent. Restricting to
+    # OWNER / MEMBER / COLLABORATOR closes it. (Flagged by Sonar as a security
+    # rating drop on PR     #5; meridian-platform's claude.yml has the same gap.)
     # TRADE-OFF, know this before removing it: an auto-harden workflow that
     # posts "@claude triage the review feedback" would be a Bot and therefore
     # blocked here. If that is ever wanted, do not simply drop the guard --
@@ -45,6 +54,9 @@ jobs:
       ) && (
         (github.event_name == 'issues' && github.event.issue.user.type != 'Bot') ||
         (github.event_name != 'issues' && github.event.comment.user.type != 'Bot')
+      ) && (
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'),
+          github.event_name == 'issues' && github.event.issue.author_association || github.event.comment.author_association)
       )
     runs-on: ubuntu-latest
     timeout-minutes: 60
