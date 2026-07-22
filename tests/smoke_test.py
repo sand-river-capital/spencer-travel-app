@@ -15,6 +15,12 @@ Usage: python smoke_test.py   (exit 0 = pass, 1 = fail)
 import os
 import sys
 
+# This file lives in tests/, so Python puts tests/ on sys.path -- not the repo
+# root, where app.py lives. Add the root explicitly so the import works no
+# matter which directory the test is invoked from (CI runs it as
+# `python tests/smoke_test.py` from the repo root).
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 # Must be set before app import: app.py fails closed on all three.
 os.environ.setdefault("FLASK_SECRET_KEY", "test-only-not-a-real-key")
 os.environ.setdefault("ADMIN_PASSWORD", "test-admin-password")
