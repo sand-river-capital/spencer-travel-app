@@ -1,392 +1,315 @@
 {
-  "_purpose": "Verified official venue/airline URLs. Restores links that were measured live and confirmed reachable, after the derived-links refactor removed all stored URLs. Consumed by links.py as the source for the 'Book here' / 'Reserve' / airline link. The map link is always derived separately and never uses these.",
-  "_provenance": "Generated from docs/observed/spencer_booking_urls.observed.json. Every URL here returned HTTP 200, 403 or 429 in a live sweep on 2026-07-22. 403/429 are anti-bot responses from real sites (marriott, chevalblanc, oetkercollection), not failures.",
-  "_rules": "Aggregators and OTAs are excluded by policy - official venue and airline sites only. NEVER add a URL here that has not been fetched and confirmed reachable. A fabricated entry here is the exact failure this whole refactor eliminated.",
+  "_purpose": "Verified official venue and airline URLs. Consumed by links.py for the 'Book here' / 'Reserve' / airline link. The map link is derived separately and never uses these.",
+  "_rules": "An entry qualifies ONLY if (a) it returned HTTP 200 in a live fetch, or (b) it is an airline's domain ROOT, which is a fact about the airline rather than an inference about a path. A 403 or 429 does NOT qualify: sites that block automation return it identically for real and non-existent paths, so it verifies nothing. Never add a URL that has not been fetched and confirmed reachable.",
+  "_correction_2026-07-22": "An earlier version admitted 403/429 entries on the reasoning that they were anti-bot responses from real sites. That was an assumption presented as verification. swiss.com was confirmed to return 403 for its root, its homepage and an arbitrary deep path alike - the code carried no information. Those entries have been removed; airline deep paths were replaced with domain roots.",
   "_key_format": "{trip_id}|{kind}|{name}",
-  "_excluded_aggregators": [
-    "agoda.com",
-    "airbnb.com",
-    "booking.com",
-    "expedia.com",
-    "getyourguide.com",
-    "hotels.com",
-    "kayak.com",
-    "opentable.com",
-    "skyscanner.net",
-    "thefork.com",
-    "tripadvisor.com",
-    "viator.com"
-  ],
   "links": {
     "altabadia-2026|flight|Austrian via Vienna to Innsbruck": {
       "url": "https://www.austrian.com/",
-      "verified_http_status": "403",
-      "verified_on": "2026-07-22"
+      "basis": "airline domain root",
+      "note": "stored root"
     },
     "altabadia-2026|flight|Delta to Venice Marco Polo": {
       "url": "https://www.delta.com/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "airline domain root",
+      "note": "stored root"
     },
     "altabadia-2026|hotel|Ciasa Salares (San Cassiano)": {
       "url": "https://www.ciasasalares.it/en/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "altabadia-2026|hotel|Rosa Alpina (San Cassiano)": {
       "url": "https://www.rosalpina.it/en/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "altabadia-2026|restaurant|Club Moritzino": {
       "url": "https://www.moritzino.it/en/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "altabadia-2026|restaurant|La Stüa de Michil (La Perla)": {
       "url": "https://www.lastuademichil.it/en/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "altabadia-2026|restaurant|St. Hubertus (Rosa Alpina)": {
       "url": "https://www.rosalpina.it/en/dining/st-hubertus/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "borabora-2027|flight|Singapore Airlines + Air Tahiti Nui": {
       "url": "https://www.singaporeair.com/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "airline domain root",
+      "note": "stored root"
     },
     "borabora-2027|flight|Thai Airways via Bangkok + Air Tahiti": {
       "url": "https://www.thaiairways.com/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "airline domain root",
+      "note": "stored root"
     },
     "chamonix-2027|flight|SWISS International Air Lines · Non-Stop": {
-      "url": "https://www.swiss.com/us/en/flights/new-york-jfk/geneva-gva",
-      "verified_http_status": "403",
-      "verified_on": "2026-07-22"
+      "url": "https://www.swiss.com/",
+      "basis": "airline domain root",
+      "note": "root substituted for stored path"
     },
     "chamonix-2027|hotel|Grand Hôtel des Alpes": {
       "url": "https://www.grandhoteldesalpes.com/en/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "chamonix-2027|hotel|Hôtel Mont-Blanc": {
       "url": "https://www.hotelmontblancchamonix.com/en/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "chamonix-2027|hotel|Le Hameau Albert 1er": {
       "url": "https://www.hameaualbert.fr/en/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "courchevel-2027|flight|SWISS International Air Lines · Non-Stop": {
-      "url": "https://www.swiss.com/us/en/flights/new-york-jfk/geneva-gva",
-      "verified_http_status": "403",
-      "verified_on": "2026-07-22"
+      "url": "https://www.swiss.com/",
+      "basis": "airline domain root",
+      "note": "root substituted for stored path"
     },
     "courchevel-2027|hotel|Hôtel Barrière Les Neiges": {
       "url": "https://www.hotelsbarriere.com/en/courchevel/les-neiges.html",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "courchevel-2027|hotel|Le K2 Palace": {
       "url": "https://www.lek2palace.com/en/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
-    },
-    "courchevel-2027|hotel|L’Apogée (Oetker Collection)": {
-      "url": "https://www.oetkercollection.com/hotels/lapogee-courchevel/",
-      "verified_http_status": "429",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "courchevel-2027|restaurant|Baumanière 1850": {
       "url": "https://www.hotelstrato.com/en/restaurants/baumani%C3%A8re-1850/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "courchevel-2027|restaurant|Kintessence": {
       "url": "https://www.lek2palace.com/en/restaurants/kintessence/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
-    },
-    "courchevel-2027|restaurant|Le 1947 (Cheval Blanc)": {
-      "url": "https://www.chevalblanc.com/en/maison/courchevel/restaurant/le-1947/",
-      "verified_http_status": "403",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "courchevel-2027|restaurant|Le Chabichou": {
       "url": "https://www.chabichou-courchevel.com/en/restaurants/le-chabichou.html",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "courchevel-2027|restaurant|Le Sarkara": {
       "url": "https://www.lek2palace.com/en/restaurants/le-sarkara/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "fiji-2027|flight|Singapore Airlines via Singapore": {
       "url": "https://www.singaporeair.com/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "airline domain root",
+      "note": "stored root"
     },
     "fiji-2027|flight|Thai Airways via Bangkok + Fiji Airways": {
       "url": "https://www.thaiairways.com/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "airline domain root",
+      "note": "stored root"
     },
     "fiji-2027|ground_transport|Pacific Island Air / Turtle Airways": {
       "url": "https://www.pacificislandair.com/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "kitz-2027|flight|Austrian via Vienna to Innsbruck": {
       "url": "https://www.austrian.com/",
-      "verified_http_status": "403",
-      "verified_on": "2026-07-22"
+      "basis": "airline domain root",
+      "note": "stored root"
     },
     "kitz-2027|flight|Lufthansa via Munich": {
       "url": "https://www.lufthansa.com/",
-      "verified_http_status": "403",
-      "verified_on": "2026-07-22"
+      "basis": "airline domain root",
+      "note": "stored root"
     },
     "kitz-2027|hotel|Das Reisch": {
       "url": "https://www.dasreisch.com/en",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "kitz-2027|hotel|Hotel Goldener Greif": {
       "url": "https://www.greifkitz.at/en/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "kitz-2027|hotel|Hotel Kaiserhof Kitzbühel": {
       "url": "https://www.hotel-kaiserhof.at/en/kitzbuehel/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "kitz-2027|hotel|Hotel Kitzhof Mountain Design Resort": {
       "url": "https://www.hotel-kitzhof.com/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "kitz-2027|hotel|Hotel Tiefenbrunner 1810": {
       "url": "https://www.tiefenbrunner1810.at/en/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "kitz-2027|hotel|Hotel Weisses Rössl": {
       "url": "https://www.roesslkitz.at/en/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "kitz-2027|restaurant|Bichlhof Gourmet Restaurant": {
       "url": "https://www.bichlhof.at/en/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "kitz-2027|restaurant|Rozu Sushi Lounge (Schlosshotel Kitzbühel)": {
       "url": "https://offers.schlosshotel-kitzbuehel.com/en/rozusushi",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "kitz-2027|restaurant|Tennerhof Gourmet Restaurant": {
       "url": "https://www.tennerhof.com/en/culinary.html",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "kitz-2027|restaurant|The Londoner (Après-Ski)": {
       "url": "https://www.thelondoner.at/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "kitz-2027|restaurant|Zuma Kitzbühel": {
       "url": "https://zumarestaurant.com/locations/kitzbuhel/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "lech-2027|flight|Austrian via Vienna to Innsbruck": {
       "url": "https://www.austrian.com/",
-      "verified_http_status": "403",
-      "verified_on": "2026-07-22"
+      "basis": "airline domain root",
+      "note": "stored root"
     },
     "lech-2027|flight|SWISS International Air Lines · Non-Stop to Zurich": {
-      "url": "https://www.swiss.com/us/en/flights/new-york-jfk/zurich-zrh",
-      "verified_http_status": "403",
-      "verified_on": "2026-07-22"
+      "url": "https://www.swiss.com/",
+      "basis": "airline domain root",
+      "note": "root substituted for stored path"
     },
     "lech-2027|hotel|Burg Vital Resort (Oberlech)": {
       "url": "https://www.burgvitalresort.com/en/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "lech-2027|hotel|Gasthof Post": {
       "url": "https://www.postlech.com/en/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "lech-2027|hotel|Hotel Aurelio": {
       "url": "https://www.aureliolech.com/en/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "lech-2027|restaurant|Griggeler Stuba": {
       "url": "https://www.burgvitalresort.com/en/restaurants/griggeler-stuba/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "lech-2027|restaurant|Rote Wand Chef’s Table": {
       "url": "https://www.rotewand.com/en/chefs-table/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "lech-2027|restaurant|Rüfialp": {
       "url": "https://www.ruefikopf.at/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "maldives-2027|flight|Singapore Airlines via Singapore": {
       "url": "https://www.singaporeair.com/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "airline domain root",
+      "note": "stored root"
     },
     "maldives-2027|flight|Thai Airways via Bangkok": {
       "url": "https://www.thaiairways.com/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "airline domain root",
+      "note": "stored root"
     },
     "maldives-2027|ground_transport|Trans Maldivian Airways Seaplane": {
       "url": "https://www.transmaldivian.com/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "seychelles-2027|flight|Singapore Airlines via Singapore": {
       "url": "https://www.singaporeair.com/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "airline domain root",
+      "note": "stored root"
     },
     "seychelles-2027|flight|Thai Airways via Bangkok": {
       "url": "https://www.thaiairways.com/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "airline domain root",
+      "note": "stored root"
     },
     "seychelles-2027|ground_transport|Zil Air": {
       "url": "https://www.zilair.com/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "stanton-2027|flight|Austrian via Vienna · One Stop to Innsbruck": {
       "url": "https://www.austrian.com/",
-      "verified_http_status": "403",
-      "verified_on": "2026-07-22"
+      "basis": "airline domain root",
+      "note": "stored root"
     },
     "stanton-2027|flight|SWISS International Air Lines · Non-Stop to Zurich": {
-      "url": "https://www.swiss.com/us/en/flights/new-york-jfk/zurich-zrh",
-      "verified_http_status": "403",
-      "verified_on": "2026-07-22"
+      "url": "https://www.swiss.com/",
+      "basis": "airline domain root",
+      "note": "root substituted for stored path"
     },
     "stanton-2027|hotel|Das Mooser Hotel": {
       "url": "https://www.mooserhotel.at/en/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "stanton-2027|restaurant|Mooser Hotel Restaurant": {
       "url": "https://www.mooserhotel.at/en/restaurant/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "stanton-2027|restaurant|MooserWirt (Après-Ski)": {
       "url": "https://www.mooserwirt.at/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "valdisere-2027|flight|SWISS International Air Lines · Non-Stop": {
-      "url": "https://www.swiss.com/us/en/flights/new-york-jfk/geneva-gva",
-      "verified_http_status": "403",
-      "verified_on": "2026-07-22"
+      "url": "https://www.swiss.com/",
+      "basis": "airline domain root",
+      "note": "root substituted for stored path"
     },
     "valdisere-2027|hotel|Hôtel Le Blizzard": {
       "url": "https://www.hotelblizzard.com/en/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "valdisere-2027|hotel|Hôtel Les Barmes de l'Ours": {
       "url": "https://www.hotellesbarmes.com/en/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "verbier-2027|flight|SWISS International Air Lines · Non-Stop": {
-      "url": "https://www.swiss.com/us/en/flights/new-york-jfk/geneva-gva",
-      "verified_http_status": "403",
-      "verified_on": "2026-07-22"
+      "url": "https://www.swiss.com/",
+      "basis": "airline domain root",
+      "note": "root substituted for stored path"
     },
     "verbier-2027|hotel|Le Chalet d'Adrien": {
       "url": "https://chalet-adrien.com/en/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
-    },
-    "verbier-2027|hotel|W Verbier": {
-      "url": "https://www.marriott.com/en-us/hotels/gvawh-w-verbier/overview/",
-      "verified_http_status": "403",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "verbier-2027|restaurant|Hôtel de Ville Crissier": {
       "url": "https://www.restaurantcrissier.com/en/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "verbier-2027|restaurant|Le Vingt-Deux": {
       "url": "https://www.seeverbier.com/restaurants/le-22-table-dhotes-verbier-746560",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "zanzibar-2027|flight|Singapore Airlines via Singapore": {
       "url": "https://www.singaporeair.com/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "airline domain root",
+      "note": "stored root"
     },
     "zanzibar-2027|flight|Thai Airways via Bangkok": {
       "url": "https://www.thaiairways.com/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "airline domain root",
+      "note": "stored root"
     },
     "zermatt-2027|flight|SWISS International Air Lines · Non-Stop": {
-      "url": "https://www.swiss.com/us/en/flights/new-york-jfk/geneva-gva",
-      "verified_http_status": "403",
-      "verified_on": "2026-07-22"
+      "url": "https://www.swiss.com/",
+      "basis": "airline domain root",
+      "note": "root substituted for stored path"
     },
     "zermatt-2027|hotel|Grand Hotel Zermatterhof": {
       "url": "https://www.zermatterhof.ch/?lang=en",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "zermatt-2027|hotel|Mont Cervin Palace": {
       "url": "https://www.montcervinpalace.ch/en/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "zermatt-2027|hotel|The Omnia": {
       "url": "https://www.the-omnia.ch/en/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "zermatt-2027|restaurant|Alpine Gourmet Prato Borni": {
       "url": "https://www.zermatterhof.ch/restaurants-and-bars/?lang=en",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "zermatt-2027|restaurant|Brasserie Uno": {
       "url": "https://www.brasserieuno.com/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     },
     "zermatt-2027|restaurant|Ristorante Capri": {
       "url": "https://www.montcervinpalace.ch/en/restaurants-bars/ristorante-capri/",
-      "verified_http_status": "200",
-      "verified_on": "2026-07-22"
+      "basis": "HTTP 200 measured 2026-07-22"
     }
   }
 }
