@@ -56,6 +56,7 @@ RSVP_URL = f"/api/trips/{TRIP_ID}/rsvp"
 CHAT_URL = f"/api/trips/{TRIP_ID}/chat"
 SCORES_URL = "/api/scores"
 TRIPS_URL = "/api/trips"
+PUBLISHED_URL = "/api/trips/published"
 LOGIN_URL = "/api/admin/login"
 LOGOUT_URL = "/api/admin/logout"
 SESSION_URL = "/api/admin/session"
@@ -81,7 +82,7 @@ EXPECTED_ROUTES = {
     SCORES_URL,
     "/api/conditions",
     TRIPS_URL,
-    "/api/trips/published",
+    PUBLISHED_URL,
     RSVP_ROUTE,
     CHAT_ROUTE,
     LOGIN_URL,
@@ -327,7 +328,7 @@ check("/api/trips still lists the guest", ALICE_NAME in r.get_data(as_text=True)
 print("\nguest redaction is an allowlist (unknown fields stay private)")
 public_paths = [
     ("/api/trips", lambda: client.get(TRIPS_URL)),
-    ("/api/trips/published", lambda: client.get("/api/trips/published")),
+    (PUBLISHED_URL, lambda: client.get(PUBLISHED_URL)),
     ("POST /rsvp", lambda: client.post(RSVP_URL, json={"name": ALICE_NAME})),
 ]
 for label, call in public_paths:
