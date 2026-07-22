@@ -1,0 +1,69 @@
+name: Claude Code
+
+# Lets a task be dispatched by commenting "@claude ..." on an issue or PR, so
+# work can be handed off from a phone with no laptop in the loop. Adapted from
+# the meridian-platform workflow of the same name.
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  issues:
+    types: [opened, assigned]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  id-token: write
+
+jobs:
+  claude:
+    # Two conditions, and the second one matters as much as the first.
+    #
+    # 1. The comment must actually mention @claude.
+    # 2. The author must NOT be a Bot.
+    #
+    # Guard 2 is a loop breaker, not politeness. This repo has review bots
+    # (gitar-bot, sonarqubecloud) that comment automatically. An unguarded
+    # issue_comment trigger lets a bot comment wake Claude, whose push draws
+    # another bot comment, which wakes Claude again -- a self-sustaining cycle
+    # that consumed an entire monthly Actions allowance in about four hours on
+    # meridian-platform. The guard is structural: it survives statelessness in a
+    # way "remember not to loop" does not.
+    #
+    # TRADE-OFF, know this before removing it: an auto-harden workflow that
+    # posts "@claude triage the review feedback" would be a Bot and therefore
+    # blocked here. If that is ever wanted, do not simply drop the guard --
+    # narrow it to allow that one known actor by login.
+    if: |
+      (
+        (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||
+        (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||
+        (github.event_name == 'issues' && contains(github.event.issue.body, '@claude'))
+      ) && (
+        (github.event_name == 'issues' && github.event.issue.user.type != 'Bot') ||
+        (github.event_name != 'issues' && github.event.comment.user.type != 'Bot')
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # Without an explicit --allowedTools, the action grants only
+          # Glob,Grep,LS,Read + git add/commit/push -- NO Edit/Write/MultiEdit.
+          # Claude Code could read the repo and commit, but had no tool to change
+          # a file, so every issue-farmed task errored out ~2-4min in having done
+          # nothing. Verified in meridian-platform run 29546422085
+          # (issues #691/#692/#693, 2026-07-17).
+          claude_args: >-
+            --model claude-opus-4-8
+            --max-turns 120
+            --allowedTools "Edit,Write,MultiEdit,NotebookEdit,Glob,Grep,LS,Read,TodoWrite,Task,mcp__github_comment__update_claude_comment,Bash"
