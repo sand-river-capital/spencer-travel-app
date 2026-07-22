@@ -5,6 +5,7 @@ RUN adduser --disabled-password --gecos "" --uid 10001 appuser
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY app.py .
+COPY links.py .
 COPY static/ static/
 USER appuser
 EXPOSE 8080
