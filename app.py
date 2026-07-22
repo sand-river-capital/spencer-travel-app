@@ -52,9 +52,13 @@ import hmac
 import time
 import secrets
 import logging
+import posixpath
+import re
 import requests
 from datetime import datetime, timezone, timedelta
-from flask import Flask, request, jsonify, send_from_directory, session
+from flask import Flask, request, jsonify, send_from_directory, session, Response
+
+import links
 from azure.core import MatchConditions
 from azure.identity import DefaultAzureCredential
 from azure.storage.blob import BlobServiceClient
@@ -328,6 +332,11 @@ def flatten_trip_config(raw_config):
         for key, value in nested.items():
             if key not in raw_config:
                 raw_config[key] = value
+    # Derive every booking/media link from stored identity at serialization time.
+    # Both /api/trips and /api/trips/published flow through here, so wiring it in
+    # one place covers both. See links.apply_links_to_config and
+    # docs/DERIVED_LINKS_DESIGN.md.
+    links.apply_links_to_config(raw_config)
     return raw_config
 
 
@@ -598,6 +607,99 @@ def health():
 @app.route("/")
 def index():
     return send_from_directory(app.static_folder, "index.html")
+
+
+# Root under the `travel` container that self-hosted media lives at. The route
+# serves blobs from here and NOWHERE else -- see safe_media_blob_path() below.
+# Stored without a trailing slash so it is a normalized path segment that
+# posixpath.commonpath can compare against directly.
+MEDIA_BLOB_ROOT = "media"
+MEDIA_BLOB_PREFIX = MEDIA_BLOB_ROOT + "/"
+
+# A media id is a POSIX-style relative path of ordinary filename characters:
+# letters, digits, and . _ - separated by /. This is a positive allowlist -- the
+# request path must match it in full before it is used to build a blob path, so
+# no request-controlled data reaches blob I/O unvalidated. Backslashes, percent
+# escapes, null bytes, whitespace, absolute paths and every other byte are
+# rejected outright; the commonpath check then handles the one thing an allowlist
+# can't ("a/../b", which is all-allowed characters but escapes the root).
+_MEDIA_PATH_ALLOWED = re.compile(r"[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*")
+
+
+def safe_media_blob_path(media_path):
+    """Resolve a request path to a blob path under media/, or None if it escapes.
+
+    Deny-by-default: this returns a usable blob path ONLY when the request path
+    clears every check, and None for anything else. It is a pure function with no
+    I/O so the traversal contract can be unit-tested directly, without HTTP.
+
+    Three structural gates, in order:
+
+      1. Absolute paths and null bytes are rejected up front. An absolute path
+         (leading '/') or an embedded NUL is never a legitimate media id.
+      2. Positive allowlist: the path must be nothing but ordinary filename
+         characters (letters, digits, . _ -) in '/'-separated segments. This
+         rejects backslashes, percent escapes, whitespace and wildcards before
+         any path is built -- so no raw request byte reaches blob I/O.
+      3. Containment by commonpath, NOT by substring/prefix: the candidate is
+         normalised under the media/ root and posixpath.commonpath must report
+         that root as the shared ancestor. A prefix/startswith test is not
+         sufficient (it is fooled by things a normalization step can produce);
+         commonpath compares whole normalized path segments, so "a/../../etc"
+         and "media/../evil" both fail closed.
+    """
+    if not isinstance(media_path, str):
+        return None
+    if not media_path or media_path.startswith("/") or "\x00" in media_path:
+        return None
+    if not _MEDIA_PATH_ALLOWED.fullmatch(media_path):
+        return None
+    candidate = posixpath.normpath(posixpath.join(MEDIA_BLOB_ROOT, media_path))
+    try:
+        if posixpath.commonpath((MEDIA_BLOB_ROOT, candidate)) != MEDIA_BLOB_ROOT:
+            return None
+    except ValueError:
+        # Raised if the paths cannot be compared (e.g. one absolute, one
+        # relative). Anything we cannot prove is contained is denied.
+        return None
+    return candidate
+
+
+@app.route("/api/media/<path:media_path>")
+def get_media(media_path):
+    """Serve a self-hosted media blob from travel/media/<path>.
+
+    Replaces the 122 images.unsplash.com photo URLs (8 already 404). Blobs are
+    read with the app's existing managed identity via get_blob_client(); there
+    are no keys and no SAS anywhere on this path.
+
+    All path-traversal handling lives in safe_media_blob_path(), which fails
+    closed: the request path is validated and proven contained under media/
+    (via posixpath.commonpath, not a substring test) BEFORE any blob path is
+    constructed. "../secrets.json", encoded "..%2f..", backslash tricks and
+    absolute paths all return None here and 404 below, with no blob call made.
+    Tested explicitly in tests/test_links.py.
+    """
+    resolved = safe_media_blob_path(media_path)
+    if resolved is None:
+        # Not a 403: a 404 leaks nothing about what does or does not exist.
+        return jsonify({"error": "Not found"}), 404
+    try:
+        container = get_blob_client()
+        try:
+            stream = container.get_blob_client(resolved).download_blob()
+        except ResourceNotFoundError:
+            return jsonify({"error": "Not found"}), 404
+        data = stream.readall()
+        settings = getattr(stream.properties, "content_settings", None)
+        content_type = getattr(settings, "content_type", None) or "application/octet-stream"
+        resp = Response(data, mimetype=content_type)
+        # Immutable: media ids are content-addressed on upload, so a given id
+        # never changes payload. A year is the max the spec allows.
+        resp.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+        return resp
+    except Exception as e:
+        return _fail(e, "Unable to load media")
 
 
 @app.route("/api/scores")

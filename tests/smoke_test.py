@@ -526,6 +526,15 @@ check("query_synapse skips the call when the budget is spent",
 appmod.query_synapse = _real_query_synapse
 appmod.get_blob_client = _real_get_blob_client
 
+# ---------------------------------------------- derived-links unit + route tests
+# The derived-links resolver, /api/media route and migration have their own
+# module (test_links.py). Run it here too: pr-check.yml invokes exactly one
+# command, `python tests/smoke_test.py`, so folding its failures in is what puts
+# those checks in front of CI rather than leaving them to be run by hand.
+print("\n--- derived links (tests/test_links.py) ---")
+import test_links  # noqa: E402
+failures.extend(test_links.run())
+
 # ------------------------------------------------------------------- result
 print()
 if failures:
