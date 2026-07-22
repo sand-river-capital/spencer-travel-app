@@ -155,25 +155,111 @@ def run():
     check("missing kind -> None", links.resolve_link({"name": "X"}) is None)
     check("non-dict ref -> None", links.resolve_link("nope") is None)
 
-    # ------------------------------------------------------ override precedence
-    print("\nbooking_url_override wins when present and non-empty")
-    hotel = {"name": "W Verbier", "locality": "Verbier",
-             "booking_url_override": "https://verified.example/w-verbier"}
-    links._apply_to_item(hotel, "hotel", {})
-    check("non-empty override becomes booking_url",
-          hotel["booking_url"] == "https://verified.example/w-verbier", hotel)
-    check("override still exposes the derived alt",
-          hotel.get("booking_url_alt", "").startswith(links.GOOGLE_MAPS_PREFIX), hotel)
+    # ------------------------------------------ two links: map (always) + official
+    # A synthetic official index keyed exactly like data/official_links.json, so
+    # these checks assert the resolution logic, not the contents of the data file.
+    official = {
+        links._official_key("verbier-2027", "hotel", "W Verbier"):
+            "https://www.marriott.com/w-verbier",
+        links._official_key("verbier-2027", "restaurant", "Le Vingt-Deux"):
+            "https://www.seeverbier.com/le-22",
+    }
 
-    empty_override = {"name": "W Verbier", "locality": "Verbier", "booking_url_override": ""}
-    links._apply_to_item(empty_override, "hotel", {})
-    check("empty override falls through to the derived link",
-          empty_override["booking_url"].startswith(links.APPLE_MAPS_PREFIX), empty_override)
+    print("\nplace with an official entry carries BOTH a map link and an official link")
+    hotel = {"name": "W Verbier", "locality": "Verbier"}
+    links._apply_to_item(hotel, "hotel", {}, "verbier-2027", official)
+    check("map_url is the derived Apple Maps link",
+          hotel["map_url"].startswith(links.APPLE_MAPS_PREFIX), hotel)
+    check("map_url_alt is the derived Google Maps link",
+          hotel["map_url_alt"].startswith(links.GOOGLE_MAPS_PREFIX), hotel)
+    check("map link is labelled 'Location', NEVER 'Book here'",
+          hotel["map_label"] == "Location", hotel)
+    check("booking_url is the official site (not the map)",
+          hotel["booking_url"] == "https://www.marriott.com/w-verbier", hotel)
+    check("hotel official link is labelled 'Book here'",
+          hotel["booking_label"] == "Book here", hotel)
 
-    no_identity = {"booking_url_override": ""}
-    links._apply_to_item(no_identity, "hotel", {})
-    check("no identity and no override -> no booking_url written",
-          "booking_url" not in no_identity, no_identity)
+    print("\nrestaurant/apres official links are labelled 'Reserve'")
+    rest = {"name": "Le Vingt-Deux", "locality": "Verbier"}
+    links._apply_to_item(rest, "restaurant", {}, "verbier-2027", official)
+    check("restaurant official link is labelled 'Reserve'",
+          rest.get("booking_label") == "Reserve", rest)
+
+    print("\nplace with NO official entry shows only the map link, and no stale label")
+    # Seed a stale booking_url/booking_label as older data would carry -- the bug
+    # this PR fixes is exactly that these survive onto a map. They must be removed.
+    orphan = {"name": "Chalet Nowhere", "locality": "Verbier",
+              "booking_url": "https://old-fabricated.example/dead",
+              "booking_label": "Book here"}
+    links._apply_to_item(orphan, "hotel", {}, "verbier-2027", official)
+    check("map link still present when unlisted",
+          orphan["map_url"].startswith(links.APPLE_MAPS_PREFIX), orphan)
+    check("stale official booking_url removed when unlisted",
+          "booking_url" not in orphan, orphan)
+    check("stale booking_label removed when unlisted (no label outlives its URL)",
+          "booking_label" not in orphan, orphan)
+
+    print("\nbooking_url_override beats the official lookup outright")
+    over = {"name": "W Verbier", "locality": "Verbier",
+            "booking_url_override": "https://verified.example/override"}
+    links._apply_to_item(over, "hotel", {}, "verbier-2027", official)
+    check("override wins over the official-links entry",
+          over["booking_url"] == "https://verified.example/override", over)
+    check("override still labelled 'Book here'", over["booking_label"] == "Book here", over)
+    check("override still carries the derived map",
+          over["map_url"].startswith(links.APPLE_MAPS_PREFIX), over)
+
+    empty_override = {"name": "Le Vingt-Deux", "locality": "Verbier",
+                      "booking_url_override": ""}
+    links._apply_to_item(empty_override, "restaurant", {}, "verbier-2027", official)
+    check("empty override falls through to the official lookup",
+          empty_override["booking_url"] == "https://www.seeverbier.com/le-22",
+          empty_override)
+
+    print("\nno item ever carries a label without a corresponding URL")
+    for label_field, url_field in (("booking_label", "booking_url"),
+                                   ("map_label", "map_url")):
+        for sample in (hotel, rest, orphan, over, empty_override):
+            check(f"{label_field} present => {url_field} present ({sample.get('name')})",
+                  (label_field not in sample) or (url_field in sample), sample)
+
+    print("\nofficial lookup: right kind, right trip, exact-or-normalised name")
+    check("wrong trip_id -> no official link",
+          links._lookup_official(official, "zermatt-2027", "hotel", "W Verbier") is None)
+    check("wrong kind -> no official link",
+          links._lookup_official(official, "verbier-2027", "restaurant", "W Verbier") is None)
+    check("unlisted name -> no official link",
+          links._lookup_official(official, "verbier-2027", "hotel", "Nowhere") is None)
+
+    print("\naccented / apostrophe names resolve against the REAL data file")
+    real = links.load_official_links()
+    check("real index loaded and non-empty", isinstance(real, dict) and len(real) > 0, len(real))
+    # Straight apostrophe queried against a file entry stored with a curly one.
+    check("L'Apogee resolves (curly<->straight apostrophe folds)",
+          links._lookup_official(real, "courchevel-2027", "hotel",
+                                 "L'Apogée (Oetker Collection)") is not None)
+    # Accented name, and its NFD (combining-accent) form must resolve identically.
+    check("Hôtel Mont-Blanc resolves (NFC)",
+          links._lookup_official(real, "chamonix-2027", "hotel", "Hôtel Mont-Blanc") is not None)
+    check("Ho^tel Mont-Blanc resolves from decomposed form (NFD normalised)",
+          links._lookup_official(real, "chamonix-2027", "hotel",
+                                 "Hôtel Mont-Blanc") is not None)
+    check("Val d'Isere hotel resolves (l'Ours apostrophe)",
+          links._lookup_official(real, "valdisere-2027", "hotel",
+                                 "Hôtel Les Barmes de l'Ours") is not None)
+
+    print("\nflights carry both an airline (official) link and a Search-flights link")
+    flight = {"name": "SWISS International Air Lines · Non-Stop", "airline": "SWISS",
+              "origin_iata": "JFK", "dest_iata": "GVA", "depart_date": "2027-03-12"}
+    links._apply_to_item(flight, "flight", {}, "verbier-2027", real)
+    check("flight map link is Google Flights labelled 'Search flights'",
+          flight["map_url"].startswith(links.GOOGLE_FLIGHTS_PREFIX)
+          and flight["map_label"] == "Search flights", flight)
+    check("flight official link is the airline site from the data file",
+          flight.get("booking_url") == "https://www.swiss.com/us/en/flights/new-york-jfk/geneva-gva",
+          flight)
+    check("flight official link is labelled from the airline name",
+          flight.get("booking_label") == "SWISS", flight)
 
     # -------------------------------------------------------------- media
     print("\nresolve_media prefers a media_id, falls back, else None")
@@ -188,17 +274,21 @@ def run():
     check("neither media_id nor fallback -> None", links.resolve_media(None, None) is None)
 
     # ---------------------------------------- end-to-end config transformation
-    print("\napply_links_to_config derives links and consolidates flight drift")
+    print("\napply_links_to_config derives map links, injects official links, consolidates drift")
     config = {
+        "id": "verbier-2027",
         "name": "Verbier", "country": "Switzerland",
         "dates_start": "2027-03-12", "dates_end": "2027-03-19",
         "hotels": [{"name": "W Verbier", "locality": "Verbier",
-                    "booking_url": "https://old-fabricated.example/dead"}],
+                    "booking_url": "https://old-fabricated.example/dead",
+                    "booking_label": "Book here"}],
         "restaurants": {"list": [{"name": "La Marlénaz", "locality": "Verbier"}]},
-        "flights": {"options": [{"airline": "SWISS", "flight_number": "LX 23",
+        "flights": {"options": [{"name": "SWISS International Air Lines · Non-Stop",
+                                 "airline": "SWISS", "flight_number": "LX 23",
                                  "origin_iata": "JFK", "dest_iata": "GVA"}]},
         "transportation": {
-            "flights": {"options": [{"airline": "SWISS", "flight_number": "LX 23",
+            "flights": {"options": [{"name": "SWISS International Air Lines · Non-Stop",
+                                     "airline": "SWISS", "flight_number": "LX 23",
                                      "origin_iata": "JFK", "dest_iata": "GVA"}]},
             "ground_transport": {
                 "airport_to_hotel": {"options": [
@@ -211,25 +301,43 @@ def run():
                     "src": "https://images.unsplash.com/dead"},
                    {"caption": "Village", "src": "https://images.unsplash.com/keep"}],
     }
+    # trip_id comes from config["id"] here; the official links are the REAL file.
     links.apply_links_to_config(config)
 
-    check("hotel booking_url is now derived (fabricated URL overwritten)",
-          config["hotels"][0]["booking_url"].startswith(links.APPLE_MAPS_PREFIX),
-          config["hotels"][0])
-    check("restaurant in {list:[...]} shape is derived",
-          config["restaurants"]["list"][0]["booking_url"].startswith(links.APPLE_MAPS_PREFIX))
-    check("flight option resolved with trip dates supplying depart/return",
-          "through 2027-03-19" in unquote(
-              config["transportation"]["flights"]["options"][0]["booking_url"]),
-          config["transportation"]["flights"]["options"][0].get("booking_url"))
+    hotel0 = config["hotels"][0]
+    check("hotel map_url is the derived Apple Maps link",
+          hotel0["map_url"].startswith(links.APPLE_MAPS_PREFIX), hotel0)
+    check("hotel map link labelled 'Location'", hotel0["map_label"] == "Location", hotel0)
+    check("W Verbier gets its verified official booking_url (fabricated URL replaced)",
+          hotel0.get("booking_url") == "https://www.marriott.com/en-us/hotels/gvawh-w-verbier/overview/",
+          hotel0)
+    check("W Verbier official link labelled 'Book here'",
+          hotel0.get("booking_label") == "Book here", hotel0)
+    rest0 = config["restaurants"]["list"][0]
+    check("unlisted restaurant has a map link", rest0["map_url"].startswith(links.APPLE_MAPS_PREFIX))
+    check("unlisted restaurant has NO official link", "booking_url" not in rest0, rest0)
+    check("unlisted restaurant has NO stale label", "booking_label" not in rest0, rest0)
+    flight0 = config["transportation"]["flights"]["options"][0]
+    check("flight map link resolved with trip dates supplying depart/return",
+          "through 2027-03-19" in unquote(flight0["map_url"]), flight0.get("map_url"))
+    check("flight map link labelled 'Search flights'",
+          flight0["map_label"] == "Search flights", flight0)
+    check("SWISS flight gets its airline site as the official link",
+          flight0.get("booking_url", "").startswith("https://www.swiss.com/"), flight0)
+    check("flight official link labelled from the airline name",
+          flight0.get("booking_label") == "SWISS", flight0)
     check("flights de-duplicated across drift (LX 23 appears once)",
           len(config["transportation"]["flights"]["options"]) == 1,
           config["transportation"]["flights"]["options"])
     check("flights alias points at the canonical list",
           config["flights"]["options"] is config["transportation"]["flights"]["options"])
     gt = config["transportation"]["ground_transport"]["airport_to_hotel"]["options"]
-    check("named ground provider resolved", gt[0]["booking_url"].startswith(links.GOOGLE_SEARCH_PREFIX))
-    check("generic ground mode got no booking_url", "booking_url" not in gt[1], gt[1])
+    check("named ground provider resolves to a map/search link",
+          gt[0]["map_url"].startswith(links.GOOGLE_SEARCH_PREFIX), gt[0])
+    check("generic ground mode got no map link", "map_url" not in gt[1], gt[1])
+    check("no booking_url_alt is emitted anywhere (retired for map_url_alt)",
+          all("booking_url_alt" not in it for it in
+              (hotel0, rest0, flight0, gt[0], gt[1])), "booking_url_alt leaked")
     check("photo with media_id rewritten to /api/media/",
           config["photos"][0]["src"] == "/api/media/verbier/hero.jpg")
     check("photo without media_id keeps its existing url",

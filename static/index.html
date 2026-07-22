@@ -156,7 +156,10 @@ function transformTrip(apiTrip) {
       terminal: f.terminal || "TBD",
       aircraft: f.aircraft || "",
       note: f.notes || f.note || "",
-      bookUrl: f.booking_url || f.bookUrl || f.book_url || "#",
+      bookUrl: f.booking_url || f.bookUrl || f.book_url || "",
+      bookLabel: f.booking_label || f.airline || "Airline site",
+      mapUrl: f.map_url || "",
+      mapLabel: f.map_label || "Search flights",
       color: i === 0 ? "gold" : "blue"
     })),
     hotels: (Array.isArray(apiTrip.hotels) ? apiTrip.hotels : 
@@ -169,7 +172,10 @@ function transformTrip(apiTrip) {
       desc: h.description || h.desc || "",
       price: h.price_range || h.price || "$700–$800",
       highlights: typeof h.highlights === 'string' ? h.highlights : (Array.isArray(h.amenities) ? h.amenities.join(" · ") : ""),
-      bookUrl: h.booking_url || h.bookUrl || h.book_url || "#"
+      bookUrl: h.booking_url || h.bookUrl || h.book_url || "",
+      bookLabel: h.booking_label || "Book Here",
+      mapUrl: h.map_url || "",
+      mapLabel: h.map_label || "Location"
     })),
     restaurants: (Array.isArray(apiTrip.restaurants) ? apiTrip.restaurants :
                   Array.isArray(apiTrip.restaurants?.list) ? apiTrip.restaurants.list :
@@ -180,7 +186,10 @@ function transformTrip(apiTrip) {
       tier: r.tier || (r.michelin_stars === 3 ? "star3" : r.michelin_stars === 2 ? "star2" : r.michelin_stars === 1 ? "star1" : "bib"),
       desc: r.description || r.desc || "",
       address: r.address || "",
-      bookUrl: r.booking_url || r.bookUrl || r.book_url || "#",
+      bookUrl: r.booking_url || r.bookUrl || r.book_url || "",
+      bookLabel: r.booking_label || "Reserve",
+      mapUrl: r.map_url || "",
+      mapLabel: r.map_label || "Location",
       booked: r.booked || false,
       date: r.reservation_date || r.date || "",
       time: r.reservation_time || r.time || "",
@@ -192,7 +201,11 @@ function transformTrip(apiTrip) {
       name: a.name || "Venue TBD",
       venueType: a.type || "Bar",
       vibe: a.vibe || a.description || a.desc || "",
-      hours: a.hours || ""
+      hours: a.hours || "",
+      bookUrl: a.booking_url || "",
+      bookLabel: a.booking_label || "Reserve",
+      mapUrl: a.map_url || "",
+      mapLabel: a.map_label || "Location"
     })),
     packingCategories: apiTrip.packing_categories || apiTrip.packingCategories || (isSki ? [
       { id: "ski", icon: "⛷", title: "Ski Gear", items: ["Ski jacket", "Ski pants", "Base layers", "Ski socks", "Gloves", "Goggles", "Helmet", "Neck gaiter"] },
@@ -329,6 +342,11 @@ body{font-family:'DM Sans',sans-serif;background:var(--snow);color:var(--text);o
 .book-btn.blue{background:var(--alpine);color:white}
 .book-btn.dark{background:var(--deep);color:white}
 .book-btn.sm{padding:7px 14px;font-size:0.78rem}
+/* Ghost = the always-present derived map link. Secondary to the gold official
+   button so "Location" never competes with "Book here". */
+.book-btn.ghost{background:transparent;color:var(--deep);border:1px solid var(--ice);box-shadow:none}
+.book-btn.ghost:hover{background:var(--ice);box-shadow:none;transform:translateY(-2px)}
+.card-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
 
 .hotel-card{border:1px solid var(--glacier);border-radius:var(--radius);overflow:hidden;margin-bottom:16px;transition:box-shadow 0.2s}
 .hotel-card:hover{box-shadow:var(--shadow-lg)}
@@ -636,7 +654,12 @@ function FlightsPage({ trip }) {
               {f.terminal && <div className="fc-d"><div className="fc-d-label">Terminal</div><div className="fc-d-val">{f.terminal}</div></div>}
             </div>
             {f.note && <div className="fc-note">{f.note}</div>}
-            {f.bookUrl && f.bookUrl !== "#" && <a href={f.bookUrl} target="_blank" rel="noopener noreferrer" className={`book-btn ${f.color === "blue" ? "blue" : ""}`}>Book on {f.airline} <span className="arrow">→</span></a>}
+            {(f.bookUrl || f.mapUrl) && (
+              <div className="card-links">
+                {f.bookUrl && <a href={f.bookUrl} target="_blank" rel="noopener noreferrer" className={`book-btn ${f.color === "blue" ? "blue" : ""}`}>{f.bookLabel} <span className="arrow">→</span></a>}
+                {f.mapUrl && <a href={f.mapUrl} target="_blank" rel="noopener noreferrer" className="book-btn ghost">{f.mapLabel} <span className="arrow">→</span></a>}
+              </div>
+            )}
           </div>
         ))}
       </div>
@@ -667,8 +690,8 @@ function HotelsPage({ trip }) {
             {h.price && <div className="hotel-price">{h.price} <span>/ night</span></div>}
             {h.highlights && <p style={{ fontSize: "0.78rem", color: "var(--muted)", marginTop: 8 }}>{h.highlights}</p>}
             <div className="hotel-footer">
-              <span></span>
-              {h.bookUrl && h.bookUrl !== "#" && <a href={h.bookUrl} target="_blank" rel="noopener noreferrer" className="book-btn sm">Book Here <span className="arrow">→</span></a>}
+              {h.mapUrl ? <a href={h.mapUrl} target="_blank" rel="noopener noreferrer" className="book-btn sm ghost">{h.mapLabel} <span className="arrow">→</span></a> : <span></span>}
+              {h.bookUrl && <a href={h.bookUrl} target="_blank" rel="noopener noreferrer" className="book-btn sm">{h.bookLabel} <span className="arrow">→</span></a>}
             </div>
           </div>
         </div>
@@ -690,7 +713,12 @@ function RestaurantsPage({ trip }) {
           <div className="rest-body">
             <div className="rest-info"><p>{r.desc}</p></div>
             {r.address && <div className="rest-address">📍 {r.address}</div>}
-            {r.bookUrl && r.bookUrl !== "#" && <a href={r.bookUrl} target="_blank" rel="noopener noreferrer" className="book-btn sm dark">Reserve <span className="arrow">→</span></a>}
+            {(r.bookUrl || r.mapUrl) && (
+              <div className="card-links">
+                {r.bookUrl && <a href={r.bookUrl} target="_blank" rel="noopener noreferrer" className="book-btn sm dark">{r.bookLabel} <span className="arrow">→</span></a>}
+                {r.mapUrl && <a href={r.mapUrl} target="_blank" rel="noopener noreferrer" className="book-btn sm ghost">{r.mapLabel} <span className="arrow">→</span></a>}
+              </div>
+            )}
           </div>
         </div>
       ))}
@@ -714,6 +742,12 @@ function ApresSkiPage({ trip }) {
           <div className="rest-body">
             <div className="rest-info"><p>{a.vibe}</p></div>
             {a.hours && <div className="rest-address">🕒 {a.hours}</div>}
+            {(a.bookUrl || a.mapUrl) && (
+              <div className="card-links">
+                {a.bookUrl && <a href={a.bookUrl} target="_blank" rel="noopener noreferrer" className="book-btn sm dark">{a.bookLabel} <span className="arrow">→</span></a>}
+                {a.mapUrl && <a href={a.mapUrl} target="_blank" rel="noopener noreferrer" className="book-btn sm ghost">{a.mapLabel} <span className="arrow">→</span></a>}
+              </div>
+            )}
           </div>
         </div>
       ))}

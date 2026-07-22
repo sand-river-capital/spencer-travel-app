@@ -7,6 +7,10 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY app.py .
 COPY links.py .
 COPY static/ static/
+# links.py reads data/official_links.json at import/serve time. The v59 deploy
+# broke because a new runtime dependency (links.py) was added to app.py but never
+# copied into the image; this is the same class of failure, so copy the data dir.
+COPY data/ data/
 USER appuser
 EXPOSE 8080
 # Production WSGI server. Single worker keeps the in-process score cache and
