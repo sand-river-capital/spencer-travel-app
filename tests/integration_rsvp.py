@@ -78,6 +78,28 @@ class Client:
         return resp.status, body, raw
 
 
+def cleanup_sentinel(client, trip_id, guest_id):
+    """Best-effort removal of a sentinel guest left behind by a failed run.
+
+    Called from main()'s finally block, so it must never raise: it runs while an
+    exception may already be propagating, and swallowing a cleanup error is
+    better than replacing the real failure with this one. If it cannot delete
+    the guest it says so loudly, because the alternative is a fake name sitting
+    in a real trip's guest list until somebody notices.
+    """
+    print(f"  -> cleanup: deleting stranded sentinel {guest_id}")
+    try:
+        status, _, _ = client.request(
+            "DELETE", f"/api/admin/trips/{trip_id}/guests/{guest_id}")
+        print(f"  -> cleanup delete returned {status}")
+        if status != 200:
+            print(f"  !! MANUAL CLEANUP NEEDED: guest {guest_id} in trip "
+                  f"{trip_id} could not be removed")
+    except Exception as e:                                  # noqa: BLE001
+        print(f"  !! cleanup failed ({type(e).__name__}: {e}) -- MANUAL "
+              f"CLEANUP NEEDED for guest {guest_id} in trip {trip_id}")
+
+
 def main():
     if not BASE_URL or not ADMIN_PASSWORD:
         print("NOT CONFIGURED -- this test is opt-in and was not given a target.")
@@ -177,19 +199,10 @@ def main():
     finally:
         # Never strand a sentinel guest in a real trip. This runs whether the
         # test passed, failed an assertion, or blew up halfway through; guest_id
-        # is cleared above once the delete has already succeeded.
+        # is cleared above once the delete has already succeeded, so on the happy
+        # path this is a no-op.
         if guest_id:
-            print(f"  -> cleanup: deleting stranded sentinel {guest_id}")
-            try:
-                status, _, _ = client.request(
-                    "DELETE", f"/api/admin/trips/{trip_id}/guests/{guest_id}")
-                print(f"  -> cleanup delete returned {status}")
-                if status != 200:
-                    print(f"  !! MANUAL CLEANUP NEEDED: guest {guest_id} in trip "
-                          f"{trip_id} could not be removed")
-            except Exception as e:                          # noqa: BLE001
-                print(f"  !! cleanup failed ({type(e).__name__}: {e}) -- MANUAL "
-                      f"CLEANUP NEEDED for guest {guest_id} in trip {trip_id}")
+            cleanup_sentinel(client, trip_id, guest_id)
 
     print("\nINTEGRATION PASS -- RSVP write, read-back and delete all verified")
     return 0
