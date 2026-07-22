@@ -326,7 +326,7 @@ def _unknown_trip():
     return jsonify({"error": "Unknown trip"}), 404
 
 
-def flatten_trip_config(raw_config):
+def flatten_trip_config(raw_config, trip_id=None):
     if 'config' in raw_config and isinstance(raw_config['config'], dict):
         nested = raw_config.pop('config')
         for key, value in nested.items():
@@ -334,9 +334,10 @@ def flatten_trip_config(raw_config):
                 raw_config[key] = value
     # Derive every booking/media link from stored identity at serialization time.
     # Both /api/trips and /api/trips/published flow through here, so wiring it in
-    # one place covers both. See links.apply_links_to_config and
+    # one place covers both. trip_id keys the official-link lookup; every route
+    # knows its own id, so pass it through. See links.apply_links_to_config and
     # docs/DERIVED_LINKS_DESIGN.md.
-    links.apply_links_to_config(raw_config)
+    links.apply_links_to_config(raw_config, trip_id)
     return raw_config
 
 
@@ -752,7 +753,7 @@ def get_trips():
                 raw = _load_json(container, f"trips/{entry['id']}/config.json", default=None)
                 if raw is None:
                     continue
-                config = flatten_trip_config(raw)
+                config = flatten_trip_config(raw, entry["id"])
                 config["status"] = entry.get("status", "draft")
                 _apply_live_guests(container, entry["id"], config)
                 trips.append(config)
@@ -789,7 +790,7 @@ def get_published():
         raw = _load_json(container, f"trips/{target_id}/config.json", default=None)
         if raw is None:
             return jsonify({"error": "Trip config missing"}), 404
-        config = flatten_trip_config(raw)
+        config = flatten_trip_config(raw, target_id)
         config["status"] = "published"
         _apply_live_guests(container, target_id, config)
         return jsonify(config)
@@ -827,7 +828,8 @@ def rsvp(trip_id):
         def apply_rsvp(guests):
             if not isinstance(guests, list):
                 cfg = flatten_trip_config(
-                    _load_json(container, f"trips/{trip_id}/config.json", default={}) or {})
+                    _load_json(container, f"trips/{trip_id}/config.json", default={}) or {},
+                    trip_id)
                 guests = cfg.get("guests", []) if isinstance(cfg.get("guests"), list) else []
             for g in guests:
                 if (g.get("name") or "").strip().lower() == name.lower():
@@ -968,7 +970,8 @@ def admin_list_guests(trip_id):
         if not _trip_exists(container, trip_id):
             return _unknown_trip()
         config = flatten_trip_config(
-            _load_json(container, f"trips/{trip_id}/config.json", default={}) or {})
+            _load_json(container, f"trips/{trip_id}/config.json", default={}) or {},
+            trip_id)
         _apply_live_guests(container, trip_id, config, redact=False)
         return jsonify({"trip_id": trip_id, "guests": config["guests"]})
     except Exception as e:

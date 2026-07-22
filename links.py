@@ -21,6 +21,9 @@ This module is deliberately split into three layers:
 Nothing here reaches the network or Azure; it is all string transformation and
 is unit-tested offline.
 """
+import json
+import os
+import unicodedata
 from urllib.parse import quote
 
 # Every booking-surface URL prefix in the app is one of these named constants.
@@ -87,6 +90,100 @@ def _first(*values):
         if cleaned is not None:
             return cleaned
     return None
+
+
+# ----------------------------------------------------------- official link index
+# The derived map/flights/search link above is ALWAYS available -- it is rebuilt
+# from identity and can never be wrong about where it points. An "official" link
+# (the venue's own booking page, the airline's own site) is a different thing: it
+# cannot be derived, only looked up, and only from a human-verified source. That
+# source is data/official_links.json, keyed "{trip_id}|{kind}|{name}". If a venue
+# is not in that file it simply has no official link -- we NEVER guess a domain
+# from a name, which is the exact fabrication this whole refactor exists to kill.
+
+_OFFICIAL_LINKS_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "data", "official_links.json")
+
+_official_links_cache = None
+
+
+def _fold_quotes(text):
+    """Fold typographic apostrophes/quotes to a straight ' so a name stored with
+    a curly quote (L'Apogee, Rote Wand Chef's Table) matches one written with a
+    straight one, and vice versa."""
+    for ch in ("’", "‘", "ʼ", "′", "`", "´"):
+        text = text.replace(ch, "'")
+    return text
+
+
+def _normalize_name(name):
+    """Canonical form of a venue/airline name for lookup: NFC so accented forms
+    (Hotel Mont-Blanc, Val d'Isere) compare equal regardless of how the accent
+    was encoded, folded quotes, collapsed surrounding whitespace, casefolded so a
+    stray capitalisation cannot drop an otherwise-verified link."""
+    if not isinstance(name, str):
+        return ""
+    return _fold_quotes(unicodedata.normalize("NFC", name)).strip().casefold()
+
+
+def _official_key(trip_id, kind, name):
+    return f"{_clean(trip_id) or ''}|{(kind or '').lower()}|{_normalize_name(name)}"
+
+
+def load_official_links(path=None):
+    """Load and index data/official_links.json once, keyed by the NORMALISED
+    lookup key so accents and curly apostrophes resolve. A missing or malformed
+    file yields an empty index (the site then shows only the derived map link) --
+    never an error, and never a fabricated URL."""
+    global _official_links_cache
+    if path is None:
+        if _official_links_cache is not None:
+            return _official_links_cache
+        path = _OFFICIAL_LINKS_PATH
+    index = {}
+    try:
+        with open(path, encoding="utf-8") as fh:
+            raw = json.load(fh)
+        for key, entry in (raw.get("links") or {}).items():
+            parts = key.split("|", 2)
+            if len(parts) != 3:
+                continue
+            url = _clean(entry.get("url")) if isinstance(entry, dict) else _clean(entry)
+            if url is None:
+                continue
+            index[_official_key(parts[0], parts[1], parts[2])] = url
+    except (OSError, ValueError):
+        index = {}
+    if path == _OFFICIAL_LINKS_PATH:
+        _official_links_cache = index
+    return index
+
+
+def _lookup_official(index, trip_id, kind, name):
+    """The verified official URL for this item, or None. Never derives a URL."""
+    if not index:
+        return None
+    trip_id = _clean(trip_id)
+    name = _clean(name)
+    if trip_id is None or name is None:
+        return None
+    return index.get(_official_key(trip_id, kind, name))
+
+
+# The label on the official link is fixed per kind, EXCEPT flights, whose label
+# is the airline's own name (e.g. "SWISS") so it reads as "go to the airline".
+_OFFICIAL_LABELS = {"hotel": "Book here", "restaurant": "Reserve", "apres": "Reserve"}
+
+
+def _official_label(kind, item):
+    if kind == "flight":
+        return _first(item.get("airline"), item.get("name")) or "Airline site"
+    return _OFFICIAL_LABELS.get(kind, "Book here")
+
+
+def _map_label(kind):
+    """The derived link is a flight search for flights, a map for everything else."""
+    return "Search flights" if kind == "flight" else "Location"
 
 
 # --------------------------------------------------------------------- resolver
@@ -228,27 +325,55 @@ _PLACE_FIELDS = (("hotels", "hotel"), ("restaurants", "restaurant"),
                  ("apres_ski", "apres"), ("apres", "apres"), ("places", "place"))
 
 
-def _apply_to_item(item, kind, trip):
-    """Set booking_url / booking_url_alt on one item from its identity.
+def _apply_to_item(item, kind, trip, trip_id=None, official=None):
+    """Write both links onto one item from its identity.
 
-    Precedence: a non-empty booking_url_override wins outright (it is the one
-    sanctioned, human-verified surface). Otherwise the resolved primary/secondary
-    are emitted. booking_label is preserved untouched. When neither an override
-    nor a resolvable identity exists, no booking_url is written and the frontend
-    falls back to "#".
+    Every item carries TWO independent links, each with its own label, and a
+    label NEVER outlives the URL it describes:
+
+      * map_url / map_url_alt / map_label -- the DERIVED link. Always present when
+        identity resolves. Label "Location" for places, "Search flights" for
+        flights. This is what "booking_url" used to (wrongly) carry, mislabelled.
+      * booking_url / booking_label -- the OFFICIAL link. Present ONLY when a
+        verified URL exists. Precedence: a non-empty booking_url_override wins
+        outright; else data/official_links.json; else nothing at all -- and when
+        there is nothing, any stale booking_url/booking_label is REMOVED so a
+        "Book here" can never point at a map.
+
+    booking_url is kept as the official link (not the map) for frontend
+    compatibility; the map moves to its own map_* fields.
     """
     if not isinstance(item, dict):
         return
-    override = _clean(item.get("booking_url_override"))
-    resolved = resolve_link(build_link_ref(kind, item, trip))
-    if override is not None:
-        item["booking_url"] = override
-        if resolved and resolved.get("booking_url_alt"):
-            item["booking_url_alt"] = resolved["booking_url_alt"]
-    elif resolved is not None:
-        item["booking_url"] = resolved["booking_url"]
+    if official is None:
+        official = load_official_links()
+
+    ref = build_link_ref(kind, item, trip)
+    resolved = resolve_link(ref)
+
+    # 1. Derived link -- always available when identity resolves.
+    if resolved is not None:
+        item["map_url"] = resolved["booking_url"]
+        item["map_label"] = _map_label(kind)
         if resolved.get("booking_url_alt"):
-            item["booking_url_alt"] = resolved["booking_url_alt"]
+            item["map_url_alt"] = resolved["booking_url_alt"]
+        else:
+            item.pop("map_url_alt", None)
+    else:
+        for field in ("map_url", "map_url_alt", "map_label"):
+            item.pop(field, None)
+
+    # 2. Official link -- verified source only, never synthesised.
+    override = _clean(item.get("booking_url_override"))
+    official_url = override or _lookup_official(official, trip_id, kind, ref.get("name"))
+    if official_url:
+        item["booking_url"] = official_url
+        item["booking_label"] = _official_label(kind, item)
+    else:
+        item.pop("booking_url", None)
+        item.pop("booking_label", None)
+    # booking_url_alt is retired: the secondary map now lives in map_url_alt.
+    item.pop("booking_url_alt", None)
 
 
 def _apply_to_photos(photos):
@@ -334,29 +459,35 @@ def _ground_options(transport):
             yield segment
 
 
-def apply_links_to_config(config):
+def apply_links_to_config(config, trip_id=None, official=None):
     """Walk one trip config and derive every link in place. Returns the config.
 
-    This is the single entry point flatten_trip_config() calls. It is
-    idempotent: re-running on an already-derived config recomputes the same URLs
-    from the same identity.
+    This is the single entry point flatten_trip_config() calls. `trip_id` keys
+    the official-link lookup; when omitted it falls back to an id carried on the
+    config itself (id / trip_id / slug), and if none is found only the derived
+    map links are emitted. It is idempotent: re-running recomputes the same URLs
+    from the same identity and the same lookup.
     """
     if not isinstance(config, dict):
         return config
 
     trip = config
+    if trip_id is None:
+        trip_id = _first(config.get("id"), config.get("trip_id"), config.get("slug"))
+    if official is None:
+        official = load_official_links()
 
     for field, kind in _PLACE_FIELDS:
         for items in _place_lists(config.get(field)):
             for item in items:
-                _apply_to_item(item, kind, trip)
+                _apply_to_item(item, kind, trip, trip_id, official)
 
     for option in _consolidate_flights(config):
-        _apply_to_item(option, "flight", trip)
+        _apply_to_item(option, "flight", trip, trip_id, official)
 
     for options in _ground_options(config.get("transportation")):
         for option in options:
-            _apply_to_item(option, "ground_transport", trip)
+            _apply_to_item(option, "ground_transport", trip, trip_id, official)
 
     _apply_to_photos(config.get("photos"))
 
