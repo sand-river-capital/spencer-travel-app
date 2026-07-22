@@ -329,11 +329,14 @@ def _media_route_checks():
         r = client.get("/api/media/missing.jpg")
         check("missing blob -> 404", r.status_code == 404, r.status_code)
 
-        # Traversal: every one of these must 404, and none may cause a blob read
-        # for a path outside media/.
+        # Traversal + disallowed characters: every one of these must 404, and
+        # none may cause a blob read for a path outside media/. The last group
+        # exercises the positive allowlist (backslash, whitespace, percent escape,
+        # wildcard) rather than the normpath check.
         for attempt in ["../secrets.json", "..%2f..%2fsecrets.json",
                         "hotels/../../etc/passwd", "%2e%2e/%2e%2e/x",
-                        "....//secrets", "a/../../../b"]:
+                        "....//secrets", "a/../../../b",
+                        "hotels\\w.jpg", "a b.jpg", "star*.jpg"]:
             fake.requested.clear()
             r = client.get("/api/media/" + attempt)
             check(f"traversal {attempt!r} -> 404", r.status_code == 404, r.status_code)

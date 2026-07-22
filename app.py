@@ -53,6 +53,7 @@ import time
 import secrets
 import logging
 import posixpath
+import re
 import requests
 from datetime import datetime, timezone, timedelta
 from flask import Flask, request, jsonify, send_from_directory, session, Response
@@ -612,6 +613,14 @@ def index():
 # serves blobs from here and NOWHERE else -- see the traversal guard below.
 MEDIA_BLOB_PREFIX = "media/"
 
+# A media id is a POSIX-style relative path of ordinary filename characters:
+# letters, digits, and . _ - separated by /. This is a positive allowlist -- the
+# request path must match it in full before it is used to build a blob path, so
+# no request-controlled data reaches blob I/O unvalidated. Backslashes, percent
+# escapes, null bytes, whitespace and every other byte are rejected outright; the
+# normpath check below then handles the one thing an allowlist can't ("a/../b").
+_MEDIA_PATH_ALLOWED = re.compile(r"[A-Za-z0-9._/-]+")
+
 
 @app.route("/api/media/<path:media_path>")
 def get_media(media_path):
@@ -621,13 +630,16 @@ def get_media(media_path):
     read with the app's existing managed identity via get_blob_client(); there
     are no keys and no SAS anywhere on this path.
 
-    Path traversal is rejected structurally: the requested path is normalised
-    UNDER the media/ prefix and must still resolve within it. "../secrets.json",
-    "a/../../etc", and backslash tricks all collapse to something outside media/
-    and 404 before any blob call is made. Tested explicitly in tests/test_links.py.
+    Path traversal is rejected in two layers before any blob call is made. First
+    a positive allowlist (_MEDIA_PATH_ALLOWED): the path must be nothing but
+    ordinary filename characters, so backslashes, percent escapes, null bytes and
+    whitespace never reach the blob layer. Then the path is normalised UNDER the
+    media/ prefix and must still resolve within it, which catches "a/../../etc".
+    "../secrets.json" and friends all 404. Tested explicitly in tests/test_links.py.
     """
     resolved = posixpath.normpath(MEDIA_BLOB_PREFIX + media_path)
-    if "\\" in media_path or not resolved.startswith(MEDIA_BLOB_PREFIX):
+    if (not _MEDIA_PATH_ALLOWED.fullmatch(media_path)
+            or not resolved.startswith(MEDIA_BLOB_PREFIX)):
         # Not a 403: a 404 leaks nothing about what does or does not exist.
         return jsonify({"error": "Not found"}), 404
     try:

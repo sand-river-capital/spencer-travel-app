@@ -152,9 +152,14 @@ def main(argv=None):
         print(line)
     print(f"\n{len(changes)} change(s).")
 
-    # Fail loudly if migration somehow left a raw stored URL behind -- the whole
-    # point is that stored data no longer carries one.
-    leftover = links.find_stored_urls(trips_data)
+    # Fail loudly if migration left a raw *booking* URL behind -- dropping those
+    # is the whole point. Media URLs (src/photo/image) are intentionally out of
+    # scope for this migration -- image upload is a separate one -- so a leftover
+    # media URL is not a failure here even though find_stored_urls also knows
+    # about those fields. Scoping the guard to _URL_FIELDS_TO_DROP is what lets
+    # this run against real trip data (which still carries live photo srcs).
+    leftover = [(jp, val) for jp, val in links.find_stored_urls(trips_data)
+                if jp.rsplit(".", 1)[-1] in _URL_FIELDS_TO_DROP]
     if leftover:
         print("\nERROR: stored URL fields remain after migration:")
         for jp, val in leftover:
