@@ -1,25 +1,58 @@
 #!/usr/bin/env python3
-"""Spencer Travel App Backend - v55 - Managed identity + real admin login"""
+"""Spencer Travel App Backend - v56 - hardening + RSVP/chat endpoints.
+
+Changes vs v55:
+- FLASK_SECRET_KEY is now REQUIRED from the environment (sourced from a
+  kv-spencer keyvaultref) instead of being minted randomly per replica. A random
+  key invalidated every admin session on restart and did not survive scale-out.
+- RSVP (POST /api/trips/<id>/rsvp) and group chat (GET/POST /api/trips/<id>/chat)
+  are implemented with blob persistence. The frontend already called these; they
+  previously 404'd. Guest lists now overlay live RSVPs from guests/<id>.json.
+- Public endpoints no longer return raw exception text (info disclosure).
+- /api/scores uses shorter upstream timeouts and caches empty results briefly so
+  a slow/failing SQL proxy no longer makes every request pay the full round-trip.
+- Basic per-IP rate limiting on login, RSVP and chat (best-effort, in-memory).
+- Security headers, request-size cap, bounded session lifetime, input validation.
+- Version surfaced from APP_VERSION env instead of a hardcoded string.
+- Runs under gunicorn in production (see Dockerfile); app.run only for local dev.
+"""
 import os
 import json
-import secrets
 import hmac
+import secrets
+import logging
 import requests
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from flask import Flask, request, jsonify, send_from_directory, session
 from azure.identity import DefaultAzureCredential
 from azure.storage.blob import BlobServiceClient
+from azure.core.exceptions import ResourceNotFoundError
 
-app = Flask(__name__, static_folder='static')
+try:
+    from flask_limiter import Limiter
+    from flask_limiter.util import get_remote_address
+    _HAS_LIMITER = True
+except Exception:  # limiter is optional; the app must still run without it
+    _HAS_LIMITER = False
 
-# Session cookie hardening for the admin login
-app.secret_key = os.environ.get("FLASK_SECRET_KEY") or secrets.token_hex(32)
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger("spencer")
+
+app = Flask(__name__, static_folder="static")
+
+# Fail-closed on the session key: a missing value must be a startup error, not a
+# silently-random key (which would invalidate every admin session on restart and
+# across replicas). Sourced from kv-spencer via a keyvaultref Container App secret.
+app.secret_key = os.environ["FLASK_SECRET_KEY"]
 app.config.update(
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
     SESSION_COOKIE_SECURE=True,
+    PERMANENT_SESSION_LIFETIME=timedelta(hours=12),
+    MAX_CONTENT_LENGTH=256 * 1024,  # cap request bodies at 256 KB
 )
 
+APP_VERSION = os.environ.get("APP_VERSION", "v56")
 STORAGE_ACCOUNT = "datalakespencer"
 CONTAINER = "travel"
 
@@ -29,10 +62,28 @@ ADMIN_PASSWORD = os.environ["ADMIN_PASSWORD"]
 SQL_PROXY_URL = "https://ca-sql-proxy.icyforest-decca2b2.eastus2.azurecontainerapps.io/query"
 SQL_PROXY_KEY = os.environ["SQL_PROXY_KEY"]
 
+if _HAS_LIMITER:
+    limiter = Limiter(get_remote_address, app=app, default_limits=[], storage_uri="memory://")
+else:
+    limiter = None
+
+
+def _limit(rule):
+    """Apply a per-IP rate limit only if flask-limiter is available."""
+    def wrap(fn):
+        return limiter.limit(rule)(fn) if limiter else fn
+    return wrap
+
+
 _scores_cache = {"data": None, "timestamp": None}
 _conditions_cache = {"data": None, "timestamp": None}
 CACHE_TTL_SECONDS = 300
+EMPTY_CACHE_TTL = 30          # retry a failed/empty scores build sooner, but not every request
 CONDITIONS_CACHE_TTL = 1800
+SYNAPSE_TIMEOUT = 10          # was 30; two sequential calls could stall a request ~60s
+CHAT_MAX_MESSAGES = 500
+
+RESORT_TO_TRIP = {"kitzbuhel": "kitz-2027", "altabadia": "altabadia-2026"}
 
 RESORT_INFO = {
     "zermatt": {"wu_id": "13026", "lat": 46.0207, "lon": 7.7491, "alt": 1620, "name": "Zermatt"},
@@ -58,9 +109,31 @@ WEATHER_CODES = {
 
 _blob_credential = DefaultAzureCredential()
 
+
 def get_blob_client():
     account_url = f"https://{STORAGE_ACCOUNT}.blob.core.windows.net"
     return BlobServiceClient(account_url, credential=_blob_credential).get_container_client(CONTAINER)
+
+
+def _load_json(container, path, default=None):
+    """Load a JSON blob, returning `default` if it is missing or unreadable."""
+    try:
+        return json.loads(container.get_blob_client(path).download_blob().readall())
+    except ResourceNotFoundError:
+        return default
+    except Exception as e:
+        logger.warning("blob load failed for %s: %s", path, e)
+        return default
+
+
+def _save_json(container, path, obj):
+    container.get_blob_client(path).upload_blob(json.dumps(obj, indent=2), overwrite=True)
+
+
+def _fail(e, msg="Something went wrong", code=500):
+    """Log the real error server-side; return a generic message to the client."""
+    logger.exception("request error: %s", e)
+    return jsonify({"error": msg}), code
 
 
 def flatten_trip_config(raw_config):
@@ -71,25 +144,44 @@ def flatten_trip_config(raw_config):
                 raw_config[key] = value
     return raw_config
 
+
+def _apply_live_guests(container, trip_id, config):
+    """Overlay live RSVPs (guests/<id>.json) onto a trip config, if present."""
+    live = _load_json(container, f"guests/{trip_id}.json", default=None)
+    if isinstance(live, list):
+        config["guests"] = live
+    config.setdefault("guests", [])
+    return config
+
+
 def query_synapse(sql):
     try:
-        resp = requests.post(SQL_PROXY_URL, headers={"Content-Type": "application/json", "X-API-Key": SQL_PROXY_KEY}, json={"sql": sql}, timeout=30)
+        resp = requests.post(
+            SQL_PROXY_URL,
+            headers={"Content-Type": "application/json", "X-API-Key": SQL_PROXY_KEY},
+            json={"sql": sql}, timeout=SYNAPSE_TIMEOUT,
+        )
         return resp.json()
     except Exception as e:
+        logger.warning("synapse query failed: %s", e)
         return {"error": str(e)}
+
 
 def fetch_open_meteo(resort_id):
     info = RESORT_INFO.get(resort_id)
     if not info:
         return None
     try:
-        url = f"https://api.open-meteo.com/v1/forecast?latitude={info['lat']}&longitude={info['lon']}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,weather_code&timezone=auto&forecast_days=7"
+        url = (f"https://api.open-meteo.com/v1/forecast?latitude={info['lat']}&longitude={info['lon']}"
+               "&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,weather_code"
+               "&timezone=auto&forecast_days=7")
         resp = requests.get(url, timeout=15)
         if resp.status_code == 200:
             return resp.json()
-    except:
-        pass
+    except Exception as e:
+        logger.warning("open-meteo fetch failed for %s: %s", resort_id, e)
     return None
+
 
 def parse_open_meteo(data, resort_id):
     info = RESORT_INFO.get(resort_id, {})
@@ -121,10 +213,15 @@ def parse_open_meteo(data, resort_id):
         "forecast": forecast,
     }
 
+
 def compute_scores():
-    resort_sql = """SELECT resort_id, resort_name, resort_type, country, apres_score, vertical_m, pistes_km, expert_pct, transfer_mins, latitude, longitude, primary_gateway_apt FROM meridian.travel.dim_resort"""
+    resort_sql = ("SELECT resort_id, resort_name, resort_type, country, apres_score, vertical_m, "
+                  "pistes_km, expert_pct, transfer_mins, latitude, longitude, primary_gateway_apt "
+                  "FROM meridian.travel.dim_resort")
     resort_data = query_synapse(resort_sql)
-    snow_sql = """SELECT resort_id, AVG(snowfall_cm) as avg_daily_snowfall, SUM(snowfall_cm) / NULLIF(COUNT(DISTINCT year), 0) as avg_march_total FROM meridian.travel.fact_weather_march_historical GROUP BY resort_id"""
+    snow_sql = ("SELECT resort_id, AVG(snowfall_cm) as avg_daily_snowfall, "
+                "SUM(snowfall_cm) / NULLIF(COUNT(DISTINCT year), 0) as avg_march_total "
+                "FROM meridian.travel.fact_weather_march_historical GROUP BY resort_id")
     snow_data = query_synapse(snow_sql)
     snow_lookup = {}
     if "rows" in snow_data:
@@ -141,12 +238,16 @@ def compute_scores():
             snow_score = min(10, max(1, round(snow_info["avg_daily"] / 0.3)))
             terrain_raw = (vertical_m / 300 + pistes_km / 100 + expert_pct / 10) / 3 * 2.5
             terrain_score = min(10, max(1, round(terrain_raw)))
-            if transfer_mins <= 60: travel_score = 10
-            elif transfer_mins <= 90: travel_score = 8
-            elif transfer_mins <= 120: travel_score = 7
-            elif transfer_mins <= 180: travel_score = 5
-            else: travel_score = 3
-            RESORT_TO_TRIP = {"kitzbuhel": "kitz-2027", "altabadia": "altabadia-2026"}
+            if transfer_mins <= 60:
+                travel_score = 10
+            elif transfer_mins <= 90:
+                travel_score = 8
+            elif transfer_mins <= 120:
+                travel_score = 7
+            elif transfer_mins <= 180:
+                travel_score = 5
+            else:
+                travel_score = 3
             trip_id = RESORT_TO_TRIP.get(resort_id, f"{resort_id}-2027")
             if resort_type == "ski":
                 scores[trip_id] = {
@@ -156,128 +257,224 @@ def compute_scores():
                     "avg_daily_snowfall_cm": round(snow_info["avg_daily"], 2),
                     "avg_march_total_cm": round(snow_info["avg_march_total"], 1),
                     "vertical_m": vertical_m, "pistes_km": pistes_km,
-                    "expert_pct": expert_pct, "transfer_mins": transfer_mins
+                    "expert_pct": expert_pct, "transfer_mins": transfer_mins,
                 }
             else:
                 scores[trip_id] = {
                     "resort_id": resort_id, "name": resort_name, "country": country, "type": "beach",
-                    "sun": 9, "beaches": 9, "diving": 8, "travel": travel_score, "value": 5
+                    "sun": 9, "beaches": 9, "diving": 8, "travel": travel_score, "value": 5,
                 }
     try:
         container = get_blob_client()
-        overrides = json.loads(container.get_blob_client("scores/overrides.json").download_blob().readall())
+        overrides = _load_json(container, "scores/overrides.json", default={}) or {}
         for trip_id, override_data in overrides.items():
             if trip_id in scores:
                 for key, value in override_data.items():
                     if key != 'updated_at' and key in scores[trip_id]:
                         scores[trip_id][key] = value
                 scores[trip_id]['has_override'] = True
-    except:
-        pass
+    except Exception as e:
+        logger.warning("score overrides merge failed: %s", e)
     return scores
+
+
+def _scores_cache_fresh():
+    if not _scores_cache["timestamp"]:
+        return False
+    age = (datetime.now(timezone.utc) - _scores_cache["timestamp"]).total_seconds()
+    ttl = CACHE_TTL_SECONDS if _scores_cache["data"] else EMPTY_CACHE_TTL
+    return age < ttl
+
+
+@app.after_request
+def _security_headers(resp):
+    resp.headers.setdefault("X-Content-Type-Options", "nosniff")
+    resp.headers.setdefault("X-Frame-Options", "DENY")
+    resp.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    resp.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+    return resp
+
 
 @app.route("/health")
 def health():
-    return jsonify({"status": "ok", "timestamp": datetime.now(timezone.utc).isoformat(), "version": "v54"})
+    return jsonify({"status": "ok", "timestamp": datetime.now(timezone.utc).isoformat(), "version": APP_VERSION})
+
 
 @app.route("/")
 def index():
     return send_from_directory(app.static_folder, "index.html")
 
+
 @app.route("/api/scores")
 def get_scores():
     global _scores_cache
     now = datetime.now(timezone.utc)
-    if (_scores_cache["data"] and _scores_cache["timestamp"] and 
-        (now - _scores_cache["timestamp"]).total_seconds() < CACHE_TTL_SECONDS):
-        return jsonify({"scores": _scores_cache["data"], "cached": True, "computed_at": _scores_cache["timestamp"].isoformat()})
+    if _scores_cache_fresh():
+        return jsonify({"scores": _scores_cache["data"], "cached": True,
+                        "computed_at": _scores_cache["timestamp"].isoformat()})
     try:
         scores = compute_scores()
         _scores_cache = {"data": scores, "timestamp": now}
         return jsonify({"scores": scores, "cached": False, "computed_at": now.isoformat()})
     except Exception as e:
-        return jsonify({"error": str(e)}), 500
+        return _fail(e, "Unable to compute scores")
+
 
 @app.route("/api/conditions")
 def get_conditions():
     global _conditions_cache
     now = datetime.now(timezone.utc)
-    if (_conditions_cache["data"] and _conditions_cache["timestamp"] and 
-        (now - _conditions_cache["timestamp"]).total_seconds() < CONDITIONS_CACHE_TTL):
-        return jsonify({"conditions": _conditions_cache["data"], "cached": True, "fetched_at": _conditions_cache["timestamp"].isoformat()})
+    if (_conditions_cache["data"] and _conditions_cache["timestamp"] and
+            (now - _conditions_cache["timestamp"]).total_seconds() < CONDITIONS_CACHE_TTL):
+        return jsonify({"conditions": _conditions_cache["data"], "cached": True,
+                        "fetched_at": _conditions_cache["timestamp"].isoformat()})
     conditions = {}
     for resort_id in RESORT_INFO.keys():
         om_data = fetch_open_meteo(resort_id)
         if om_data and "daily" in om_data:
             conditions[resort_id] = parse_open_meteo(om_data, resort_id)
         else:
-            conditions[resort_id] = {"name": RESORT_INFO[resort_id].get("name", resort_id), "error": "Unable to fetch conditions"}
+            conditions[resort_id] = {"name": RESORT_INFO[resort_id].get("name", resort_id),
+                                     "error": "Unable to fetch conditions"}
     _conditions_cache = {"data": conditions, "timestamp": now}
     return jsonify({"conditions": conditions, "cached": False, "fetched_at": now.isoformat()})
+
 
 @app.route("/api/trips")
 def get_trips():
     try:
         container = get_blob_client()
-        registry = json.loads(container.get_blob_client("trips/registry.json").download_blob().readall())
+        registry = _load_json(container, "trips/registry.json", default=[]) or []
         trips = []
         for entry in registry:
             try:
-                raw = json.loads(container.get_blob_client(f"trips/{entry['id']}/config.json").download_blob().readall())
+                raw = _load_json(container, f"trips/{entry['id']}/config.json", default=None)
+                if raw is None:
+                    continue
                 config = flatten_trip_config(raw)
                 config["status"] = entry.get("status", "draft")
+                _apply_live_guests(container, entry["id"], config)
                 trips.append(config)
             except Exception as e:
-                print(f"Error loading {entry.get('id')}: {e}")
+                logger.warning("error loading trip %s: %s", entry.get("id"), e)
         return jsonify({"trips": trips})
     except Exception as e:
-        return jsonify({"error": str(e)}), 500
+        return _fail(e, "Unable to load trips")
+
 
 @app.route("/api/trips/published")
 def get_published():
     try:
         container = get_blob_client()
-        
-        # First, check settings.json for default_trip
         default_trip_id = None
-        try:
-            settings = json.loads(container.get_blob_client("settings.json").download_blob().readall())
+        settings = _load_json(container, "settings.json", default=None)
+        if isinstance(settings, dict):
             default_trip_id = settings.get("default_trip") or settings.get("published_trip")
-        except:
-            pass
-        
-        # Load registry
-        registry = json.loads(container.get_blob_client("trips/registry.json").download_blob().readall())
+
+        registry = _load_json(container, "trips/registry.json", default=[]) or []
         published_trips = [e for e in registry if e.get("status") == "published"]
-        
         if not published_trips:
             return jsonify({"error": "No published trip"}), 404
-        
-        # Find the target trip
+
         target_id = None
         if default_trip_id:
-            # Check if default_trip is actually published
             for entry in published_trips:
                 if entry["id"] == default_trip_id:
                     target_id = default_trip_id
                     break
-        
-        # Fallback to first published trip
         if not target_id:
             target_id = published_trips[0]["id"]
-        
-        # Load and return the trip config
-        raw = json.loads(container.get_blob_client(f"trips/{target_id}/config.json").download_blob().readall())
+
+        raw = _load_json(container, f"trips/{target_id}/config.json", default=None)
+        if raw is None:
+            return jsonify({"error": "Trip config missing"}), 404
         config = flatten_trip_config(raw)
         config["status"] = "published"
+        _apply_live_guests(container, target_id, config)
         return jsonify(config)
     except Exception as e:
-        return jsonify({"error": str(e)}), 500
+        return _fail(e, "Unable to load published trip")
+
+
+@app.route("/api/trips/<trip_id>/rsvp", methods=["POST"])
+@_limit("15 per minute")
+def rsvp(trip_id):
+    data = request.get_json(silent=True) or {}
+    name = (data.get("name") or "").strip()[:120]
+    if not name:
+        return jsonify({"error": "Name is required"}), 400
+    email = (data.get("email") or "").strip()[:200]
+    flight = (data.get("flight") or "").strip()[:200]
+    status = data.get("status", "confirmed")
+    if status not in ("confirmed", "pending", "declined"):
+        status = "confirmed"
+    try:
+        container = get_blob_client()
+        registry = _load_json(container, "trips/registry.json", default=[]) or []
+        if not any(e.get("id") == trip_id for e in registry):
+            return jsonify({"error": "Unknown trip"}), 404
+
+        guests = _load_json(container, f"guests/{trip_id}.json", default=None)
+        if not isinstance(guests, list):
+            cfg = flatten_trip_config(_load_json(container, f"trips/{trip_id}/config.json", default={}) or {})
+            guests = cfg.get("guests", []) if isinstance(cfg.get("guests"), list) else []
+
+        initials = "".join(p[0] for p in name.split()[:2]).upper() or name[:2].upper()
+        ts = datetime.now(timezone.utc).isoformat()
+        for g in guests:
+            if (g.get("name") or "").strip().lower() == name.lower():
+                g.update({"email": email or g.get("email", ""),
+                          "flight": flight or g.get("flight", ""),
+                          "status": status, "rsvp_at": ts})
+                g.setdefault("id", secrets.token_hex(6))
+                g.setdefault("initials", initials)
+                break
+        else:
+            guests.append({"id": secrets.token_hex(6), "name": name, "email": email,
+                           "flight": flight, "status": status, "initials": initials, "rsvp_at": ts})
+
+        _save_json(container, f"guests/{trip_id}.json", guests)
+        return jsonify({"success": True, "guests": guests})
+    except Exception as e:
+        return _fail(e, "Unable to save RSVP")
+
+
+@app.route("/api/trips/<trip_id>/chat", methods=["GET", "POST"])
+@_limit("40 per minute")
+def chat(trip_id):
+    try:
+        container = get_blob_client()
+        path = f"chat/{trip_id}.json"
+        if request.method == "GET":
+            messages = _load_json(container, path, default=[])
+            if not isinstance(messages, list):
+                messages = []
+            return jsonify({"messages": messages})
+
+        data = request.get_json(silent=True) or {}
+        sender = (data.get("sender") or "").strip()[:80]
+        message = (data.get("message") or "").strip()[:2000]
+        if not sender or not message:
+            return jsonify({"error": "sender and message are required"}), 400
+
+        messages = _load_json(container, path, default=[])
+        if not isinstance(messages, list):
+            messages = []
+        messages.append({"sender": sender, "message": message,
+                         "timestamp": datetime.now(timezone.utc).isoformat()})
+        messages = messages[-CHAT_MAX_MESSAGES:]
+        _save_json(container, path, messages)
+        return jsonify({"messages": messages})
+    except Exception as e:
+        return _fail(e, "Chat unavailable")
+
 
 def require_auth():
     return session.get("is_admin") is True
 
+
 @app.route("/api/admin/login", methods=["POST"])
+@_limit("10 per minute")
 def admin_login():
     data = request.get_json(silent=True) or {}
     password = data.get("password", "")
@@ -288,62 +485,67 @@ def admin_login():
         return jsonify({"success": True})
     return jsonify({"success": False, "error": "Incorrect password"}), 401
 
+
 @app.route("/api/admin/logout", methods=["POST"])
 def admin_logout():
     session.clear()
     return jsonify({"success": True})
 
+
 @app.route("/api/admin/session")
 def admin_session():
     return jsonify({"authenticated": session.get("is_admin") is True})
+
 
 @app.route("/api/admin/trips/<trip_id>/status", methods=["PATCH", "PUT"])
 def update_status(trip_id):
     if not require_auth():
         return jsonify({"error": "Unauthorized"}), 401
+    data = request.get_json(silent=True) or {}
+    new_status = data.get("status", "draft")
+    if new_status not in ("draft", "published", "archived"):
+        return jsonify({"error": "Invalid status"}), 400
     try:
-        data = request.get_json()
-        new_status = data.get("status", "draft")
         container = get_blob_client()
-        registry = json.loads(container.get_blob_client("trips/registry.json").download_blob().readall())
+        registry = _load_json(container, "trips/registry.json", default=[]) or []
         for entry in registry:
             if entry["id"] == trip_id:
                 entry["status"] = new_status
                 break
-        container.get_blob_client("trips/registry.json").upload_blob(json.dumps(registry, indent=2), overwrite=True)
-        try:
-            raw = json.loads(container.get_blob_client(f"trips/{trip_id}/config.json").download_blob().readall())
+        _save_json(container, "trips/registry.json", registry)
+        raw = _load_json(container, f"trips/{trip_id}/config.json", default=None)
+        if raw is not None:
             raw["status"] = new_status
-            container.get_blob_client(f"trips/{trip_id}/config.json").upload_blob(json.dumps(raw, indent=2), overwrite=True)
-        except:
-            pass
+            _save_json(container, f"trips/{trip_id}/config.json", raw)
         return jsonify({"success": True, "status": new_status})
     except Exception as e:
-        return jsonify({"error": str(e)}), 500
+        return _fail(e, "Unable to update status")
+
 
 @app.route("/api/admin/scores/<resort_id>", methods=["PUT", "PATCH"])
 def update_resort_score(resort_id):
     if not require_auth():
         return jsonify({"error": "Unauthorized"}), 401
+    data = request.get_json(silent=True) or {}
     try:
-        data = request.get_json()
         container = get_blob_client()
-        try:
-            overrides = json.loads(container.get_blob_client("scores/overrides.json").download_blob().readall())
-        except:
-            overrides = {}
-        if resort_id not in overrides:
-            overrides[resort_id] = {}
+        overrides = _load_json(container, "scores/overrides.json", default={}) or {}
+        overrides.setdefault(resort_id, {})
         for key in ['snow', 'terrain', 'apres', 'travel', 'value', 'sun', 'beaches', 'diving']:
             if key in data:
-                overrides[resort_id][key] = data[key]
+                try:
+                    v = float(data[key])
+                except (TypeError, ValueError):
+                    continue
+                overrides[resort_id][key] = max(0, min(10, v))
         overrides[resort_id]['updated_at'] = datetime.now(timezone.utc).isoformat()
-        container.get_blob_client("scores/overrides.json").upload_blob(json.dumps(overrides, indent=2), overwrite=True)
+        _save_json(container, "scores/overrides.json", overrides)
         global _scores_cache
         _scores_cache = {"data": None, "timestamp": None}
         return jsonify({"success": True, "resort_id": resort_id, "overrides": overrides[resort_id]})
     except Exception as e:
-        return jsonify({"error": str(e)}), 500
+        return _fail(e, "Unable to update score")
+
 
 @app.route("/api/admin/scores", methods=["GET"])
 def get_all_scores_admin():
@@ -351,10 +553,7 @@ def get_all_scores_admin():
         return jsonify({"error": "Unauthorized"}), 401
     try:
         container = get_blob_client()
-        try:
-            overrides = json.loads(container.get_blob_client("scores/overrides.json").download_blob().readall())
-        except:
-            overrides = {}
+        overrides = _load_json(container, "scores/overrides.json", default={}) or {}
         scores = compute_scores()
         for resort_id, override_data in overrides.items():
             if resort_id in scores:
@@ -364,31 +563,29 @@ def get_all_scores_admin():
                 scores[resort_id]['has_override'] = True
         return jsonify({"scores": scores, "overrides": overrides})
     except Exception as e:
-        return jsonify({"error": str(e)}), 500
+        return _fail(e, "Unable to load scores")
+
 
 @app.route("/api/admin/settings", methods=["GET", "PUT"])
 def admin_settings():
     if not require_auth():
         return jsonify({"error": "Unauthorized"}), 401
-    container = get_blob_client()
-    if request.method == "GET":
-        try:
-            settings = json.loads(container.get_blob_client("settings.json").download_blob().readall())
+    try:
+        container = get_blob_client()
+        if request.method == "GET":
+            settings = _load_json(container, "settings.json", default={}) or {}
             return jsonify(settings)
-        except:
-            return jsonify({})
-    else:
-        try:
-            data = request.get_json()
-            try:
-                settings = json.loads(container.get_blob_client("settings.json").download_blob().readall())
-            except:
-                settings = {}
-            settings.update(data)
-            container.get_blob_client("settings.json").upload_blob(json.dumps(settings, indent=2), overwrite=True)
-            return jsonify({"success": True, "settings": settings})
-        except Exception as e:
-            return jsonify({"error": str(e)}), 500
+        data = request.get_json(silent=True) or {}
+        if not isinstance(data, dict):
+            return jsonify({"error": "Invalid payload"}), 400
+        settings = _load_json(container, "settings.json", default={}) or {}
+        settings.update(data)
+        _save_json(container, "settings.json", settings)
+        return jsonify({"success": True, "settings": settings})
+    except Exception as e:
+        return _fail(e, "Unable to update settings")
+
 
 if __name__ == "__main__":
+    # Local development only; production runs under gunicorn (see Dockerfile).
     app.run(host="0.0.0.0", port=8080)
