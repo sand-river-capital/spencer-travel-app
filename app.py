@@ -52,9 +52,12 @@ import hmac
 import time
 import secrets
 import logging
+import posixpath
 import requests
 from datetime import datetime, timezone, timedelta
-from flask import Flask, request, jsonify, send_from_directory, session
+from flask import Flask, request, jsonify, send_from_directory, session, Response
+
+import links
 from azure.core import MatchConditions
 from azure.identity import DefaultAzureCredential
 from azure.storage.blob import BlobServiceClient
@@ -328,6 +331,11 @@ def flatten_trip_config(raw_config):
         for key, value in nested.items():
             if key not in raw_config:
                 raw_config[key] = value
+    # Derive every booking/media link from stored identity at serialization time.
+    # Both /api/trips and /api/trips/published flow through here, so wiring it in
+    # one place covers both. See links.apply_links_to_config and
+    # docs/DERIVED_LINKS_DESIGN.md.
+    links.apply_links_to_config(raw_config)
     return raw_config
 
 
@@ -598,6 +606,46 @@ def health():
 @app.route("/")
 def index():
     return send_from_directory(app.static_folder, "index.html")
+
+
+# Prefix under the `travel` container that self-hosted media lives at. The route
+# serves blobs from here and NOWHERE else -- see the traversal guard below.
+MEDIA_BLOB_PREFIX = "media/"
+
+
+@app.route("/api/media/<path:media_path>")
+def get_media(media_path):
+    """Serve a self-hosted media blob from travel/media/<path>.
+
+    Replaces the 122 images.unsplash.com photo URLs (8 already 404). Blobs are
+    read with the app's existing managed identity via get_blob_client(); there
+    are no keys and no SAS anywhere on this path.
+
+    Path traversal is rejected structurally: the requested path is normalised
+    UNDER the media/ prefix and must still resolve within it. "../secrets.json",
+    "a/../../etc", and backslash tricks all collapse to something outside media/
+    and 404 before any blob call is made. Tested explicitly in tests/test_links.py.
+    """
+    resolved = posixpath.normpath(MEDIA_BLOB_PREFIX + media_path)
+    if "\\" in media_path or not resolved.startswith(MEDIA_BLOB_PREFIX):
+        # Not a 403: a 404 leaks nothing about what does or does not exist.
+        return jsonify({"error": "Not found"}), 404
+    try:
+        container = get_blob_client()
+        try:
+            stream = container.get_blob_client(resolved).download_blob()
+        except ResourceNotFoundError:
+            return jsonify({"error": "Not found"}), 404
+        data = stream.readall()
+        settings = getattr(stream.properties, "content_settings", None)
+        content_type = getattr(settings, "content_type", None) or "application/octet-stream"
+        resp = Response(data, mimetype=content_type)
+        # Immutable: media ids are content-addressed on upload, so a given id
+        # never changes payload. A year is the max the spec allows.
+        resp.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+        return resp
+    except Exception as e:
+        return _fail(e, "Unable to load media")
 
 
 @app.route("/api/scores")
