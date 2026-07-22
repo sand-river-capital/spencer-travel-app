@@ -730,11 +730,17 @@ function RSVPPage({ trip, onRSVP }) {
   const handleSubmit = async () => {
     if (!name.trim()) return alert("Please enter your name");
     try {
-      await fetch(`/api/trips/${trip.id}/rsvp`, {
+      // fetch() does not throw on 4xx/5xx -- that is exactly how v55 shipped a
+      // "You're In!" screen on top of a 404. Check res.ok explicitly.
+      const res = await fetch(`/api/trips/${trip.id}/rsvp`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, flight, status: "confirmed" })
       });
+      if (!res.ok) throw new Error(`RSVP failed: ${res.status}`);
+      // The response carries only this caller's own entry ({success, guest}) --
+      // it deliberately no longer returns the whole roster. The refreshed guest
+      // list below comes from onRSVP() -> /api/trips.
       setSubmitted(true);
       if (onRSVP) onRSVP();
     } catch (e) {
