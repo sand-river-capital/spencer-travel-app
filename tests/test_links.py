@@ -263,7 +263,7 @@ def run():
           flight["map_url"].startswith(links.GOOGLE_FLIGHTS_PREFIX)
           and flight["map_label"] == "Search flights", flight)
     check("flight official link is the airline site from the data file",
-          flight.get("booking_url") == "https://www.swiss.com/us/en/flights/new-york-jfk/geneva-gva",
+          flight.get("booking_url") == "https://www.swiss.com/",
           flight)
     check("flight official link is labelled from the airline name",
           flight.get("booking_label") == "SWISS", flight)
@@ -289,7 +289,7 @@ def run():
         "hotels": [{"name": "W Verbier", "locality": "Verbier",
                     "booking_url": "https://old-fabricated.example/dead",
                     "booking_label": "Book here"}],
-        "restaurants": {"list": [{"name": "La Marlénaz", "locality": "Verbier"}]},
+        "restaurants": {"list": [{"name": "Restaurant Nowhere (fixture)", "locality": "Verbier"}]},
         "flights": {"options": [{"name": "SWISS International Air Lines · Non-Stop",
                                  "airline": "SWISS", "flight_number": "LX 23",
                                  "origin_iata": "JFK", "dest_iata": "GVA"}]},
