@@ -172,7 +172,7 @@ def _lookup_official(index, trip_id, kind, name):
 
 # The label on the official link is fixed per kind, EXCEPT flights, whose label
 # is the airline's own name (e.g. "SWISS") so it reads as "go to the airline".
-_OFFICIAL_LABELS = {"hotel": "Book here", "restaurant": "Reserve", "apres": "Reserve"}
+_OFFICIAL_LABELS = {"hotel": "Book here", "restaurant": "Reserve", "apres": "Website"}
 
 
 def _official_label(kind, item):
