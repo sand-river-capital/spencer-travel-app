@@ -312,6 +312,10 @@
       "url": "https://www.zilair.com/",
       "basis": "HTTP 200 measured 2026-07-22"
     },
+    "stanton-2027|apres|Krazy Kanguruh": {
+      "url": "https://www.krazykanguruh.com/en/",
+      "basis": "supplied by Jason; DNS resolves but the site refuses connections from datacenter IPs, so human-verified rather than fetched"
+    },
     "stanton-2027|apres|Mooserwirt": {
       "url": "https://www.mooserwirt.at/",
       "basis": "200 and page content mentions the resort town"
