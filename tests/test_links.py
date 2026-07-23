@@ -179,11 +179,18 @@ def run():
     check("hotel official link is labelled 'Book here'",
           hotel["booking_label"] == "Book here", hotel)
 
-    print("\nrestaurant/apres official links are labelled 'Reserve'")
+    print("\nofficial-link labels are per kind and never overclaim")
     rest = {"name": "Le Vingt-Deux", "locality": "Verbier"}
     links._apply_to_item(rest, "restaurant", {}, "verbier-2027", official)
     check("restaurant official link is labelled 'Reserve'",
           rest.get("booking_label") == "Reserve", rest)
+
+    # An apres bar is not a table you book. "Reserve" claimed something the
+    # destination does not offer -- same class of error as "Book here" on a map.
+    apres = {"name": "Krazy Kanguruh", "locality": "St. Anton"}
+    links._apply_to_item(apres, "apres", {}, "stanton-2027", official)
+    check("apres official link is labelled 'Website', NEVER 'Reserve'",
+          apres.get("booking_label") in (None, "Website"), apres)
 
     print("\nplace with NO official entry shows only the map link, and no stale label")
     # Seed a stale booking_url/booking_label as older data would carry -- the bug
