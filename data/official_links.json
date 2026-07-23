@@ -85,6 +85,10 @@
       "url": "https://www.hameaualbert.fr/",
       "basis": "domain root reachable 200; original deep path was invalid"
     },
+    "chamonix-2027|restaurant|La Cabane des Praz": {
+      "url": "https://www.restaurant-cabane-chamonix.com/",
+      "basis": "supplied by Jason; 200 and page mentions the resort town"
+    },
     "chamonix-2027|restaurant|La Maison Carrier": {
       "url": "https://www.hameaualbert.fr/",
       "basis": "domain root reachable 200; original deep path was invalid"
@@ -96,6 +100,10 @@
     "chamonix-2027|restaurant|Les Vieilles Luges": {
       "url": "https://www.vieillesluges.com/",
       "basis": "200 and page content mentions the resort town"
+    },
+    "courchevel-2027|apres|La Grange": {
+      "url": "https://lagrangeapizza-courchevel.com/",
+      "basis": "supplied by Jason; 200 and page mentions the resort town"
     },
     "courchevel-2027|flight|SWISS International Air Lines · Non-Stop": {
       "url": "https://www.swiss.com/",
@@ -110,6 +118,10 @@
       "url": "https://www.lek2palace.com/en/",
       "basis": "HTTP 200 measured 2026-07-22"
     },
+    "courchevel-2027|hotel|L’Apogée (Oetker Collection)": {
+      "url": "https://www.oetkerhotels.com/hotels/lapogee-courchevel/",
+      "basis": "supplied by Jason from a browser; 429 to automation"
+    },
     "courchevel-2027|restaurant|Baumanière 1850": {
       "url": "https://www.hotelstrato.com/en/restaurants/baumani%C3%A8re-1850/",
       "basis": "HTTP 200 measured 2026-07-22"
@@ -121,6 +133,10 @@
     "courchevel-2027|restaurant|Le 1920 (La Sivolière)": {
       "url": "https://www.hotel-la-sivoliere.com/",
       "basis": "domain root reachable 200; original deep path was invalid"
+    },
+    "courchevel-2027|restaurant|Le 1947 (Cheval Blanc)": {
+      "url": "https://www.chevalblanc.com/en/maison/courchevel/restaurants-and-bars/le-1947-cheval-blanc/",
+      "basis": "supplied by Jason from a browser; 403 to automation"
     },
     "courchevel-2027|restaurant|Le Chabichou": {
       "url": "https://www.chabichou-courchevel.com/en/restaurants/le-chabichou.html",
@@ -218,6 +234,10 @@
       "url": "https://zumarestaurant.com/locations/kitzbuhel/",
       "basis": "HTTP 200 measured 2026-07-22"
     },
+    "lech-2027|apres|Fux Bar": {
+      "url": "https://www.fux-mi.net/",
+      "basis": "supplied by Jason; 200"
+    },
     "lech-2027|flight|Austrian via Vienna to Innsbruck": {
       "url": "https://www.austrian.com/",
       "basis": "airline domain root",
@@ -314,6 +334,10 @@
       "url": "https://www.raffl.com/",
       "basis": "domain root reachable 200; original deep path was invalid"
     },
+    "stanton-2027|restaurant|Hospiz Alm (Arlberg Hospiz)": {
+      "url": "https://www.arlberghospiz-alm.at/en/",
+      "basis": "supplied by Jason; 200, domain matches venue"
+    },
     "stanton-2027|restaurant|Mooser Hotel Restaurant": {
       "url": "https://www.mooserhotel.at/en/restaurant/",
       "basis": "HTTP 200 measured 2026-07-22"
@@ -351,6 +375,10 @@
       "url": "https://www.hotellesbarmes.com/en/",
       "basis": "HTTP 200 measured 2026-07-22"
     },
+    "valdisere-2027|hotel|Le Refuge de Solaise": {
+      "url": "https://www.lerefuge-valdisere.com/",
+      "basis": "supplied by Jason; 200 and page mentions the resort town"
+    },
     "valdisere-2027|restaurant|La Folie Douce": {
       "url": "https://www.lafoliedouce.com/",
       "basis": "domain root reachable 200; original deep path was invalid"
@@ -362,6 +390,10 @@
     "valdisere-2027|restaurant|L’Atelier d’Edmond": {
       "url": "https://www.latelierdedmond.fr/",
       "basis": "200 and page content mentions the resort town"
+    },
+    "verbier-2027|apres|Big Ben Bar": {
+      "url": "https://www.verbier.com/bars-and-clubs/big-ben-pub",
+      "basis": "supplied by Jason; 200 and page mentions the resort town"
     },
     "verbier-2027|apres|Farm Club": {
       "url": "https://www.farm-club.com/",
@@ -376,9 +408,21 @@
       "basis": "airline domain root",
       "note": "root substituted for stored path"
     },
+    "verbier-2027|hotel|Cordée des Alpes": {
+      "url": "https://www.kvhotels.com/en/hotel-la-cordee-des-alpes-en/",
+      "basis": "supplied by Jason; 200 and page mentions the resort town"
+    },
     "verbier-2027|hotel|Le Chalet d'Adrien": {
       "url": "https://chalet-adrien.com/en/",
       "basis": "HTTP 200 measured 2026-07-22"
+    },
+    "verbier-2027|hotel|W Verbier": {
+      "url": "https://www.marriott.com/en-us/hotels/gvawh-w-verbier/overview/",
+      "basis": "supplied by Jason from a browser; 403 to automation"
+    },
+    "verbier-2027|restaurant|Fer à Cheval": {
+      "url": "https://www.verbier.com/restaurants/fer-a-cheval",
+      "basis": "supplied by Jason; 200 and page mentions the resort town"
     },
     "verbier-2027|restaurant|Gilles Varone": {
       "url": "https://gillesvarone.ch/",
@@ -387,6 +431,18 @@
     "verbier-2027|restaurant|Hôtel de Ville Crissier": {
       "url": "https://www.restaurantcrissier.com/en/",
       "basis": "HTTP 200 measured 2026-07-22"
+    },
+    "verbier-2027|restaurant|La Marlénaz": {
+      "url": "https://www.kvhotels.com/fr/restaurant-verbier-la-marlenaz/",
+      "basis": "supplied by Jason; 200 and page mentions the resort town"
+    },
+    "verbier-2027|restaurant|La Table d'Adrien": {
+      "url": "https://chalet-adrien.com/restaurants-bar/la-table-dadrien/",
+      "basis": "supplied by Jason; 200 and page mentions the resort town"
+    },
+    "verbier-2027|restaurant|Le Carrefour": {
+      "url": "https://www.lecarrefour.ch/",
+      "basis": "supplied by Jason; 200, domain matches venue"
     },
     "verbier-2027|restaurant|Le Vingt-Deux": {
       "url": "https://www.seeverbier.com/restaurants/le-22-table-dhotes-verbier-746560",
@@ -456,5 +512,6 @@
       "basis": "HTTP 200 measured 2026-07-22"
     }
   },
-  "_correction_2026-07-22b": "Recovered venue sites in a second pass. Many dropped URLs had REAL domains with fabricated paths - testing the domain root recovered them. Guessed domains were content-verified (the page must mention the resort town); 14 candidates returned HTTP 200 yet were unrelated businesses (bananas.com, grange.com, piccadilly.com, take-five.com) and were rejected. A 200 proves reachability, never identity."
+  "_correction_2026-07-22b": "Recovered venue sites in a second pass. Many dropped URLs had REAL domains with fabricated paths - testing the domain root recovered them. Guessed domains were content-verified (the page must mention the resort town); 14 candidates returned HTTP 200 yet were unrelated businesses (bananas.com, grange.com, piccadilly.com, take-five.com) and were rejected. A 200 proves reachability, never identity.",
+  "_correction_2026-07-23": "Third pass: venue sites supplied by Jason and Spencer from a browser. Each fetched; most returned 200 with the resort town present in the page. A few large-brand sites (Marriott, Oetker, Cheval Blanc) return 403/429 to any automated request and are recorded as human-verified. Two candidates were REJECTED pending confirmation: lekudeta.ch resolves to a Geneva/Carouge restaurant, not Courchevel; vonston.com/mangeoire returned 200 but never mentions Courchevel."
 }
