@@ -18,17 +18,33 @@
       "url": "https://www.ciasasalares.it/en/",
       "basis": "HTTP 200 measured 2026-07-22"
     },
+    "altabadia-2026|hotel|Hotel La Perla": {
+      "url": "https://www.hotellaperla.it/",
+      "basis": "domain root reachable 200; original deep path was invalid"
+    },
     "altabadia-2026|hotel|Rosa Alpina (San Cassiano)": {
       "url": "https://www.rosalpina.it/en/",
       "basis": "HTTP 200 measured 2026-07-22"
+    },
+    "altabadia-2026|restaurant|A Taste for Skiing (Gourmet Ski Safari)": {
+      "url": "https://www.altabadia.org/",
+      "basis": "domain root reachable 200; original deep path was invalid"
     },
     "altabadia-2026|restaurant|Club Moritzino": {
       "url": "https://www.moritzino.it/en/",
       "basis": "HTTP 200 measured 2026-07-22"
     },
+    "altabadia-2026|restaurant|La Siriola (Ciasa Salares)": {
+      "url": "https://www.ciasasalares.it/",
+      "basis": "domain root reachable 200; original deep path was invalid"
+    },
     "altabadia-2026|restaurant|La Stüa de Michil (La Perla)": {
       "url": "https://www.lastuademichil.it/en/",
       "basis": "HTTP 200 measured 2026-07-22"
+    },
+    "altabadia-2026|restaurant|L’Murin (La Perla)": {
+      "url": "https://www.hotellaperla.it/",
+      "basis": "domain root reachable 200; original deep path was invalid"
     },
     "altabadia-2026|restaurant|St. Hubertus (Rosa Alpina)": {
       "url": "https://www.rosalpina.it/en/dining/st-hubertus/",
@@ -43,6 +59,10 @@
       "url": "https://www.thaiairways.com/",
       "basis": "airline domain root",
       "note": "stored root"
+    },
+    "chamonix-2027|apres|Chambre Neuf": {
+      "url": "https://www.chambreneuf.com/",
+      "basis": "200 and page content mentions the resort town"
     },
     "chamonix-2027|flight|SWISS International Air Lines · Non-Stop": {
       "url": "https://www.swiss.com/",
@@ -60,6 +80,22 @@
     "chamonix-2027|hotel|Le Hameau Albert 1er": {
       "url": "https://www.hameaualbert.fr/en/",
       "basis": "HTTP 200 measured 2026-07-22"
+    },
+    "chamonix-2027|restaurant|Albert 1er": {
+      "url": "https://www.hameaualbert.fr/",
+      "basis": "domain root reachable 200; original deep path was invalid"
+    },
+    "chamonix-2027|restaurant|La Maison Carrier": {
+      "url": "https://www.hameaualbert.fr/",
+      "basis": "domain root reachable 200; original deep path was invalid"
+    },
+    "chamonix-2027|restaurant|Le Matafan": {
+      "url": "https://www.hotelmontblancchamonix.com/",
+      "basis": "domain root reachable 200; original deep path was invalid"
+    },
+    "chamonix-2027|restaurant|Les Vieilles Luges": {
+      "url": "https://www.vieillesluges.com/",
+      "basis": "200 and page content mentions the resort town"
     },
     "courchevel-2027|flight|SWISS International Air Lines · Non-Stop": {
       "url": "https://www.swiss.com/",
@@ -82,6 +118,10 @@
       "url": "https://www.lek2palace.com/en/restaurants/kintessence/",
       "basis": "HTTP 200 measured 2026-07-22"
     },
+    "courchevel-2027|restaurant|Le 1920 (La Sivolière)": {
+      "url": "https://www.hotel-la-sivoliere.com/",
+      "basis": "domain root reachable 200; original deep path was invalid"
+    },
     "courchevel-2027|restaurant|Le Chabichou": {
       "url": "https://www.chabichou-courchevel.com/en/restaurants/le-chabichou.html",
       "basis": "HTTP 200 measured 2026-07-22"
@@ -89,6 +129,10 @@
     "courchevel-2027|restaurant|Le Sarkara": {
       "url": "https://www.lek2palace.com/en/restaurants/le-sarkara/",
       "basis": "HTTP 200 measured 2026-07-22"
+    },
+    "courchevel-2027|restaurant|Sylvestre Wahid": {
+      "url": "https://www.lesgrandesalpes.com/",
+      "basis": "domain root reachable 200; original deep path was invalid"
     },
     "fiji-2027|flight|Singapore Airlines via Singapore": {
       "url": "https://www.singaporeair.com/",
@@ -104,6 +148,10 @@
       "url": "https://www.pacificislandair.com/",
       "basis": "HTTP 200 measured 2026-07-22"
     },
+    "kitz-2027|apres|The Londoner": {
+      "url": "https://thelondoner.at/",
+      "basis": "supplied by Jason, verified 200"
+    },
     "kitz-2027|flight|Austrian via Vienna to Innsbruck": {
       "url": "https://www.austrian.com/",
       "basis": "airline domain root",
@@ -118,6 +166,10 @@
       "url": "https://www.dasreisch.com/en",
       "basis": "HTTP 200 measured 2026-07-22"
     },
+    "kitz-2027|hotel|Grand Tirolia": {
+      "url": "https://www.hommage-hotels.com/en/grand-tirolia-kitzbuehel/our-hotel",
+      "basis": "supplied by Jason, verified 200"
+    },
     "kitz-2027|hotel|Hotel Goldener Greif": {
       "url": "https://www.greifkitz.at/en/",
       "basis": "HTTP 200 measured 2026-07-22"
@@ -130,6 +182,10 @@
       "url": "https://www.hotel-kitzhof.com/",
       "basis": "HTTP 200 measured 2026-07-22"
     },
+    "kitz-2027|hotel|Hotel Tennerhof (Relais & Châteaux)": {
+      "url": "https://www.tennerhof.com/",
+      "basis": "domain root reachable 200; original deep path was invalid"
+    },
     "kitz-2027|hotel|Hotel Tiefenbrunner 1810": {
       "url": "https://www.tiefenbrunner1810.at/en/",
       "basis": "HTTP 200 measured 2026-07-22"
@@ -141,6 +197,10 @@
     "kitz-2027|restaurant|Bichlhof Gourmet Restaurant": {
       "url": "https://www.bichlhof.at/en/",
       "basis": "HTTP 200 measured 2026-07-22"
+    },
+    "kitz-2027|restaurant|Neuwirt": {
+      "url": "https://www.neuwirtkitz.com/",
+      "basis": "supplied by Jason, verified 200"
     },
     "kitz-2027|restaurant|Rozu Sushi Lounge (Schlosshotel Kitzbühel)": {
       "url": "https://offers.schlosshotel-kitzbuehel.com/en/rozusushi",
@@ -184,9 +244,17 @@
       "url": "https://www.burgvitalresort.com/en/restaurants/griggeler-stuba/",
       "basis": "HTTP 200 measured 2026-07-22"
     },
+    "lech-2027|restaurant|Post Stuben": {
+      "url": "https://www.postlech.com/",
+      "basis": "domain root reachable 200; original deep path was invalid"
+    },
     "lech-2027|restaurant|Rote Wand Chef’s Table": {
       "url": "https://www.rotewand.com/en/chefs-table/",
       "basis": "HTTP 200 measured 2026-07-22"
+    },
+    "lech-2027|restaurant|Rote Wand Living (Fondue)": {
+      "url": "https://www.rotewand.com/",
+      "basis": "domain root reachable 200; original deep path was invalid"
     },
     "lech-2027|restaurant|Rüfialp": {
       "url": "https://www.ruefikopf.at/",
@@ -220,6 +288,10 @@
       "url": "https://www.zilair.com/",
       "basis": "HTTP 200 measured 2026-07-22"
     },
+    "stanton-2027|apres|Mooserwirt": {
+      "url": "https://www.mooserwirt.at/",
+      "basis": "200 and page content mentions the resort town"
+    },
     "stanton-2027|flight|Austrian via Vienna · One Stop to Innsbruck": {
       "url": "https://www.austrian.com/",
       "basis": "airline domain root",
@@ -234,6 +306,14 @@
       "url": "https://www.mooserhotel.at/en/",
       "basis": "HTTP 200 measured 2026-07-22"
     },
+    "stanton-2027|hotel|Hotel Tannenhof": {
+      "url": "https://www.tannenhof.com/",
+      "basis": "domain root reachable 200; original deep path was invalid"
+    },
+    "stanton-2027|hotel|Raffl’s St. Antoner Hof": {
+      "url": "https://www.raffl.com/",
+      "basis": "domain root reachable 200; original deep path was invalid"
+    },
     "stanton-2027|restaurant|Mooser Hotel Restaurant": {
       "url": "https://www.mooserhotel.at/en/restaurant/",
       "basis": "HTTP 200 measured 2026-07-22"
@@ -241,6 +321,22 @@
     "stanton-2027|restaurant|MooserWirt (Après-Ski)": {
       "url": "https://www.mooserwirt.at/",
       "basis": "HTTP 200 measured 2026-07-22"
+    },
+    "stanton-2027|restaurant|Raffl Stube": {
+      "url": "https://www.raffl.com/",
+      "basis": "domain root reachable 200; original deep path was invalid"
+    },
+    "stanton-2027|restaurant|Verwallstube": {
+      "url": "https://www.stantonamarlberg.com/",
+      "basis": "domain root reachable 200; original deep path was invalid"
+    },
+    "valdisere-2027|apres|Doudoune Club": {
+      "url": "https://www.doudouneclub.com/",
+      "basis": "200 and page content mentions the resort town"
+    },
+    "valdisere-2027|apres|La Folie Douce": {
+      "url": "https://www.lafoliedouce.com/",
+      "basis": "domain root reachable 200; original deep path was invalid"
     },
     "valdisere-2027|flight|SWISS International Air Lines · Non-Stop": {
       "url": "https://www.swiss.com/",
@@ -255,6 +351,26 @@
       "url": "https://www.hotellesbarmes.com/en/",
       "basis": "HTTP 200 measured 2026-07-22"
     },
+    "valdisere-2027|restaurant|La Folie Douce": {
+      "url": "https://www.lafoliedouce.com/",
+      "basis": "domain root reachable 200; original deep path was invalid"
+    },
+    "valdisere-2027|restaurant|La Table de l’Ours": {
+      "url": "https://www.hotellesbarmes.com/",
+      "basis": "domain root reachable 200; original deep path was invalid"
+    },
+    "valdisere-2027|restaurant|L’Atelier d’Edmond": {
+      "url": "https://www.latelierdedmond.fr/",
+      "basis": "200 and page content mentions the resort town"
+    },
+    "verbier-2027|apres|Farm Club": {
+      "url": "https://www.farm-club.com/",
+      "basis": "200 and page content mentions the resort town"
+    },
+    "verbier-2027|apres|Pub Mont Fort": {
+      "url": "https://www.pubmontfort.com/",
+      "basis": "200 and page content mentions the resort town"
+    },
     "verbier-2027|flight|SWISS International Air Lines · Non-Stop": {
       "url": "https://www.swiss.com/",
       "basis": "airline domain root",
@@ -263,6 +379,10 @@
     "verbier-2027|hotel|Le Chalet d'Adrien": {
       "url": "https://chalet-adrien.com/en/",
       "basis": "HTTP 200 measured 2026-07-22"
+    },
+    "verbier-2027|restaurant|Gilles Varone": {
+      "url": "https://gillesvarone.ch/",
+      "basis": "domain root reachable 200; original deep path was invalid"
     },
     "verbier-2027|restaurant|Hôtel de Ville Crissier": {
       "url": "https://www.restaurantcrissier.com/en/",
@@ -282,6 +402,18 @@
       "basis": "airline domain root",
       "note": "stored root"
     },
+    "zermatt-2027|apres|Elsie's Bar": {
+      "url": "https://www.elsiesbar.ch/",
+      "basis": "200 and page content mentions the resort town"
+    },
+    "zermatt-2027|apres|Hennu Stall": {
+      "url": "https://www.hennustall.ch/",
+      "basis": "200 and page content mentions the resort town"
+    },
+    "zermatt-2027|apres|Papperla Pub": {
+      "url": "https://www.papperla-pub.ch/",
+      "basis": "200 and page content mentions the resort town"
+    },
     "zermatt-2027|flight|SWISS International Air Lines · Non-Stop": {
       "url": "https://www.swiss.com/",
       "basis": "airline domain root",
@@ -299,6 +431,10 @@
       "url": "https://www.the-omnia.ch/en/",
       "basis": "HTTP 200 measured 2026-07-22"
     },
+    "zermatt-2027|restaurant|After Seven": {
+      "url": "https://www.backstagehotel.ch/",
+      "basis": "domain root reachable 200; original deep path was invalid"
+    },
     "zermatt-2027|restaurant|Alpine Gourmet Prato Borni": {
       "url": "https://www.zermatterhof.ch/restaurants-and-bars/?lang=en",
       "basis": "HTTP 200 measured 2026-07-22"
@@ -307,9 +443,18 @@
       "url": "https://www.brasserieuno.com/",
       "basis": "HTTP 200 measured 2026-07-22"
     },
+    "zermatt-2027|restaurant|Chez Vrony": {
+      "url": "https://www.chezvrony.ch/",
+      "basis": "domain root reachable 200; original deep path was invalid"
+    },
+    "zermatt-2027|restaurant|Findlerhof": {
+      "url": "https://www.findlerhof.ch/",
+      "basis": "domain root reachable 200; original deep path was invalid"
+    },
     "zermatt-2027|restaurant|Ristorante Capri": {
       "url": "https://www.montcervinpalace.ch/en/restaurants-bars/ristorante-capri/",
       "basis": "HTTP 200 measured 2026-07-22"
     }
-  }
+  },
+  "_correction_2026-07-22b": "Recovered venue sites in a second pass. Many dropped URLs had REAL domains with fabricated paths - testing the domain root recovered them. Guessed domains were content-verified (the page must mention the resort town); 14 candidates returned HTTP 200 yet were unrelated businesses (bananas.com, grange.com, piccadilly.com, take-five.com) and were rejected. A 200 proves reachability, never identity."
 }
