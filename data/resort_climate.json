@@ -1,0 +1,216 @@
+{
+  "_source": "Open-Meteo Historical Archive API (ERA5), 2005-2024",
+  "_generated": "2026-07-23",
+  "_note": "Village-elevation reanalysis. snow_depth is modelled at the valley point, so absolute values run low vs on-mountain pistes; use for RELATIVE comparison across resorts and for year-to-year reliability, not as piste depth.",
+  "resorts": {
+    "zermatt-2027": {
+      "name": "Zermatt",
+      "village_elevation_m": 1613.0,
+      "trip_window": {
+        "avg_snow_depth_cm": 179.7,
+        "min_snow_depth_cm": 91.0,
+        "max_snow_depth_cm": 275.0,
+        "avg_snowfall_cm_per_day": 2.2,
+        "avg_high_c": 2.8,
+        "avg_low_c": -4.8,
+        "years_sampled": 20,
+        "strong_base_pct": 95,
+        "median_depth_cm": 168.7
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 151.1,
+        "max_snow_depth_cm": 299.0,
+        "avg_snowfall_cm_per_day": 2.3,
+        "avg_high_c": 0.8,
+        "avg_low_c": -6.1,
+        "season": "Dec-Mar"
+      }
+    },
+    "verbier-2027": {
+      "name": "Verbier",
+      "village_elevation_m": 1496.0,
+      "trip_window": {
+        "avg_snow_depth_cm": 171.2,
+        "min_snow_depth_cm": 94.0,
+        "max_snow_depth_cm": 263.0,
+        "avg_snowfall_cm_per_day": 2.4,
+        "avg_high_c": 3.7,
+        "avg_low_c": -5.6,
+        "years_sampled": 20,
+        "strong_base_pct": 100,
+        "median_depth_cm": 167.1
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 139.4,
+        "max_snow_depth_cm": 284.0,
+        "avg_snowfall_cm_per_day": 2.7,
+        "avg_high_c": 1.0,
+        "avg_low_c": -8.0,
+        "season": "Dec-Mar"
+      }
+    },
+    "kitz-2027": {
+      "name": "Kitzbühel",
+      "village_elevation_m": 758.0,
+      "trip_window": {
+        "avg_snow_depth_cm": 111.6,
+        "min_snow_depth_cm": 33.0,
+        "max_snow_depth_cm": 182.0,
+        "avg_snowfall_cm_per_day": 1.8,
+        "avg_high_c": 7.8,
+        "avg_low_c": -2.2,
+        "years_sampled": 20,
+        "strong_base_pct": 40,
+        "median_depth_cm": 107.9
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 86.0,
+        "max_snow_depth_cm": 187.0,
+        "avg_snowfall_cm_per_day": 2.1,
+        "avg_high_c": 5.2,
+        "avg_low_c": -4.5,
+        "season": "Dec-Mar"
+      }
+    },
+    "stanton-2027": {
+      "name": "St. Anton",
+      "village_elevation_m": 1291.0,
+      "trip_window": {
+        "avg_snow_depth_cm": 171.2,
+        "min_snow_depth_cm": 103.0,
+        "max_snow_depth_cm": 251.0,
+        "avg_snowfall_cm_per_day": 2.7,
+        "avg_high_c": 5.4,
+        "avg_low_c": -4.0,
+        "years_sampled": 20,
+        "strong_base_pct": 100,
+        "median_depth_cm": 171.2
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 137.7,
+        "max_snow_depth_cm": 261.0,
+        "avg_snowfall_cm_per_day": 2.9,
+        "avg_high_c": 3.0,
+        "avg_low_c": -5.9,
+        "season": "Dec-Mar"
+      }
+    },
+    "lech-2027": {
+      "name": "Lech",
+      "village_elevation_m": 1440.0,
+      "trip_window": {
+        "avg_snow_depth_cm": 153.7,
+        "min_snow_depth_cm": 90.0,
+        "max_snow_depth_cm": 224.0,
+        "avg_snowfall_cm_per_day": 2.8,
+        "avg_high_c": 4.1,
+        "avg_low_c": -5.1,
+        "years_sampled": 20,
+        "strong_base_pct": 85,
+        "median_depth_cm": 155.8
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 119.2,
+        "max_snow_depth_cm": 229.0,
+        "avg_snowfall_cm_per_day": 2.9,
+        "avg_high_c": 1.7,
+        "avg_low_c": -7.2,
+        "season": "Dec-Mar"
+      }
+    },
+    "chamonix-2027": {
+      "name": "Chamonix",
+      "village_elevation_m": 1041.0,
+      "trip_window": {
+        "avg_snow_depth_cm": 192.8,
+        "min_snow_depth_cm": 103.0,
+        "max_snow_depth_cm": 301.0,
+        "avg_snowfall_cm_per_day": 2.5,
+        "avg_high_c": 7.4,
+        "avg_low_c": -2.2,
+        "years_sampled": 20,
+        "strong_base_pct": 100,
+        "median_depth_cm": 188.3
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 153.7,
+        "max_snow_depth_cm": 314.0,
+        "avg_snowfall_cm_per_day": 3.1,
+        "avg_high_c": 4.6,
+        "avg_low_c": -4.2,
+        "season": "Dec-Mar"
+      }
+    },
+    "courchevel-2027": {
+      "name": "Courchevel",
+      "village_elevation_m": 1742.0,
+      "trip_window": {
+        "avg_snow_depth_cm": 182.3,
+        "min_snow_depth_cm": 101.0,
+        "max_snow_depth_cm": 291.0,
+        "avg_snowfall_cm_per_day": 2.6,
+        "avg_high_c": 2.1,
+        "avg_low_c": -6.3,
+        "years_sampled": 20,
+        "strong_base_pct": 100,
+        "median_depth_cm": 174.2
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 147.4,
+        "max_snow_depth_cm": 291.0,
+        "avg_snowfall_cm_per_day": 3.1,
+        "avg_high_c": -0.3,
+        "avg_low_c": -8.3,
+        "season": "Dec-Mar"
+      }
+    },
+    "valdisere-2027": {
+      "name": "Val d'Isère",
+      "village_elevation_m": 1834.0,
+      "trip_window": {
+        "avg_snow_depth_cm": 190.1,
+        "min_snow_depth_cm": 111.0,
+        "max_snow_depth_cm": 301.0,
+        "avg_snowfall_cm_per_day": 2.9,
+        "avg_high_c": 2.1,
+        "avg_low_c": -5.9,
+        "years_sampled": 20,
+        "strong_base_pct": 100,
+        "median_depth_cm": 183.2
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 157.1,
+        "max_snow_depth_cm": 301.0,
+        "avg_snowfall_cm_per_day": 3.2,
+        "avg_high_c": -0.2,
+        "avg_low_c": -7.8,
+        "season": "Dec-Mar"
+      }
+    },
+    "altabadia-2026": {
+      "name": "Alta Badia",
+      "village_elevation_m": 1529.0,
+      "trip_window": {
+        "avg_snow_depth_cm": 104.6,
+        "min_snow_depth_cm": 31.0,
+        "max_snow_depth_cm": 204.0,
+        "avg_snowfall_cm_per_day": 1.1,
+        "avg_high_c": 3.8,
+        "avg_low_c": -5.1,
+        "years_sampled": 20,
+        "strong_base_pct": 40,
+        "median_depth_cm": 105.7
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 85.4,
+        "max_snow_depth_cm": 204.0,
+        "avg_snowfall_cm_per_day": 1.3,
+        "avg_high_c": 1.3,
+        "avg_low_c": -7.2,
+        "season": "Dec-Mar"
+      }
+    }
+  },
+  "_metric_note": "'strong_base_pct' = share of the last 20 years whose mean trip-window valley snow depth reached >=120cm. 120cm is the natural break between the high-altitude resorts (medians 156-188cm) and the two low ones, Kitzbuhel and Alta Badia (medians ~107cm). This is VALLEY reanalysis, not piste depth - it measures natural-base reliability at village level for RELATIVE comparison, not the snow you ski on (higher lifts + snowmaking differ).",
+  "_good_base_threshold_cm": 120
+}
