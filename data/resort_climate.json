@@ -13,7 +13,10 @@
         "min_year_depth_cm": 42.5,
         "max_year_depth_cm": 220.0,
         "strong_base_pct": 34,
-        "years_sampled": 77
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 1.2,
+        "avg_high_c": 3.5,
+        "avg_low_c": -5.3
       },
       "full_season": {
         "avg_snow_depth_cm": 103.9,
@@ -26,7 +29,8 @@
         "source": "skiresort.info",
         "source_url": "https://www.skiresort.info/ski-resort/alta-badia/",
         "note": "Alta Badia (Dolomiti Superski)"
-      }
+      },
+      "village_elevation_m": 1529
     },
     "chamonix-2027": {
       "name": "Chamonix",
@@ -36,7 +40,10 @@
         "min_year_depth_cm": 100.4,
         "max_year_depth_cm": 312.5,
         "strong_base_pct": 99,
-        "years_sampled": 77
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.6,
+        "avg_high_c": 7.7,
+        "avg_low_c": -1.8
       },
       "full_season": {
         "avg_snow_depth_cm": 200.4,
@@ -49,7 +56,8 @@
         "source": "skiresort.info",
         "source_url": "https://www.skiresort.info/ski-resort/brevent-flegere-chamonix/",
         "note": "Brévent-Flégère (Chamonix) — lift-served sector; Aiguille du Midi cable-car reaches 3,842m for off-piste"
-      }
+      },
+      "village_elevation_m": 1041
     },
     "courchevel-2027": {
       "name": "Courchevel",
@@ -59,7 +67,10 @@
         "min_year_depth_cm": 111.5,
         "max_year_depth_cm": 270.2,
         "strong_base_pct": 97,
-        "years_sampled": 77
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.7,
+        "avg_high_c": 2.4,
+        "avg_low_c": -6.0
       },
       "full_season": {
         "avg_snow_depth_cm": 185.6,
@@ -72,7 +83,8 @@
         "source": "skiresort.info",
         "source_url": "https://www.skiresort.info/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/",
         "note": "Les 3 Vallées"
-      }
+      },
+      "village_elevation_m": 1742
     },
     "kitz-2027": {
       "name": "Kitzbühel",
@@ -82,7 +94,10 @@
         "min_year_depth_cm": 34.8,
         "max_year_depth_cm": 184.9,
         "strong_base_pct": 47,
-        "years_sampled": 77
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 1.8,
+        "avg_high_c": 8.2,
+        "avg_low_c": -1.9
       },
       "full_season": {
         "avg_snow_depth_cm": 115.5,
@@ -95,7 +110,8 @@
         "source": "skiresort.info",
         "source_url": "https://www.skiresort.info/ski-resort/kitzski-kitzbuehel-kirchberg/",
         "note": "KitzSki – Kitzbühel/Kirchberg"
-      }
+      },
+      "village_elevation_m": 758
     },
     "lech-2027": {
       "name": "Lech",
@@ -105,7 +121,10 @@
         "min_year_depth_cm": 85.0,
         "max_year_depth_cm": 254.1,
         "strong_base_pct": 86,
-        "years_sampled": 77
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.7,
+        "avg_high_c": 4.4,
+        "avg_low_c": -4.7
       },
       "full_season": {
         "avg_snow_depth_cm": 161.0,
@@ -118,7 +137,8 @@
         "source": "skiresort.info",
         "source_url": "https://www.skiresort.info/ski-resort/ski-arlberg-st-anton-st-christoph-stuben-lech-zuers-warth-schroecken/",
         "note": "Ski Arlberg (linked area)"
-      }
+      },
+      "village_elevation_m": 1440
     },
     "stanton-2027": {
       "name": "St. Anton",
@@ -128,7 +148,10 @@
         "min_year_depth_cm": 91.9,
         "max_year_depth_cm": 259.7,
         "strong_base_pct": 96,
-        "years_sampled": 77
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.7,
+        "avg_high_c": 5.7,
+        "avg_low_c": -3.6
       },
       "full_season": {
         "avg_snow_depth_cm": 176.6,
@@ -141,7 +164,8 @@
         "source": "skiresort.info",
         "source_url": "https://www.skiresort.info/ski-resort/ski-arlberg-st-anton-st-christoph-stuben-lech-zuers-warth-schroecken/",
         "note": "Ski Arlberg (linked area)"
-      }
+      },
+      "village_elevation_m": 1291
     },
     "valdisere-2027": {
       "name": "Val d'Isère",
@@ -151,7 +175,10 @@
         "min_year_depth_cm": 126.1,
         "max_year_depth_cm": 274.4,
         "strong_base_pct": 100,
-        "years_sampled": 77
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 3.0,
+        "avg_high_c": 2.4,
+        "avg_low_c": -5.6
       },
       "full_season": {
         "avg_snow_depth_cm": 192.7,
@@ -164,7 +191,8 @@
         "source": "skiresort.info",
         "source_url": "https://www.skiresort.info/ski-resort/tignes-val-disere/",
         "note": "Tignes/Val d'Isère (Espace Killy)"
-      }
+      },
+      "village_elevation_m": 1834
     },
     "verbier-2027": {
       "name": "Verbier",
@@ -174,7 +202,10 @@
         "min_year_depth_cm": 94.4,
         "max_year_depth_cm": 261.4,
         "strong_base_pct": 97,
-        "years_sampled": 77
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.4,
+        "avg_high_c": 3.8,
+        "avg_low_c": -5.5
       },
       "full_season": {
         "avg_snow_depth_cm": 177.9,
@@ -187,7 +218,8 @@
         "source": "skiresort.info",
         "source_url": "https://www.skiresort.info/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/",
         "note": "4 Vallées"
-      }
+      },
+      "village_elevation_m": 1496
     },
     "zermatt-2027": {
       "name": "Zermatt",
@@ -197,7 +229,10 @@
         "min_year_depth_cm": 114.8,
         "max_year_depth_cm": 287.2,
         "strong_base_pct": 97,
-        "years_sampled": 77
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.4,
+        "avg_high_c": 3.1,
+        "avg_low_c": -4.4
       },
       "full_season": {
         "avg_snow_depth_cm": 184.7,
@@ -210,8 +245,10 @@
         "source": "skiresort.info",
         "source_url": "https://www.skiresort.info/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/",
         "note": "Zermatt/Cervinia – Matterhorn"
-      }
+      },
+      "village_elevation_m": 1613
     }
   },
-  "_piste_note": "Lift-served base/summit/vertical from skiresort.info, verified 2026-07-23. St. Anton and Lech share the linked Ski Arlberg figures. Chamonix is the Brévent-Flégère lift-served sector; the Aiguille du Midi cable car accesses ~3,842m for off-piste/glacier, which is a different measure."
+  "_piste_note": "Lift-served base/summit/vertical from skiresort.info, verified 2026-07-23. St. Anton and Lech share the linked Ski Arlberg figures. Chamonix is the Brévent-Flégère lift-served sector; the Aiguille du Midi cable car accesses ~3,842m for off-piste/glacier, which is a different measure.",
+  "_enrichment_note": "Snowfall and temperature (trip window, 2005-2024) and village_elevation_m are from the Open-Meteo archive; snow-depth stats and strong_base_pct are from the 77-year Delta table. village_elevation_m is the weather-point elevation, distinct from piste.base_elevation_m (lift base from skiresort.info)."
 }
