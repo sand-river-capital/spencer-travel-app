@@ -1,5 +1,5 @@
 {
-  "_source": "datalakemeridian reference/travel/fact_snow_depth_march_historical (Delta, ERA5-Land)",
+  "_source": "datalakemeridian reference/travel/fact_snow_depth_march_historical (Delta, ERA5-Land), March daily 1950-2026",
   "_coverage": "1950-2026, March daily, 21483 rows",
   "_generated": "2026-07-23",
   "_good_base_threshold_cm": 120,
