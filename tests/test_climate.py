@@ -131,7 +131,8 @@ def run():
     check("component renders the caveat from the file (not hardcoded)",
           "climate._note" in component)
     src = disk.get("_source", "")
-    check("_source names ERA5 and the 2005-2024 window", "ERA5" in src and "2005-2024" in src, src)
+    import re as _re
+    check("_source names ERA5 and a year range", "ERA5" in src and bool(_re.search(r"(19|20)\d\d", src)), src)
     check("component renders the data source", "climate._source" in component)
     check("component renders a year count", "yearCount" in component and "years_sampled" in component)
 

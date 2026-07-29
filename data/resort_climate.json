@@ -2,7 +2,6 @@
   "_source": "datalakemeridian reference/travel/fact_snow_depth_march_historical (Delta, ERA5-Land)",
   "_coverage": "1950-2026, March daily, 21483 rows",
   "_generated": "2026-07-23",
-  "_metric_note": "Snow depth is ERA5-Land reanalysis (valley point), directional not piste depth per the table's own reliability_note. 'strong_base_pct' = share of years whose mean mid-March depth reached >=120cm - the natural break between the high resorts and the Kitzbuhel/Alta Badia band.",
   "_good_base_threshold_cm": 120,
   "resorts": {
     "altabadia-2026": {
@@ -250,5 +249,6 @@
     }
   },
   "_piste_note": "Lift-served base/summit/vertical from skiresort.info, verified 2026-07-23. St. Anton and Lech share the linked Ski Arlberg figures. Chamonix is the Brévent-Flégère lift-served sector; the Aiguille du Midi cable car accesses ~3,842m for off-piste/glacier, which is a different measure.",
-  "_enrichment_note": "Snowfall and temperature (trip window, 2005-2024) and village_elevation_m are from the Open-Meteo archive; snow-depth stats and strong_base_pct are from the 77-year Delta table. village_elevation_m is the weather-point elevation, distinct from piste.base_elevation_m (lift base from skiresort.info)."
+  "_enrichment_note": "Snowfall and temperature (trip window, 2005-2024) and village_elevation_m are from the Open-Meteo archive; snow-depth stats and strong_base_pct are from the 77-year Delta table. village_elevation_m is the weather-point elevation, distinct from piste.base_elevation_m (lift base from skiresort.info).",
+  "_note": "Snow depth is ERA5-Land reanalysis (valley point), directional not piste depth per the table's own reliability_note. 'strong_base_pct' = share of years whose mean mid-March depth reached >=120cm - the natural break between the high resorts and the Kitzbuhel/Alta Badia band."
 }
