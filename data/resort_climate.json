@@ -18,6 +18,14 @@
       "full_season": {
         "avg_snow_depth_cm": 103.9,
         "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1324,
+        "summit_elevation_m": 2778,
+        "vertical_drop_m": 1454,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/alta-badia/",
+        "note": "Alta Badia (Dolomiti Superski)"
       }
     },
     "chamonix-2027": {
@@ -33,6 +41,14 @@
       "full_season": {
         "avg_snow_depth_cm": 200.4,
         "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1030,
+        "summit_elevation_m": 2525,
+        "vertical_drop_m": 1495,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/brevent-flegere-chamonix/",
+        "note": "Brévent-Flégère (Chamonix) — lift-served sector; Aiguille du Midi cable-car reaches 3,842m for off-piste"
       }
     },
     "courchevel-2027": {
@@ -48,6 +64,14 @@
       "full_season": {
         "avg_snow_depth_cm": 185.6,
         "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1100,
+        "summit_elevation_m": 3230,
+        "vertical_drop_m": 2130,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/",
+        "note": "Les 3 Vallées"
       }
     },
     "kitz-2027": {
@@ -63,6 +87,14 @@
       "full_season": {
         "avg_snow_depth_cm": 115.5,
         "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 800,
+        "summit_elevation_m": 2000,
+        "vertical_drop_m": 1200,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/kitzski-kitzbuehel-kirchberg/",
+        "note": "KitzSki – Kitzbühel/Kirchberg"
       }
     },
     "lech-2027": {
@@ -78,6 +110,14 @@
       "full_season": {
         "avg_snow_depth_cm": 161.0,
         "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1304,
+        "summit_elevation_m": 2811,
+        "vertical_drop_m": 1507,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/ski-arlberg-st-anton-st-christoph-stuben-lech-zuers-warth-schroecken/",
+        "note": "Ski Arlberg (linked area)"
       }
     },
     "stanton-2027": {
@@ -93,6 +133,14 @@
       "full_season": {
         "avg_snow_depth_cm": 176.6,
         "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1304,
+        "summit_elevation_m": 2811,
+        "vertical_drop_m": 1507,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/ski-arlberg-st-anton-st-christoph-stuben-lech-zuers-warth-schroecken/",
+        "note": "Ski Arlberg (linked area)"
       }
     },
     "valdisere-2027": {
@@ -108,6 +156,14 @@
       "full_season": {
         "avg_snow_depth_cm": 192.7,
         "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1550,
+        "summit_elevation_m": 3456,
+        "vertical_drop_m": 1906,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/tignes-val-disere/",
+        "note": "Tignes/Val d'Isère (Espace Killy)"
       }
     },
     "verbier-2027": {
@@ -123,6 +179,14 @@
       "full_season": {
         "avg_snow_depth_cm": 177.9,
         "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1350,
+        "summit_elevation_m": 3330,
+        "vertical_drop_m": 1980,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/",
+        "note": "4 Vallées"
       }
     },
     "zermatt-2027": {
@@ -138,7 +202,16 @@
       "full_season": {
         "avg_snow_depth_cm": 184.7,
         "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1562,
+        "summit_elevation_m": 3899,
+        "vertical_drop_m": 2337,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/",
+        "note": "Zermatt/Cervinia – Matterhorn"
       }
     }
-  }
+  },
+  "_piste_note": "Lift-served base/summit/vertical from skiresort.info, verified 2026-07-23. St. Anton and Lech share the linked Ski Arlberg figures. Chamonix is the Brévent-Flégère lift-served sector; the Aiguille du Midi cable car accesses ~3,842m for off-piste/glacier, which is a different measure."
 }
