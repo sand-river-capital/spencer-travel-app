@@ -457,6 +457,31 @@ body{font-family:'DM Sans',sans-serif;background:var(--snow);color:var(--text);o
 .radar-spoke{stroke:var(--glacier);stroke-width:0.75}
 .radar-data-fill{fill:var(--alpine);fill-opacity:0.35;stroke:var(--alpine);stroke-width:1.5}
 .compare-radar-name{margin-top:8px;font-size:0.8rem;font-weight:700;color:var(--deep)}
+/* Historical-snow facts strip (Compare Resorts). 20-year valley reanalysis,
+   rendered from data/resort_climate.json via /api/climate. Kept visually
+   distinct from the 1-10 gravity scores above it: these are factual figures. */
+.climate-strip{background:var(--white);border:1px solid var(--glacier);border-radius:var(--radius-sm);padding:16px 16px 12px;margin-bottom:22px}
+.climate-strip-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+.climate-strip-head h3{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--deep);margin:0}
+.climate-source{font-size:0.72rem;color:var(--muted)}
+.climate-table-wrap{overflow-x:auto}
+.climate-table{width:100%;border-collapse:collapse;font-size:0.8rem;min-width:560px}
+.climate-table th,.climate-table td{padding:7px 9px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--ice)}
+.climate-table th:first-child,.climate-table td:first-child{text-align:left;font-weight:700;color:var(--deep)}
+.climate-table thead th{color:var(--muted);font-weight:600;font-size:0.72rem;cursor:pointer;user-select:none}
+.climate-table thead th.sortable:hover{color:var(--deep)}
+.climate-table thead th .sort-caret{opacity:0.55;font-size:0.65rem;margin-left:2px}
+.climate-table tbody tr:last-child td{border-bottom:none}
+.climate-bars{display:flex;flex-direction:column;gap:14px;margin:6px 0 12px}
+.climate-bar-group h4{font-size:0.78rem;color:var(--deep);margin:0 0 6px;font-weight:700}
+.climate-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:5px}
+.climate-bar-label{width:110px;flex-shrink:0;font-size:0.76rem;font-weight:600;color:var(--deep);text-align:right;overflow:hidden;text-overflow:ellipsis}
+.climate-bar-track{flex:1;height:16px;background:var(--ice);border-radius:8px;overflow:hidden}
+.climate-bar-fill{height:100%;border-radius:8px;transition:width 0.4s ease}
+.climate-bar-fill.height{background:#6b7f99}
+.climate-bar-fill.snow{background:var(--alpine)}
+.climate-bar-value{width:64px;flex-shrink:0;font-size:0.76rem;font-weight:700;color:var(--muted);text-align:left}
+.climate-caveat{font-size:0.72rem;line-height:1.5;color:var(--muted);background:var(--ice);border-radius:var(--radius-sm);padding:8px 10px;margin-top:4px}
 .gravity-panels{display:flex;gap:40px;max-width:1200px;margin:0 auto;flex-wrap:wrap}
 .gravity-wheel-panel{flex:1;min-width:340px}
 .gravity-results-panel{flex:1;min-width:300px;background:rgba(255,255,255,0.05);border-radius:16px;padding:24px}
@@ -1194,6 +1219,176 @@ function GravityTripSelector({ trips, onSelect }) {
 }
 
 /* ═══════════════════════════════════════════
+   HISTORICAL SNOW STRIP (20-year valley climate)
+
+   A factual layer beside the 1-10 gravity scores, NOT a replacement. Every
+   number is read from data/resort_climate.json (served at /api/climate) — no
+   snow or elevation figure is hardcoded here. Absent values render as "-",
+   never a guess, and the honesty caveat (valley reanalysis, not piste depth)
+   is carried from the file's own _note. The frontend never touches Open-Meteo.
+   ═══════════════════════════════════════════ */
+
+function HistoricalSnowStrip({ trips }) {
+  const [climate, setClimate] = useState(null);
+  const [sortKey, setSortKey] = useState('median');
+  const [sortDir, setSortDir] = useState('desc');
+
+  useEffect(() => {
+    let alive = true;
+    fetch('/api/climate')
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => { if (alive) setClimate(d); })
+      .catch(() => { if (alive) setClimate(null); });
+    return () => { alive = false; };
+  }, []);
+
+  // No data (missing file, fetch error, or empty) → render nothing at all.
+  if (!climate || !climate.resorts) return null;
+
+  const DASH = '-';
+  const num = (v) => (typeof v === 'number' && isFinite(v) ? v : null);
+  const fmt = (v, suffix = '', digits = 0) => {
+    const n = num(v);
+    return n === null ? DASH : `${n.toFixed(digits)}${suffix}`;
+  };
+
+  // Only resorts in view that actually carry a climate entry. A trip with no
+  // entry (e.g. a beach trip) simply never appears — nothing snow-related is
+  // shown for it, and nothing crashes.
+  const entries = trips
+    .filter(t => t && t.name && t.name !== 'Trip' && climate.resorts[t.id])
+    .map(t => {
+      const c = climate.resorts[t.id] || {};
+      const tw = c.trip_window || {};
+      return {
+        id: t.id,
+        name: c.name || t.name,
+        // Only village_elevation_m exists today. Jason is supplying piste
+        // base/summit/vertical later — render them here when the file gains
+        // those keys, but never invent them in the meantime.
+        elevation: num(c.village_elevation_m),
+        median: num(tw.median_depth_cm),
+        snowfall: num(tw.avg_snowfall_cm_per_day),
+        high: num(tw.avg_high_c),
+        low: num(tw.avg_low_c),
+        base: num(tw.strong_base_pct),
+        years: num(tw.years_sampled),
+      };
+    });
+
+  if (entries.length === 0) return null;
+
+  const years = entries.map(e => e.years).filter(y => y !== null);
+  const yearCount = years.length ? Math.max(...years) : null;
+
+  const COLUMNS = [
+    { key: 'elevation', label: 'Village elev.', suffix: ' m', digits: 0 },
+    { key: 'median', label: 'Median depth', suffix: ' cm', digits: 0 },
+    { key: 'snowfall', label: 'Snowfall/day', suffix: ' cm', digits: 1 },
+    { key: 'high', label: 'Typical high', suffix: '°C', digits: 1 },
+    { key: 'low', label: 'Typical low', suffix: '°C', digits: 1 },
+    { key: 'base', label: 'Strong natural base', suffix: '%', digits: 0 },
+  ];
+
+  const setSort = (key) => {
+    if (key === sortKey) { setSortDir(d => (d === 'desc' ? 'asc' : 'desc')); }
+    else { setSortKey(key); setSortDir('desc'); }
+  };
+
+  // Nulls always sort last, whichever direction is active.
+  const byKey = (key, dir) => (a, b) => {
+    const av = a[key], bv = b[key];
+    if (av === null && bv === null) return 0;
+    if (av === null) return 1;
+    if (bv === null) return -1;
+    return dir === 'desc' ? bv - av : av - bv;
+  };
+
+  const sorted = [...entries].sort(byKey(sortKey, sortDir));
+
+  // Height + Snow (historical): physical axes, so people can compare beyond the
+  // 1-10 score. Bars normalise to the max present value in each group.
+  const barGroup = (key) => {
+    const rows = [...entries].sort(byKey(key, 'desc'));
+    const max = Math.max(...rows.map(e => (e[key] === null ? 0 : e[key])), 0);
+    return rows.map(e => ({ ...e, _pct: max > 0 && e[key] !== null ? (e[key] / max) * 100 : 0 }));
+  };
+  const heightBars = barGroup('elevation');
+  const snowBars = barGroup('median');
+
+  return (
+    <div className="climate-strip">
+      <div className="climate-strip-head">
+        <h3>❄️ Historical snow &amp; climate</h3>
+        <span className="climate-source">
+          {climate._source || 'Open-Meteo ERA5'}{yearCount !== null ? ` · ${yearCount}-year average` : ''}
+        </span>
+      </div>
+
+      <div className="climate-bars">
+        <div className="climate-bar-group">
+          <h4>⛰ Height (village elevation)</h4>
+          {heightBars.map(e => (
+            <div key={e.id} className="climate-bar-row">
+              <span className="climate-bar-label" title={e.name}>{e.name}</span>
+              <div className="climate-bar-track">
+                <div className="climate-bar-fill height" style={{ width: `${e._pct}%` }} />
+              </div>
+              <span className="climate-bar-value">{fmt(e.elevation, ' m', 0)}</span>
+            </div>
+          ))}
+        </div>
+        <div className="climate-bar-group">
+          <h4>❄️ Snow (historical median valley depth)</h4>
+          {snowBars.map(e => (
+            <div key={e.id} className="climate-bar-row">
+              <span className="climate-bar-label" title={e.name}>{e.name}</span>
+              <div className="climate-bar-track">
+                <div className="climate-bar-fill snow" style={{ width: `${e._pct}%` }} />
+              </div>
+              <span className="climate-bar-value">{fmt(e.median, ' cm', 0)}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="climate-table-wrap">
+        <table className="climate-table">
+          <thead>
+            <tr>
+              <th>Resort</th>
+              {COLUMNS.map(col => (
+                <th key={col.key} className="sortable" onClick={() => setSort(col.key)}>
+                  {col.label}
+                  {sortKey === col.key && (
+                    <span className="sort-caret">{sortDir === 'desc' ? '▼' : '▲'}</span>
+                  )}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {sorted.map(e => (
+              <tr key={e.id}>
+                <td>{e.name}</td>
+                <td>{fmt(e.elevation, ' m', 0)}</td>
+                <td>{fmt(e.median, ' cm', 0)}</td>
+                <td>{fmt(e.snowfall, ' cm', 1)}</td>
+                <td>{fmt(e.high, '°C', 1)}</td>
+                <td>{fmt(e.low, '°C', 1)}</td>
+                <td>{fmt(e.base, '%', 0)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {climate._note && <p className="climate-caveat">{climate._note}</p>}
+    </div>
+  );
+}
+
+/* ═══════════════════════════════════════════
    RESORT COMPARE CHART (bar + radar, no new backend —
    reuses TRIP_FACTORS already loaded from /api/scores)
    ═══════════════════════════════════════════ */
@@ -1232,6 +1427,7 @@ function ResortCompareChart({ trips, factors }) {
 
   return (
     <div className="compare-chart">
+      <HistoricalSnowStrip trips={trips} />
       <div className="compare-subtoggle">
         <button className={chartMode === 'bar' ? 'active' : ''} onClick={() => setChartMode('bar')}>📶 Bar</button>
         <button className={chartMode === 'radar' ? 'active' : ''} onClick={() => setChartMode('radar')}>🕸 Radar</button>

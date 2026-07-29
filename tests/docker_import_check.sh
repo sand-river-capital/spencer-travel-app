@@ -23,6 +23,6 @@ echo "==> importing app inside the image"
 docker run --rm \
   -e FLASK_SECRET_KEY=ci -e ADMIN_PASSWORD=ci -e SQL_PROXY_KEY=ci -e APP_VERSION=ci \
   "$IMAGE" \
-  python -c "import app, links; n=len(links.load_official_links()); assert n>0, 'official_links.json not readable in image'; print(f'container import OK; {n} official links loaded')"
+  python -c "import app, links; n=len(links.load_official_links()); assert n>0, 'official_links.json not readable in image'; c=app.load_resort_climate().get('resorts', {}); assert len(c)>0, 'resort_climate.json not readable in image (missing COPY data/?)'; print(f'container import OK; {n} official links, {len(c)} climate resorts loaded')"
 
 echo "==> PASS"
