@@ -1522,10 +1522,10 @@ function App() {
       // Every read is a static path under /data/ (T1): Phase 3 swaps this Flask
       // app for a static host with zero frontend change.
       const [registry, factors, climateData, settings] = await Promise.all([
-        getJson('/data/trips/registry.json'),
-        getJson('/data/factors.json'),
-        getJson('/data/resort_climate.json').catch(() => null),
-        getJson('/data/settings.json').catch(() => ({})),
+        getJson('data/trips/registry.json'),
+        getJson('data/factors.json'),
+        getJson('data/resort_climate.json').catch(() => null),
+        getJson('data/settings.json').catch(() => ({})),
       ]);
       TRIP_FACTORS = factors || {};
       setClimate(climateData);
@@ -1535,7 +1535,7 @@ function App() {
 
       const entries = Array.isArray(registry) ? registry : [];
       const configs = await Promise.all(entries.map(e =>
-        getJson(`/data/trips/${e.id}.json`).catch(err => { console.warn('trip load failed', e.id, err); return null; })
+        getJson(`data/trips/${e.id}.json`).catch(err => { console.warn('trip load failed', e.id, err); return null; })
       ));
       const trips = [];
       entries.forEach((e, i) => {
