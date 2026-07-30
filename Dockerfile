@@ -5,14 +5,14 @@ RUN adduser --disabled-password --gecos "" --uid 10001 appuser
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY app.py .
-COPY links.py .
 COPY static/ static/
-# links.py reads data/official_links.json at import/serve time. The v59 deploy
-# broke because a new runtime dependency (links.py) was added to app.py but never
-# copied into the image; this is the same class of failure, so copy the data dir.
+# app.py serves data/ as static paths (/data/...). The v59 deploy broke because a
+# runtime dependency was added to app.py but never COPYed into the image; the data
+# dir is now that dependency, so copy it explicitly. tests/docker_import_check.sh
+# guards this by importing app inside the built image.
 COPY data/ data/
 USER appuser
 EXPOSE 8080
-# Production WSGI server. Single worker keeps the in-process score cache and
-# rate-limiter state coherent; threads give I/O concurrency for blob calls.
-CMD ["gunicorn", "--bind", "0.0.0.0:8080", "--workers", "1", "--threads", "8", "--timeout", "120", "app:app"]
+# Production WSGI server. The app is now stateless (static file serving only), so
+# there is no in-process cache to keep coherent; threads give I/O concurrency.
+CMD ["gunicorn", "--bind", "0.0.0.0:8080", "--workers", "2", "--threads", "8", "--timeout", "120", "app:app"]

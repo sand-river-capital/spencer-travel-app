@@ -37,21 +37,18 @@ const PHOTOS = {
 };
 
 /* ═══════════════════════════════════════════
-   TRANSFORM API DATA TO UI FORMAT
+   TRANSFORM DATA FILE -> UI FORMAT
+
+   Every field is read from the static data files under /data/ (registry, the
+   per-trip config, factors.json, resort_climate.json). A trip's TYPE is derived
+   structurally: it is a ski trip iff it has a resort_climate entry, else beach —
+   no name-guessing. Booking/map links are already baked into the trip files
+   (Phase 1), so nothing is derived at serve time.
    ═══════════════════════════════════════════ */
-function transformTrip(apiTrip) {
-  // Detect trip type from name, type field, or trip_type field
-  const tripType = apiTrip.type || apiTrip.trip_type || 
-    (apiTrip.name?.toLowerCase().includes('beach') || 
-     apiTrip.name?.toLowerCase().includes('bora') ||
-     apiTrip.name?.toLowerCase().includes('fiji') ||
-     apiTrip.name?.toLowerCase().includes('maldives') ||
-     apiTrip.name?.toLowerCase().includes('seychelles') ||
-     apiTrip.name?.toLowerCase().includes('zanzibar') ||
-     apiTrip.name?.toLowerCase().includes('tulum') ? 'beach' : 'ski');
-  
-  const isSki = tripType !== 'beach';
-  
+function transformTrip(apiTrip, skiIdSet) {
+  const isSki = skiIdSet ? skiIdSet.has(apiTrip.id) : true;
+  const tripType = isSki ? 'ski' : 'beach';
+
   const defaultPhotos = isSki ? [
     { src: PHOTOS.skiAction1, caption: "On the Slopes" },
     { src: PHOTOS.mountains, caption: "The Alps" },
@@ -60,84 +57,112 @@ function transformTrip(apiTrip) {
     { src: PHOTOS.skiHero, caption: "Summit Views" },
     { src: PHOTOS.skiGroup, caption: "Après-Ski" },
   ] : [
-    { src: PHOTOS.beachSunset, caption: "Caribbean Sunset" },
+    { src: PHOTOS.beachSunset, caption: "Sunset" },
     { src: PHOTOS.beachPalm, caption: "Beach Life" },
     { src: PHOTOS.beachWater, caption: "Crystal Waters" },
-    { src: PHOTOS.beachCenote, caption: "Sacred Cenotes" },
-    { src: PHOTOS.beachRuins, caption: "Ancient Ruins" },
+    { src: PHOTOS.beachCenote, caption: "Hidden Coves" },
+    { src: PHOTOS.beachRuins, caption: "Island Culture" },
     { src: PHOTOS.beachFood, caption: "Local Flavors" },
   ];
 
   const defaultHighlights = isSki ? [
-    { icon: "⛷", title: "World-Class Skiing", text: "Experience incredible slopes and pristine snow." },
-    { icon: "🍽", title: "Fine Dining", text: "From cozy Alpine gems to Michelin-starred restaurants." },
-    { icon: "🏨", title: "Luxury Lodging", text: "5-star hotels with spas, pools, and ski-in access." },
-    { icon: "🌄", title: "Breathtaking Views", text: "Towering peaks, pristine snow, and electric alpine sunsets." },
-    { icon: "👨‍👩‍👧‍👦", title: "Family Friendly", text: "Activities and amenities for every age." },
+    { icon: "⛷", title: "World-Class Skiing", text: "Incredible slopes and pristine snow." },
+    { icon: "🍽", title: "Fine Dining", text: "From cozy Alpine gems to Michelin stars." },
+    { icon: "🏨", title: "Luxury Lodging", text: "5-star hotels with spas and ski-in access." },
+    { icon: "🌄", title: "Breathtaking Views", text: "Towering peaks and alpine sunsets." },
+    { icon: "👨‍👩‍👧‍👦", title: "Family Friendly", text: "Something for every age." },
     { icon: "🎉", title: "Epic Nights", text: "Legendary après-ski and nightlife." },
   ] : [
     { icon: "🌊", title: "Pristine Beaches", text: "Powdery white sand and turquoise water." },
-    { icon: "🏛", title: "Culture & History", text: "Explore ancient ruins and local traditions." },
-    { icon: "🕳", title: "Natural Wonders", text: "Crystal-clear cenotes and stunning landscapes." },
+    { icon: "🏛", title: "Culture & History", text: "Local traditions and landmarks." },
+    { icon: "🐠", title: "Natural Wonders", text: "Reefs, lagoons and stunning landscapes." },
     { icon: "🌮", title: "Incredible Food", text: "From street food to world-class dining." },
     { icon: "🧘", title: "Wellness", text: "Yoga, spa treatments, and relaxation." },
     { icon: "🎉", title: "Nightlife", text: "Beach clubs and parties under the stars." },
   ];
 
-  // Parse hero data
   const hero = apiTrip.hero || {};
   const heroImage = hero.photo || hero.image || (isSki ? PHOTOS.skiHero : PHOTOS.beachHero);
   const heroTitle1 = hero.title_line1 || apiTrip.name?.split(' ')[0] || 'Adventure';
   const heroTitle2 = hero.title_line2 || apiTrip.country || '';
   const heroBadge = hero.badge || (isSki ? "🎿 Group Ski Trip" : "🏖 Beach Retreat");
   const heroSub = hero.subtitle || `${apiTrip.dates_start || 'TBD'} · ${apiTrip.name || 'Group Trip'}`;
-  
-  // Parse hero stats - convert from [{label, value}] to [[value, label]]
-  const heroStats = hero.stats ? 
-    hero.stats.map(s => [s.value, s.label]) :
-    [["10+", "Guests"], [isSki ? "∞" : "☀️", isSki ? "Pistes" : "Days"], ["5", "Restaurants"], ["2", "Hotels"], ["~2h", "Transfer"]];
 
-  // Parse intro - handle both string and object
   let introText = '';
-  if (typeof apiTrip.intro === 'string') {
-    introText = apiTrip.intro;
-  } else if (apiTrip.intro?.welcome?.text) {
-    introText = apiTrip.intro.welcome.text;
-  } else if (typeof apiTrip.summary === 'string') {
-    introText = apiTrip.summary;
-  } else if (apiTrip.tagline) {
-    introText = apiTrip.tagline;
-  } else {
-    introText = `Get ready for an unforgettable adventure. This trip brings together great friends, incredible experiences, and memories that will last a lifetime.`;
-  }
+  if (typeof apiTrip.intro === 'string') introText = apiTrip.intro;
+  else if (apiTrip.intro?.welcome?.text) introText = apiTrip.intro.welcome.text;
+  else if (typeof apiTrip.summary === 'string') introText = apiTrip.summary;
+  else if (apiTrip.tagline) introText = apiTrip.tagline;
+  else introText = `Get ready for an unforgettable adventure with great friends and memories that last a lifetime.`;
 
-  // Parse dates
-  const dateStr = apiTrip.dates || 
+  const dateStr = apiTrip.dates ||
     (apiTrip.dates_start && apiTrip.dates_end ? `${apiTrip.dates_start} - ${apiTrip.dates_end}` : 'TBD');
   const location = apiTrip.destination || apiTrip.location || `${apiTrip.name || 'Destination'}, ${apiTrip.country || ''}`;
 
-  // Get flights from various possible structures
   let flightsArray = [];
-  if (Array.isArray(apiTrip.flights)) {
-    flightsArray = apiTrip.flights;
-  } else if (apiTrip.flights?.options) {
-    flightsArray = apiTrip.flights.options;
-  } else if (apiTrip.transportation?.options) {
-    flightsArray = apiTrip.transportation.options;
-  } else if (Array.isArray(apiTrip.transportation)) {
-    flightsArray = apiTrip.transportation;
-  }
+  if (Array.isArray(apiTrip.flights)) flightsArray = apiTrip.flights;
+  else if (apiTrip.flights?.options) flightsArray = apiTrip.flights.options;
+  else if (apiTrip.transportation?.options) flightsArray = apiTrip.transportation.options;
+  else if (Array.isArray(apiTrip.transportation)) flightsArray = apiTrip.transportation;
+
+  const hotels = (Array.isArray(apiTrip.hotels) ? apiTrip.hotels :
+    Array.isArray(apiTrip.hotels?.list) ? apiTrip.hotels.list :
+    Array.isArray(apiTrip.hotels?.featured) ? apiTrip.hotels.featured : []).map((h, i) => ({
+      id: h.id || `h${i+1}`,
+      name: h.name || "Hotel TBD",
+      stars: typeof h.stars === 'string' ? h.stars : "★".repeat(Number(h.stars) || Number(h.rating) || 5),
+      tags: h.tags || [[h.category || "Luxury", "gold"], ["Pool + Spa", ""], ["Fine Dining", ""]],
+      desc: h.description || h.desc || "",
+      price: h.price_range || h.price || "",
+      highlights: typeof h.highlights === 'string' ? h.highlights : (Array.isArray(h.amenities) ? h.amenities.join(" · ") : ""),
+      bookUrl: h.booking_url || h.bookUrl || h.book_url || "",
+      bookLabel: h.booking_label || "Book Here",
+      mapUrl: h.map_url || "",
+      mapLabel: h.map_label || "Location"
+    }));
+
+  const restaurants = (Array.isArray(apiTrip.restaurants) ? apiTrip.restaurants :
+    Array.isArray(apiTrip.restaurants?.list) ? apiTrip.restaurants.list :
+    Array.isArray(apiTrip.restaurants?.featured) ? apiTrip.restaurants.featured : []).map((r, i) => ({
+      id: r.id || `r${i+1}`,
+      name: r.name || "Restaurant TBD",
+      rating: r.michelin_stars ? `${r.michelin_stars} Michelin ${"⭐".repeat(r.michelin_stars)}` : (r.rating || "Recommended"),
+      tier: r.tier || (r.michelin_stars === 3 ? "star3" : r.michelin_stars === 2 ? "star2" : r.michelin_stars === 1 ? "star1" : "bib"),
+      desc: r.description || r.desc || "",
+      address: r.address || "",
+      bookUrl: r.booking_url || r.bookUrl || r.book_url || "",
+      bookLabel: r.booking_label || "Reserve",
+      mapUrl: r.map_url || "",
+      mapLabel: r.map_label || "Location",
+      note: r.notes || r.note || ""
+    }));
+
+  // Derive the Hotels/Restaurants hero-stat values from the actual array lengths
+  // rather than trusting hero.stats. That figure has drifted before (kitz once
+  // showed 3/5 against arrays of 8/6, T11.4); deriving it makes drift impossible.
+  const derivedStat = { "Hotels": hotels.length, "Restaurants": restaurants.length };
+  const rawStats = (hero.stats && hero.stats.length) ? hero.stats :
+    [{ value: "10+", label: "Guests" }];
+  const heroStats = rawStats.map(s => {
+    const label = Array.isArray(s) ? s[1] : s.label;
+    const value = Array.isArray(s) ? s[0] : s.value;
+    const derived = Object.prototype.hasOwnProperty.call(derivedStat, label);
+    return [derived ? String(derivedStat[label]) : value, label];
+  });
 
   return {
     id: apiTrip.id,
     name: apiTrip.name || 'Trip',
     type: tripType,
+    country: apiTrip.country || '',
+    tagline: apiTrip.tagline || '',
+    status: apiTrip.status || 'draft',
+    published: apiTrip.status === 'published',
     date: dateStr,
     location: location,
-    departureDate: apiTrip.departureDate || apiTrip.departure_date || apiTrip.dates_start || new Date(Date.now() + 30*24*60*60*1000).toISOString(),
+    departureDate: apiTrip.departureDate || apiTrip.departure_date || apiTrip.dates_start ||
+      new Date(Date.now() + 30*24*60*60*1000).toISOString(),
     heroImage: heroImage,
-    published: apiTrip.status === 'published',
-    status: apiTrip.status || 'draft',
     badge: heroBadge,
     heroTitle: [heroTitle1, heroTitle2],
     heroSub: heroSub,
@@ -145,6 +170,10 @@ function transformTrip(apiTrip) {
     intro: introText,
     photos: apiTrip.photos || defaultPhotos,
     highlights: apiTrip.highlights || defaultHighlights,
+    // RSVP is a link to a Microsoft Form, rendered only when the field is
+    // present (T10). No trip carries one yet, so no link renders — never a
+    // fabricated URL.
+    rsvpUrl: apiTrip.rsvp_url || "",
     flights: flightsArray.map((f, i) => ({
       id: f.id || `f${i+1}`,
       airline: f.airline || "Airline TBD",
@@ -162,51 +191,20 @@ function transformTrip(apiTrip) {
       mapLabel: f.map_label || "Search flights",
       color: i === 0 ? "gold" : "blue"
     })),
-    hotels: (Array.isArray(apiTrip.hotels) ? apiTrip.hotels : 
-             Array.isArray(apiTrip.hotels?.list) ? apiTrip.hotels.list :
-             Array.isArray(apiTrip.hotels?.featured) ? apiTrip.hotels.featured : []).map((h, i) => ({
-      id: h.id || `h${i+1}`,
-      name: h.name || "Hotel TBD",
-      stars: typeof h.stars === 'string' ? h.stars : "★".repeat(Number(h.stars) || Number(h.rating) || 5),
-      tags: h.tags || [[h.category || "Luxury", "gold"], ["Pool + Spa", ""], ["Fine Dining", ""]],
-      desc: h.description || h.desc || "",
-      price: h.price_range || h.price || "$700–$800",
-      highlights: typeof h.highlights === 'string' ? h.highlights : (Array.isArray(h.amenities) ? h.amenities.join(" · ") : ""),
-      bookUrl: h.booking_url || h.bookUrl || h.book_url || "",
-      bookLabel: h.booking_label || "Book Here",
-      mapUrl: h.map_url || "",
-      mapLabel: h.map_label || "Location"
-    })),
-    restaurants: (Array.isArray(apiTrip.restaurants) ? apiTrip.restaurants :
-                  Array.isArray(apiTrip.restaurants?.list) ? apiTrip.restaurants.list :
-                  Array.isArray(apiTrip.restaurants?.featured) ? apiTrip.restaurants.featured : []).map((r, i) => ({
-      id: r.id || `r${i+1}`,
-      name: r.name || "Restaurant TBD",
-      rating: r.michelin_stars ? `${r.michelin_stars} Michelin ${"⭐".repeat(r.michelin_stars)}` : (r.rating || "Recommended"),
-      tier: r.tier || (r.michelin_stars === 3 ? "star3" : r.michelin_stars === 2 ? "star2" : r.michelin_stars === 1 ? "star1" : "bib"),
-      desc: r.description || r.desc || "",
-      address: r.address || "",
-      bookUrl: r.booking_url || r.bookUrl || r.book_url || "",
-      bookLabel: r.booking_label || "Reserve",
-      mapUrl: r.map_url || "",
-      mapLabel: r.map_label || "Location",
-      booked: r.booked || false,
-      date: r.reservation_date || r.date || "",
-      time: r.reservation_time || r.time || "",
-      note: r.notes || r.note || ""
-    })),
+    hotels: hotels,
+    restaurants: restaurants,
     apresSki: (Array.isArray(apiTrip.apres_ski) ? apiTrip.apres_ski :
-               Array.isArray(apiTrip.apres_ski?.list) ? apiTrip.apres_ski.list : []).map((a, i) => ({
-      id: a.id || `a${i+1}`,
-      name: a.name || "Venue TBD",
-      venueType: a.type || "Bar",
-      vibe: a.vibe || a.description || a.desc || "",
-      hours: a.hours || "",
-      bookUrl: a.booking_url || "",
-      bookLabel: a.booking_label || "Reserve",
-      mapUrl: a.map_url || "",
-      mapLabel: a.map_label || "Location"
-    })),
+      Array.isArray(apiTrip.apres_ski?.list) ? apiTrip.apres_ski.list : []).map((a, i) => ({
+        id: a.id || `a${i+1}`,
+        name: a.name || "Venue TBD",
+        venueType: a.type || "Bar",
+        vibe: a.vibe || a.description || a.desc || "",
+        hours: a.hours || "",
+        bookUrl: a.booking_url || "",
+        bookLabel: a.booking_label || "Reserve",
+        mapUrl: a.map_url || "",
+        mapLabel: a.map_label || "Location"
+      })),
     packingCategories: apiTrip.packing_categories || apiTrip.packingCategories || (isSki ? [
       { id: "ski", icon: "⛷", title: "Ski Gear", items: ["Ski jacket", "Ski pants", "Base layers", "Ski socks", "Gloves", "Goggles", "Helmet", "Neck gaiter"] },
       { id: "cloth", icon: "👕", title: "Clothing", items: ["Fleece", "Après-ski outfit", "Dinner clothes", "Sweaters", "Warm hat", "Slippers"] },
@@ -218,9 +216,6 @@ function transformTrip(apiTrip) {
       { id: "access", icon: "🕶", title: "Accessories", items: ["Sunglasses", "Mosquito repellent", "Aloe vera", "Reusable water bottle", "Power bank"] },
       { id: "docs", icon: "📄", title: "Documents", items: ["Passport", "Travel insurance", "Hotel confirmation", "Flight e-tickets", "Cash", "Credit card"] },
     ]),
-    guests: Array.isArray(apiTrip.guests) ? apiTrip.guests : 
-            Array.isArray(apiTrip.guests?.default_list) ? apiTrip.guests.default_list :
-            Array.isArray(apiTrip.guests?.list) ? apiTrip.guests.list : [],
     conditions: apiTrip.conditions || null,
   };
 }
@@ -457,9 +452,9 @@ body{font-family:'DM Sans',sans-serif;background:var(--snow);color:var(--text);o
 .radar-spoke{stroke:var(--glacier);stroke-width:0.75}
 .radar-data-fill{fill:var(--alpine);fill-opacity:0.35;stroke:var(--alpine);stroke-width:1.5}
 .compare-radar-name{margin-top:8px;font-size:0.8rem;font-weight:700;color:var(--deep)}
-/* Historical-snow facts strip (Compare Resorts). 20-year valley reanalysis,
-   rendered from data/resort_climate.json via /api/climate. Kept visually
-   distinct from the 1-10 gravity scores above it: these are factual figures. */
+/* Historical-snow & piste facts strip (All Resorts). ERA5-Land reanalysis,
+   read from the static path /data/resort_climate.json. Kept visually distinct
+   from the 1-10 factor scores: these are factual figures. */
 .climate-strip{background:var(--white);border:1px solid var(--glacier);border-radius:var(--radius-sm);padding:16px 16px 12px;margin-bottom:22px}
 .climate-strip-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
 .climate-strip-head h3{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--deep);margin:0}
@@ -513,11 +508,181 @@ body{font-family:'DM Sans',sans-serif;background:var(--snow);color:var(--text);o
 .trip-match-score{text-align:center}
 .match-pct{font-size:1.4rem;font-weight:700;color:#97BEE8}
 .match-label{font-size:0.65rem;color:#666;text-transform:uppercase;letter-spacing:1px}
+
+/* ── Phase 2: two-level IA additions ── */
+.l0-main{padding-top:24px}
+.l0-head{text-align:center;margin-bottom:26px}
+.l0-eyebrow{font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px}
+.l0-head h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,6vw,3rem);color:var(--deep);margin-bottom:6px}
+.l0-head p{color:var(--muted);font-size:0.92rem;margin-bottom:18px}
+.l0-toggle{margin-top:8px}
+.resort-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-bottom:30px}
+.resort-card{text-align:left;border:1px solid var(--glacier);border-radius:var(--radius);overflow:hidden;background:var(--white);cursor:pointer;padding:0;font-family:'DM Sans',sans-serif;transition:transform 0.2s,box-shadow 0.2s;display:flex;flex-direction:column}
+.resort-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.resort-card-photo{height:130px;background-size:cover;background-position:center;filter:brightness(0.9)}
+.resort-card-body{padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.resort-card-name{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--deep)}
+.resort-card-meta{font-size:0.76rem;color:var(--muted)}
+.resort-card-tag{font-size:0.78rem;color:var(--text);margin-top:2px}
+.resort-card-open{margin-top:8px;font-size:0.78rem;font-weight:700;color:var(--alpine)}
+.compare-only-block{margin:8px 0 24px}
+.cmp-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cmp-chip{background:var(--ice);color:var(--deep);font-size:0.76rem;font-weight:600;padding:5px 12px;border-radius:16px;border:1px solid var(--glacier)}
+.cmp-tag{margin-left:6px;font-size:0.6rem;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:var(--muted);background:var(--ice);padding:2px 6px;border-radius:8px;vertical-align:middle}
+.snow-band{display:inline-block;font-size:0.72rem;font-weight:700;padding:2px 9px;border-radius:12px;white-space:nowrap}
+.band-exceptional{background:rgba(45,106,79,0.16);color:var(--pine)}
+.band-very-strong{background:rgba(59,130,180,0.16);color:var(--deep)}
+.band-strong{background:rgba(201,168,76,0.16);color:#9A7020}
+.band-variable{background:rgba(107,130,153,0.14);color:var(--muted)}
+.fn-mark{color:var(--alpine);font-weight:700;font-size:0.68rem;margin-left:2px}
+.climate-footnotes{margin:8px 0 4px}
+.climate-footnote{font-size:0.74rem;line-height:1.55;color:var(--muted);margin-bottom:6px}
+.climate-footnote strong{color:var(--deep)}
+.fn-num{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--alpine);color:#fff;font-size:0.62rem;font-weight:700;margin-right:4px}
+.l1-hero{height:auto;min-height:520px;max-height:760px}
+.breadcrumb{align-self:flex-start;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.28);color:#fff;font-family:'DM Sans',sans-serif;font-size:0.8rem;font-weight:600;padding:7px 14px;border-radius:18px;cursor:pointer;margin-bottom:18px;transition:background 0.2s}
+.breadcrumb:hover{background:rgba(255,255,255,0.24)}
+.breadcrumb-tab{color:var(--alpine);font-weight:700}
+.rsvp-link{display:inline-block;margin-top:20px;text-decoration:none;background:var(--gold);color:var(--midnight)}
+.rsvp-link:hover{background:var(--gold)}
+.pack-progress{height:6px;background:var(--glacier);border-radius:4px;overflow:hidden;margin-top:10px}
+.pack-fill{height:100%;background:var(--alpine);border-radius:4px;transition:width 0.3s}
 `;
 };
 
+
 /* ═══════════════════════════════════════════
-   COMPONENTS
+   SHARED CONSTANTS & DATA HELPERS
+   ═══════════════════════════════════════════ */
+
+// Factor scores (1–10) for the bookable trips, loaded from /data/factors.json at
+// startup. Only the 14 bookable trips have factors; comparison-only resorts have
+// none by decision, so they render facts and no factor bars (T6).
+let TRIP_FACTORS = {};
+
+const SKI_FACTORS = [
+  { id: 'snow', name: 'Snow Quality', icon: '❄️', color: '#87CEEB', angle: 0 },
+  { id: 'terrain', name: 'Terrain', icon: '⛷️', color: '#4169E1', angle: 72 },
+  { id: 'apres', name: 'Après-Ski', icon: '🍷', color: '#C41E3A', angle: 144 },
+  { id: 'value', name: 'Value', icon: '💰', color: '#FFD700', angle: 216 },
+  { id: 'travel', name: 'Travel Ease', icon: '✈️', color: '#32CD32', angle: 288 },
+];
+const BEACH_FACTORS = [
+  { id: 'sun', name: 'Weather', icon: '☀️', color: '#FFD700', angle: 0 },
+  { id: 'beaches', name: 'Beaches', icon: '🏖️', color: '#40E0D0', angle: 72 },
+  { id: 'diving', name: 'Diving/Snorkel', icon: '🤿', color: '#4169E1', angle: 144 },
+  { id: 'value', name: 'Value', icon: '💰', color: '#32CD32', angle: 216 },
+  { id: 'travel', name: 'Travel Ease', icon: '✈️', color: '#FF6347', angle: 288 },
+];
+
+// Live-conditions coordinates for the 9 bookable ski resorts. Relocated VERBATIM
+// from the deleted app.py RESORT_INFO — existing sourced values, not invented.
+// The 21 comparison-only resorts carry their own weather_point in
+// resort_climate, but these 9 predate that field, so their coordinates live
+// here. Keyed by trip id. Nothing conditions-related is fabricated: on any fetch
+// failure the UI shows a dash, never a zero and never a guess (T2).
+const RESORT_COORDS = {
+  "zermatt-2027": { lat: 46.0207, lon: 7.7491 },
+  "verbier-2027": { lat: 46.0972, lon: 7.2283 },
+  "kitz-2027": { lat: 47.4461, lon: 12.3923 },
+  "stanton-2027": { lat: 47.1294, lon: 10.2687 },
+  "lech-2027": { lat: 47.2089, lon: 10.1419 },
+  "chamonix-2027": { lat: 45.9237, lon: 6.8694 },
+  "courchevel-2027": { lat: 45.4151, lon: 6.6347 },
+  "valdisere-2027": { lat: 45.4484, lon: 6.9797 },
+  "altabadia-2026": { lat: 46.5549, lon: 11.8724 },
+};
+
+const WEATHER_CODES = {
+  0: ["☀️", "Clear"], 1: ["🌤", "Mostly clear"], 2: ["⛅", "Partly cloudy"], 3: ["☁️", "Overcast"],
+  45: ["🌫", "Fog"], 48: ["🌫", "Rime fog"],
+  51: ["🌧", "Light drizzle"], 53: ["🌧", "Drizzle"], 55: ["🌧", "Dense drizzle"],
+  61: ["🌧", "Light rain"], 63: ["🌧", "Rain"], 65: ["🌧", "Heavy rain"],
+  71: ["🌨", "Light snow"], 73: ["🌨", "Snow"], 75: ["🌨", "Heavy snow"],
+  77: ["❄️", "Snow grains"], 80: ["🌧", "Showers"], 81: ["🌧", "Heavy showers"],
+  85: ["🌨", "Snow showers"], 86: ["🌨", "Heavy snow"], 95: ["⛈", "Thunderstorm"],
+};
+
+// Snow-reliability bands (T5). ERA5-Land is an ~11 km grid and behaves like
+// upper-mountain depth, not a fine ranking, so strong_base_pct is collapsed into
+// four coarse bands rather than shown as a sortable percentage. Thresholds agreed
+// in the brief; the exact base/summit/vertical figures are shown alongside and
+// carry the honest per-resort signal.
+const SNOW_BANDS = [
+  { min: 95, label: 'Exceptional' },
+  { min: 80, label: 'Very strong' },
+  { min: 60, label: 'Strong' },
+  { min: 0, label: 'Variable' },
+];
+function snowBand(pct) {
+  if (typeof pct !== 'number' || !isFinite(pct)) return null;
+  for (const b of SNOW_BANDS) { if (pct >= b.min) return b.label; }
+  return SNOW_BANDS[SNOW_BANDS.length - 1].label;
+}
+
+// ── Live conditions: ONE client-side Open-Meteo request for all resorts (T2) ──
+// Open-Meteo is keyless, CORS-enabled and accepts comma-separated coordinates,
+// so all resorts come back in a single request. Cached in sessionStorage with
+// the old server TTL (1800s). Failure surfaces as a dash fallback per resort.
+const COND_TTL_MS = 30 * 60 * 1000;
+const COND_KEY = 'conditions_v2';
+let _condInFlight = null;
+
+function parseConditions(data, id) {
+  const daily = (data && data.daily) || {};
+  const times = daily.time || [];
+  const n = Math.min(7, times.length);
+  const numOrNull = v => (typeof v === 'number' && isFinite(v)) ? v : null;
+  const forecast = [];
+  for (let i = 0; i < n; i++) {
+    const code = daily.weather_code ? daily.weather_code[i] : null;
+    const wc = WEATHER_CODES[code] || ["❓", "Unknown"];
+    forecast.push({
+      date: times[i],
+      temp_max_c: numOrNull(daily.temperature_2m_max && daily.temperature_2m_max[i]),
+      temp_min_c: numOrNull(daily.temperature_2m_min && daily.temperature_2m_min[i]),
+      snowfall_cm: numOrNull(daily.snowfall_sum && daily.snowfall_sum[i]),
+      icon: wc[0], desc: wc[1],
+    });
+  }
+  const snows = forecast.map(f => f.snowfall_cm).filter(v => v !== null);
+  const total = snows.length ? snows.reduce((a, b) => a + b, 0) : null;
+  return { id, forecast, snow_next_7days_cm: total === null ? null : Math.round(total * 10) / 10 };
+}
+
+function fetchAllConditions() {
+  try {
+    const raw = sessionStorage.getItem(COND_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p && p.ts && (Date.now() - p.ts) < COND_TTL_MS && p.data) return Promise.resolve(p.data);
+    }
+  } catch (e) { /* sessionStorage unavailable — fall through to a live fetch */ }
+  if (_condInFlight) return _condInFlight;
+  const ids = Object.keys(RESORT_COORDS);
+  const lat = ids.map(i => RESORT_COORDS[i].lat).join(',');
+  const lon = ids.map(i => RESORT_COORDS[i].lon).join(',');
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
+    `&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,weather_code` +
+    `&timezone=auto&forecast_days=7`;
+  _condInFlight = fetch(url)
+    .then(r => r.ok ? r.json() : Promise.reject(new Error('conditions HTTP ' + r.status)))
+    .then(json => {
+      // One coordinate → an object; many → an array aligned to the input order.
+      const arr = Array.isArray(json) ? json : [json];
+      const map = {};
+      ids.forEach((id, i) => { if (arr[i]) map[id] = parseConditions(arr[i], id); });
+      try { sessionStorage.setItem(COND_KEY, JSON.stringify({ ts: Date.now(), data: map })); } catch (e) {}
+      return map;
+    })
+    .finally(() => { _condInFlight = null; });
+  return _condInFlight;
+}
+
+function toF(c) { return typeof c === "number" ? Math.round((c * 9 / 5 + 32) * 10) / 10 : c; }
+
+/* ═══════════════════════════════════════════
+   RESORT-DETAIL SUB-PAGES (Level 1)
    ═══════════════════════════════════════════ */
 
 function Countdown({ trip }) {
@@ -553,7 +718,6 @@ function IntroPage({ trip }) {
   return (
     <div>
       {lb && <div className="lightbox" onClick={() => setLb(null)}><button className="lb-close" onClick={() => setLb(null)}>✕</button><img src={lb} alt="Full" onClick={e => e.stopPropagation()} /></div>}
-      <div className="intro-cin"><img src={trip.heroImage} alt={trip.name} /><div className="intro-cin-ov"><div className="intro-cin-title">Welcome to <em style={{ color: "var(--gold)", fontStyle: "italic" }}>{trip.location.split(",")[0]}</em></div><div className="intro-cin-sub">{trip.date} · A Group Adventure</div></div></div>
       <div className="welcome-card">
         <div className="wc-label">✦ A Message to the Group</div>
         <div className="wc-title">Get Ready for Something Truly Special</div>
@@ -568,63 +732,60 @@ function IntroPage({ trip }) {
   );
 }
 
-const TRIP_TO_RESORT_ID = {
-  "verbier-2027": "verbier", "altabadia-2026": "altabadia", "chamonix-2027": "chamonix",
-  "courchevel-2027": "courchevel", "kitz-2027": "kitzbuhel", "lech-2027": "lech",
-  "stanton-2027": "stanton", "valdisere-2027": "valdisere", "zermatt-2027": "zermatt",
-};
-
-function toF(c) {
-  return typeof c === "number" ? Math.round((c * 9 / 5 + 32) * 10) / 10 : c;
-}
-
 function SkiConditionsPage({ trip }) {
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [unit, setUnit] = useState("F"); // default Fahrenheit
+  const [map, setMap] = useState(null);
+  const [status, setStatus] = useState('loading'); // loading | ok | error
+  const [unit, setUnit] = useState("F");
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/conditions")
-      .then(r => r.ok ? r.json() : null)
-      .then(d => {
-        if (cancelled || !d) return;
-        const resortId = TRIP_TO_RESORT_ID[trip.id];
-        setData(d.conditions?.[resortId] || null);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
+    fetchAllConditions()
+      .then(d => { if (!cancelled) { setMap(d); setStatus('ok'); } })
+      .catch(() => { if (!cancelled) setStatus('error'); });
     return () => { cancelled = true; };
-  }, [trip.id]);
+  }, []);
 
-  if (loading) return <div className="welcome-card"><p className="wc-text">Loading conditions…</p></div>;
-  if (!data || data.error) return <div className="welcome-card"><p className="wc-text">Conditions not available right now — try again shortly.</p></div>;
+  const data = map ? map[trip.id] : null;
+  const DASH = '—';
+  const fmtTemp = (c) => (typeof c === 'number' && isFinite(c))
+    ? (unit === "F" ? `${toF(c)}°F` : `${Math.round(c * 10) / 10}°C`) : DASH;
 
-  const fmtTemp = (c) => unit === "F" ? `${toF(c)}°F` : `${Math.round(c * 10) / 10}°C`;
+  if (status === 'loading') return <div className="welcome-card"><p className="wc-text">Loading conditions…</p></div>;
+  // Failure (or no coordinates for this resort) → dash fallback, never a zero,
+  // never a fabricated value.
+  if (status === 'error' || !data || !data.forecast || data.forecast.length === 0) {
+    return (
+      <div className="welcome-card">
+        <div className="wc-label">🌨 Snow Conditions</div>
+        <p className="wc-text">Live conditions are unavailable right now ({DASH}). They come straight from Open-Meteo in your browser — try again shortly.</p>
+      </div>
+    );
+  }
 
+  const total = data.snow_next_7days_cm;
   return (
     <div>
-      <div className="sh"><h2>🌨 Snow Conditions</h2><p>7-day forecast for {data.name} · {data.altitude_m}m</p></div>
+      <div className="sh"><h2>🌨 Snow Conditions</h2><p>7-day forecast for {trip.name}</p></div>
       <div className="compare-subtoggle" style={{ marginBottom: 16 }}>
         <button className={unit === "F" ? "active" : ""} onClick={() => setUnit("F")}>°F</button>
         <button className={unit === "C" ? "active" : ""} onClick={() => setUnit("C")}>°C</button>
       </div>
       <div className="conditions-card">
-        <div className="conditions-title">Next 7 Days · {data.snow_next_7days_base_cm} cm expected snowfall</div>
+        <div className="conditions-title">Next 7 Days · {total === null ? DASH : `${total} cm`} expected snowfall</div>
         <div className="conditions-grid">
-          {(data.forecast || []).map((f, i) => (
+          {data.forecast.map((f, i) => (
             <div key={i} className="condition-item">
-              <div className="condition-icon">{f.weather_icon}</div>
-              <div className="condition-label">{new Date(f.date).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}</div>
+              <div className="condition-icon">{f.icon}</div>
+              <div className="condition-label">{f.date ? new Date(f.date).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }) : DASH}</div>
               <div className="condition-value">{fmtTemp(f.temp_max_c)} / {fmtTemp(f.temp_min_c)}</div>
-              {f.fresh_snow_base_cm > 0 && <div style={{ fontSize: "0.75rem", color: "var(--muted)", marginTop: 4 }}>❄️ {f.fresh_snow_base_cm} cm</div>}
+              {typeof f.snowfall_cm === 'number' && f.snowfall_cm > 0 && <div style={{ fontSize: "0.75rem", color: "var(--muted)", marginTop: 4 }}>❄️ {f.snowfall_cm} cm</div>}
             </div>
           ))}
         </div>
       </div>
       <div className="welcome-card">
         <div className="wc-label">📝 Note</div>
-        <p className="wc-text">Live forecast from Open-Meteo, refreshed periodically. For how this week historically compares over the past ~80 years, see the Compare Resorts view in Trip Finder.</p>
+        <p className="wc-text">Live forecast from Open-Meteo, fetched once in your browser and cached for the session. For how this week compares over ~80 years, see the historical facts on the All Resorts page.</p>
       </div>
     </div>
   );
@@ -643,8 +804,6 @@ function ConditionsPage({ trip }) {
           {c.air_temp && <div className="condition-item"><div className="condition-icon">☀️</div><div className="condition-label">Air Temp</div><div className="condition-value">{c.air_temp}</div></div>}
           {c.wave_height && <div className="condition-item"><div className="condition-icon">🌊</div><div className="condition-label">Wave Height</div><div className="condition-value">{c.wave_height}</div></div>}
           {c.uv_index && <div className="condition-item"><div className="condition-icon">🔆</div><div className="condition-label">UV Index</div><div className="condition-value">{c.uv_index}</div></div>}
-          {c.visibility && <div className="condition-item"><div className="condition-icon">👁️</div><div className="condition-label">Visibility</div><div className="condition-value">{c.visibility}</div></div>}
-          {c.wind && <div className="condition-item"><div className="condition-icon">💨</div><div className="condition-label">Wind</div><div className="condition-value">{c.wind}</div></div>}
         </div>
       </div>
       {c.notes && <div className="welcome-card"><div className="wc-label">📝 Notes</div><p className="wc-text">{c.notes}</p></div>}
@@ -655,16 +814,10 @@ function ConditionsPage({ trip }) {
 function FlightsPage({ trip }) {
   return (
     <div>
-      <div className="sh"><h2>✈ Flight Options</h2><p>All departing from NYC · Book directly with the airline</p></div>
-      <div className="flight-map">
-        <div className="fm-title"><span className="pulse" /> Flight Routes · New York → {trip.location.split(",")[0]}</div>
-        <div style={{ textAlign: "center", padding: "32px 0", color: "rgba(255,255,255,0.3)", fontSize: "0.85rem" }}>
-          <div style={{ fontSize: "2.5rem", marginBottom: 8 }}>✈</div>
-          {trip.flights.length} flight options available
-        </div>
-      </div>
+      <div className="sh"><h2>✈ Getting There</h2><p>All departing from NYC · Book directly with the airline</p></div>
+      {trip.flights.length === 0 && <div className="rest-info"><p>Flight options for this trip aren't published yet.</p></div>}
       <div className="flight-grid">
-        {trip.flights.map((f, i) => (
+        {trip.flights.map((f) => (
           <div key={f.id} className="fc">
             <div className="fc-airline">{f.airline} · {f.code}</div>
             <div className="fc-route">
@@ -695,7 +848,8 @@ function FlightsPage({ trip }) {
 function HotelsPage({ trip }) {
   return (
     <div>
-      <div className="sh"><h2>🏨 Where We're Staying</h2><p>Handpicked luxury accommodations</p></div>
+      <div className="sh"><h2>🏨 Where We're Staying</h2><p>{trip.hotels.length} handpicked stays</p></div>
+      {trip.hotels.length === 0 && <div className="rest-info"><p>Hotels for this trip aren't published yet.</p></div>}
       {trip.hotels.map((h) => (
         <div key={h.id} className="hotel-card">
           <div className="hotel-hdr">
@@ -705,7 +859,6 @@ function HotelsPage({ trip }) {
           <div className="hotel-body">
             <div className="hotel-tags">
               {(Array.isArray(h.tags) ? h.tags : []).map((t, i) => {
-                // Handle both {label, type} objects and [label, cls] arrays
                 const label = t?.label || (Array.isArray(t) ? t[0] : t) || '';
                 const cls = t?.type || (Array.isArray(t) ? t[1] : '') || '';
                 return <span key={i} className={`tag ${cls}`}>{label}</span>;
@@ -728,7 +881,8 @@ function HotelsPage({ trip }) {
 function RestaurantsPage({ trip }) {
   return (
     <div>
-      <div className="sh"><h2>🍽 Dining Guide</h2><p>From Michelin stars to local gems</p></div>
+      <div className="sh"><h2>🍽 Dining Guide</h2><p>{trip.restaurants.length} spots, from Michelin stars to local gems</p></div>
+      {trip.restaurants.length === 0 && <div className="rest-info"><p>Restaurants for this trip aren't published yet.</p></div>}
       {trip.restaurants.map((r) => (
         <div key={r.id} className="rest-card">
           <div className={`rest-hdr ${r.tier}`}>
@@ -780,87 +934,9 @@ function ApresSkiPage({ trip }) {
   );
 }
 
-function RSVPPage({ trip, onRSVP }) {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [flight, setFlight] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = async () => {
-    if (!name.trim()) return alert("Please enter your name");
-    try {
-      // fetch() does not throw on 4xx/5xx -- that is exactly how v55 shipped a
-      // "You're In!" screen on top of a 404. Check res.ok explicitly.
-      const res = await fetch(`/api/trips/${trip.id}/rsvp`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, flight, status: "confirmed" })
-      });
-      if (!res.ok) throw new Error(`RSVP failed: ${res.status}`);
-      // The response carries only this caller's own entry ({success, guest}) --
-      // it deliberately no longer returns the whole roster. The refreshed guest
-      // list below comes from onRSVP() -> /api/trips.
-      setSubmitted(true);
-      if (onRSVP) onRSVP();
-    } catch (e) {
-      alert("Error submitting RSVP");
-    }
-  };
-
-  const confirmed = trip.guests.filter(g => g.status === "confirmed").length;
-  const pending = trip.guests.filter(g => g.status === "pending").length;
-
-  return (
-    <div>
-      <div className="sh"><h2>👥 RSVP & Guest List</h2><p>Let us know you're coming</p></div>
-      <div className="rsvp-summary">
-        <div className="rsvp-stat confirmed"><span className="rsvp-stat-val">{confirmed}</span><span className="rsvp-stat-label">Confirmed</span></div>
-        <div className="rsvp-stat pending"><span className="rsvp-stat-val">{pending}</span><span className="rsvp-stat-label">Pending</span></div>
-        <div className="rsvp-stat"><span className="rsvp-stat-val">{trip.guests.length}</span><span className="rsvp-stat-label">Total</span></div>
-      </div>
-      
-      {!submitted ? (
-        <div className="welcome-card">
-          <div className="wc-label">✦ Join the Adventure</div>
-          <div className="wc-title">RSVP for {trip.name}</div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 20 }}>
-            <input className="input" placeholder="Your Name" value={name} onChange={e => setName(e.target.value)} />
-            <input className="input" placeholder="Email (optional)" value={email} onChange={e => setEmail(e.target.value)} />
-            <select className="input" value={flight} onChange={e => setFlight(e.target.value)} style={{ cursor: "pointer" }}>
-              <option value="">Select your flight...</option>
-              {trip.flights.map(f => <option key={f.id} value={`${f.airline} ${f.code}`}>{f.airline} {f.code} ({f.route.join(" → ")})</option>)}
-              <option value="Other">Other / TBD</option>
-            </select>
-            <button className="btn" onClick={handleSubmit}>Confirm My Spot ✓</button>
-          </div>
-        </div>
-      ) : (
-        <div className="welcome-card" style={{ textAlign: "center" }}>
-          <div style={{ fontSize: "3rem", marginBottom: 12 }}>🎉</div>
-          <div className="wc-title">You're In!</div>
-          <p className="wc-text">Thanks for RSVPing, {name}! We can't wait to see you in {trip.location.split(",")[0]}.</p>
-        </div>
-      )}
-
-      <div className="sh" style={{ marginTop: 32 }}><h2>Current Guest List</h2></div>
-      {trip.guests.map(g => (
-        <div key={g.id || g.name} className="guest-row">
-          <div className="guest-avatar">{g.initials || g.name?.split(" ").map(n => n[0]).join("").slice(0, 2).toUpperCase()}</div>
-          <div style={{ flex: 1 }}>
-            <div className="guest-name">{g.name}</div>
-            <div className="guest-flight">{g.flight || "Flight TBD"}</div>
-          </div>
-          <span className={`status-pill ${g.status}`}>{g.status}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function PackingPage({ trip }) {
   const [checked, setChecked] = useState({});
   const toggle = (catId, item) => setChecked(prev => ({ ...prev, [`${catId}-${item}`]: !prev[`${catId}-${item}`] }));
-  
   return (
     <div>
       <div className="sh"><h2>🎒 Packing List</h2><p>Everything you'll need for the trip</p></div>
@@ -877,7 +953,7 @@ function PackingPage({ trip }) {
                   <span className="pack-item-label">{item}</span>
                 </div>
               ))}
-              <div className="pack-progress"><div className="pack-fill" style={{ width: `${(done / total) * 100}%` }}></div></div>
+              <div className="pack-progress"><div className="pack-fill" style={{ width: `${total ? (done / total) * 100 : 0}%` }}></div></div>
             </div>
           );
         })}
@@ -886,416 +962,84 @@ function PackingPage({ trip }) {
   );
 }
 
-function ChatPage({ trip }) {
-  const [messages, setMessages] = useState([]);
-  const [text, setText] = useState("");
-  const [userName, setUserName] = useState("");
-  const chatRef = useRef(null);
-
-  useEffect(() => {
-    fetch(`/api/trips/${trip.id}/chat`)
-      .then(r => r.json())
-      .then(data => setMessages(data.messages || []))
-      .catch(() => {});
-  }, [trip.id]);
-
-  const send = async () => {
-    if (!text.trim() || !userName.trim()) return;
-    try {
-      const res = await fetch(`/api/trips/${trip.id}/chat`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sender: userName, message: text })
-      });
-      const data = await res.json();
-      setMessages(data.messages || []);
-      setText("");
-      setTimeout(() => chatRef.current?.scrollTo(0, chatRef.current.scrollHeight), 100);
-    } catch (e) {}
-  };
-
-  if (!userName) {
-    return (
-      <div>
-        <div className="sh"><h2>💬 Group Chat</h2><p>Connect with fellow travelers</p></div>
-        <div className="welcome-card" style={{ maxWidth: 400 }}>
-          <div className="wc-title">Enter Your Name</div>
-          <div style={{ display: "flex", gap: 10, marginTop: 16 }}>
-            <input className="input" placeholder="Your name..." onKeyDown={e => e.key === "Enter" && e.target.value && setUserName(e.target.value)} />
-            <button className="btn" onClick={e => { const inp = e.target.previousSibling; if (inp.value) setUserName(inp.value); }}>Join Chat</button>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div>
-      <div className="sh"><h2>💬 Group Chat</h2><p>Chatting as {userName}</p></div>
-      <div className="chat-window" ref={chatRef}>
-        {messages.length === 0 && <div style={{ textAlign: "center", color: "var(--muted)", padding: 40 }}>No messages yet. Start the conversation!</div>}
-        {messages.map((m, i) => (
-          <div key={i} className={`chat-msg ${m.sender === userName ? "own" : ""}`}>
-            <div className="chat-avatar">{m.sender?.slice(0, 2).toUpperCase()}</div>
-            <div>
-              {m.sender !== userName && <div className="chat-sender">{m.sender}</div>}
-              <div className="chat-bubble">{m.message}</div>
-              <div className="chat-time">{m.timestamp ? new Date(m.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : ""}</div>
-            </div>
-          </div>
-        ))}
-      </div>
-      <div style={{ display: "flex", gap: 10, marginTop: 12 }}>
-        <input className="input" placeholder="Type a message…" value={text} onChange={e => setText(e.target.value)} onKeyDown={e => e.key === "Enter" && send()} />
-        <button className="btn" onClick={send}>Send ↑</button>
-      </div>
-    </div>
-  );
-}
-
 /* ═══════════════════════════════════════════
-   GRAVITY TRIP SELECTOR
+   HISTORICAL SNOW & PISTE FACTS (Level 0, cross-resort)
+
+   Every figure is read from data/resort_climate.json (fetched as the static path
+   /data/resort_climate.json) — no snow, elevation or piste number is hardcoded
+   here. Absent values render as "—", never a guess. Renders ALL 30 resorts:
+   bookable trips and comparison-only resorts alike. Snow reliability is shown as
+   a coarse band (T5); exact piste base/summit/vertical/slopes/lifts are rendered
+   from c.piste (T7); village_elevation_m is kept as a distinct column (the DEM
+   weather-point elevation, not piste base); cable-car `access` blocks are shown
+   only as footnotes, never in a piste column or sort (T8); and piste.sector_note
+   is surfaced as a footnote where present (T9).
    ═══════════════════════════════════════════ */
-
-// Factor scores for each trip (1-10 scale)
-// TRIP_FACTORS - Fallback values (API scores take precedence)
-const TRIP_FACTORS_FALLBACK = {
-  // Ski trips
-  "zermatt-2027": { snow: 9, terrain: 10, apres: 3, value: 4, travel: 3 },
-  "kitz-2027": { snow: 7, terrain: 8, apres: 10, value: 5, travel: 8 },
-  "kitzbuhel-2027": { snow: 7, terrain: 8, apres: 10, value: 5, travel: 8 },
-  "verbier-2027": { snow: 8, terrain: 10, apres: 5, value: 3, travel: 7 },
-  "courchevel-2027": { snow: 8, terrain: 9, apres: 6, value: 2, travel: 5 },
-  "stanton-2027": { snow: 9, terrain: 10, apres: 10, value: 5, travel: 8 },
-  "chamonix-2027": { snow: 7, terrain: 10, apres: 6, value: 7, travel: 8 },
-  "lech-2027": { snow: 8, terrain: 8, apres: 8, value: 5, travel: 8 },
-  "valdisere-2027": { snow: 8, terrain: 9, apres: 7, value: 5, travel: 5 },
-  "altabadia-2026": { snow: 6, terrain: 7, apres: 5, value: 8, travel: 5 },
-  "altabadia-2027": { snow: 6, terrain: 7, apres: 5, value: 8, travel: 5 },
-  "kitz-2026": { snow: 7, terrain: 8, apres: 10, value: 5, travel: 8 },
-  // Beach trips
-  "maldives-2027": { sun: 10, beaches: 10, diving: 10, value: 2, travel: 4 },
-  "fiji-2027": { sun: 9, beaches: 9, diving: 9, value: 5, travel: 3 },
-  "borabora-2027": { sun: 10, beaches: 10, diving: 8, value: 2, travel: 3 },
-  "seychelles-2027": { sun: 9, beaches: 10, diving: 9, value: 4, travel: 5 },
-  "zanzibar-2027": { sun: 9, beaches: 8, diving: 7, value: 9, travel: 5 },
-};
-
-// Will be populated from API
-let TRIP_FACTORS = { ...TRIP_FACTORS_FALLBACK };
-let SCORES_METADATA = {}; // Extra data from API (snowfall, pistes, etc)
-
-// Fetch scores from API on load
-(async function loadScoresFromAPI() {
-  try {
-    const response = await fetch('/api/scores');
-    if (response.ok) {
-      const data = await response.json();
-      if (data.scores) {
-        // Merge API scores into TRIP_FACTORS
-        for (const [tripId, scores] of Object.entries(data.scores)) {
-          TRIP_FACTORS[tripId] = {
-            snow: scores.snow || scores.sun || 5,
-            terrain: scores.terrain || scores.beaches || 5,
-            apres: scores.apres || scores.diving || 5,
-            value: scores.value || 5,
-            travel: scores.travel || 5,
-            // Beach-specific
-            sun: scores.sun,
-            beaches: scores.beaches,
-            diving: scores.diving,
-          };
-          // Store metadata
-          SCORES_METADATA[tripId] = {
-            avg_daily_snowfall_cm: scores.avg_daily_snowfall_cm,
-            avg_march_total_cm: scores.avg_march_total_cm,
-            vertical_m: scores.vertical_m,
-            pistes_km: scores.pistes_km,
-            expert_pct: scores.expert_pct,
-            transfer_mins: scores.transfer_mins,
-          };
-        }
-        console.log('✓ Loaded scores from API:', Object.keys(data.scores).length, 'resorts');
-      }
-    }
-  } catch (e) {
-    console.warn('Could not load API scores, using fallbacks:', e);
-  }
-})()
-
-const SKI_FACTORS = [
-  { id: 'snow', name: 'Snow Quality', icon: '❄️', color: '#87CEEB', angle: 0 },
-  { id: 'terrain', name: 'Terrain', icon: '⛷️', color: '#4169E1', angle: 72 },
-  { id: 'apres', name: 'Après-Ski', icon: '🍷', color: '#C41E3A', angle: 144 },
-  { id: 'value', name: 'Value', icon: '💰', color: '#FFD700', angle: 216 },
-  { id: 'travel', name: 'Travel Ease', icon: '✈️', color: '#32CD32', angle: 288 },
-];
-
-const BEACH_FACTORS = [
-  { id: 'sun', name: 'Weather', icon: '☀️', color: '#FFD700', angle: 0 },
-  { id: 'beaches', name: 'Beaches', icon: '🏖️', color: '#40E0D0', angle: 72 },
-  { id: 'diving', name: 'Diving/Snorkel', icon: '🤿', color: '#4169E1', angle: 144 },
-  { id: 'value', name: 'Value', icon: '💰', color: '#32CD32', angle: 216 },
-  { id: 'travel', name: 'Travel Ease', icon: '✈️', color: '#FF6347', angle: 288 },
-];
-
-function GravityTripSelector({ trips, onSelect }) {
-  const containerRef = useRef(null);
-  const [blendPos, setBlendPos] = useState({ x: 50, y: 50 });
-  const [isDragging, setIsDragging] = useState(false);
-  const [tripType, setTripType] = useState('ski');
-  const [viewMode, setViewMode] = useState('wheel'); // 'wheel' | 'compare'
-  const [factorWeights, setFactorWeights] = useState({});
-  const [rankedTrips, setRankedTrips] = useState([]);
-
-  const factors = tripType === 'ski' ? SKI_FACTORS : BEACH_FACTORS;
-
-  // Calculate weights based on blend position
-  useEffect(() => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const cx = rect.width / 2;
-    const cy = rect.height / 2;
-    const bx = (blendPos.x / 100) * rect.width;
-    const by = (blendPos.y / 100) * rect.height;
-    const radius = Math.min(cx, cy) * 0.7;
-
-    let totalInvDist = 0;
-    const invDists = {};
-
-    factors.forEach(f => {
-      const rad = (f.angle - 90) * Math.PI / 180;
-      const fx = cx + radius * Math.cos(rad);
-      const fy = cy + radius * Math.sin(rad);
-      const dist = Math.sqrt((bx - fx) ** 2 + (by - fy) ** 2);
-      const invDist = 1 / Math.max(dist, 10) ** 1.5;
-      invDists[f.id] = invDist;
-      totalInvDist += invDist;
-    });
-
-    const weights = {};
-    for (const [id, inv] of Object.entries(invDists)) {
-      weights[id] = (inv / totalInvDist) * 100;
-    }
-    setFactorWeights(weights);
-
-    // Score and rank trips
-    const filtered = trips.filter(t => {
-      const tType = t.type || 'ski';  // Default to ski if type is null/undefined
-      return tType === tripType && t.name && t.name !== 'Trip';  // Filter out unnamed trips
-    });
-    const scored = filtered.map(trip => {
-      const scores = TRIP_FACTORS[trip.id] || {};
-      let totalScore = 0;
-      let totalWeight = 0;
-      for (const [factorId, weight] of Object.entries(weights)) {
-        const score = scores[factorId] || 5;
-        totalScore += score * weight;
-        totalWeight += weight;
-      }
-      return { ...trip, matchScore: totalWeight > 0 ? totalScore / totalWeight : 5 };
-    });
-    scored.sort((a, b) => b.matchScore - a.matchScore);
-    setRankedTrips(scored);
-  }, [blendPos, tripType, trips]);
-
-  const handleDrag = (e) => {
-    if (!isDragging || !containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-    const x = Math.max(15, Math.min(85, ((clientX - rect.left) / rect.width) * 100));
-    const y = Math.max(15, Math.min(85, ((clientY - rect.top) / rect.height) * 100));
-    setBlendPos({ x, y });
-  };
-
-  useEffect(() => {
-    const endDrag = () => setIsDragging(false);
-    document.addEventListener('mouseup', endDrag);
-    document.addEventListener('touchend', endDrag);
-    document.addEventListener('mousemove', handleDrag);
-    document.addEventListener('touchmove', handleDrag);
-    return () => {
-      document.removeEventListener('mouseup', endDrag);
-      document.removeEventListener('touchend', endDrag);
-      document.removeEventListener('mousemove', handleDrag);
-      document.removeEventListener('touchmove', handleDrag);
-    };
-  }, [isDragging]);
-
-  return (
-    <div className="gravity-selector">
-      <div className="gravity-header">
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "12px", marginBottom: "8px" }}>
-          <img src={SPENCER_PHOTO} alt="Spencer" style={{ width: 45, height: 45, borderRadius: "50%", objectFit: "cover", border: "2px solid #3498db", boxShadow: "0 2px 6px rgba(0,0,0,0.2)" }} />
-          <h1 style={{ margin: 0 }}>✨ Trip Finder</h1>
-        </div>
-        <p>Drag the center point toward what matters most to you</p>
-        <div className="trip-type-toggle">
-          <button className={tripType === 'ski' ? 'active' : ''} onClick={() => setTripType('ski')}>⛷️ Ski Trips</button>
-          {/* Beach Trips toggle hidden for now (2026-07-21) — no beach trips are published yet. Re-add: <button className={tripType === 'beach' ? 'active' : ''} onClick={() => setTripType('beach')}>🏖️ Beach Trips</button> */}
-        </div>
-        <div className="trip-type-toggle" style={{ marginTop: 8 }}>
-          <button className={viewMode === 'wheel' ? 'active' : ''} onClick={() => setViewMode('wheel')}>✨ Finder</button>
-          <button className={viewMode === 'compare' ? 'active' : ''} onClick={() => setViewMode('compare')}>📊 Compare Resorts</button>
-        </div>
-      </div>
-
-      {viewMode === 'compare' ? (
-        <ResortCompareChart trips={trips} factors={factors} />
-      ) : (
-
-      <div className="gravity-panels">
-        <div className="gravity-wheel-panel">
-          <div className="gravity-container" ref={containerRef}>
-            {/* Factor nodes */}
-            {factors.map(f => {
-              const rad = (f.angle - 90) * Math.PI / 180;
-              const pct = 35; // radius as % from center
-              return (
-                <div key={f.id} className="factor-node" style={{
-                  left: `${50 + pct * Math.cos(rad)}%`,
-                  top: `${50 + pct * Math.sin(rad)}%`,
-                  background: f.color,
-                  transform: 'translate(-50%, -50%)',
-                  boxShadow: `0 4px 20px ${f.color}66`
-                }}>
-                  <span className="factor-icon">{f.icon}</span>
-                  <span className="factor-name">{f.name}</span>
-                </div>
-              );
-            })}
-            {/* Blend point */}
-            <div 
-              className="blend-point"
-              style={{ left: `${blendPos.x}%`, top: `${blendPos.y}%`, transform: 'translate(-50%, -50%)' }}
-              onMouseDown={() => setIsDragging(true)}
-              onTouchStart={() => setIsDragging(true)}
-            >
-              <img src={SPENCER_PHOTO} alt="Spencer" style={{ width: 50, height: 50, borderRadius: "50%", objectFit: "cover", border: "3px solid rgba(255,255,255,0.8)", boxShadow: "0 2px 8px rgba(0,0,0,0.3)" }} />
-            </div>
-          </div>
-
-          {/* Factor weights */}
-          <div className="factor-weights">
-            {factors.map(f => (
-              <div key={f.id} className="factor-weight-row">
-                <span>{f.icon} {f.name}</span>
-                <div className="weight-bar">
-                  <div className="weight-fill" style={{ width: `${factorWeights[f.id] || 0}%`, background: f.color }} />
-                </div>
-                <span className="weight-pct">{(factorWeights[f.id] || 0).toFixed(0)}%</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="gravity-results-panel">
-          <h2>🎿 Recommended Trips</h2>
-          <div className="trip-results">
-            {rankedTrips.slice(0, 5).map((trip, i) => (
-              <div key={trip.id} className={`trip-result-card ${i === 0 ? 'top-pick' : ''}`} onClick={() => onSelect(trip.id)}>
-                <div className="trip-rank">#{i + 1}</div>
-                <div className="trip-result-info">
-                  <div className="trip-result-name">{trip.name}</div>
-                  <div className="trip-result-location">{trip.location}</div>
-                  <div className="trip-result-date">{trip.date}</div>
-                </div>
-                <div className="trip-match-score">
-                  <div className="match-pct">{trip.matchScore.toFixed(1)}</div>
-                  <div className="match-label">score</div>
-                </div>
-              </div>
-            ))}
-          </div>
-          {rankedTrips.length === 0 && (
-            <p style={{ color: '#888', textAlign: 'center', padding: 40 }}>No {tripType} trips available</p>
-          )}
-        </div>
-      </div>
-      )}
-    </div>
-  );
-}
-
-/* ═══════════════════════════════════════════
-   HISTORICAL SNOW STRIP (20-year valley climate)
-
-   A factual layer beside the 1-10 gravity scores, NOT a replacement. Every
-   number is read from data/resort_climate.json (served at /api/climate) — no
-   snow or elevation figure is hardcoded here. Absent values render as "-",
-   never a guess, and the honesty caveat (valley reanalysis, not piste depth)
-   is carried from the file's own _note. The frontend never touches Open-Meteo.
-   ═══════════════════════════════════════════ */
-
-function HistoricalSnowStrip({ trips }) {
-  const [climate, setClimate] = useState(null);
+function HistoricalSnowStrip({ climate }) {
   const [sortKey, setSortKey] = useState('median');
   const [sortDir, setSortDir] = useState('desc');
 
-  useEffect(() => {
-    let alive = true;
-    fetch('/api/climate')
-      .then(r => (r.ok ? r.json() : null))
-      .then(d => { if (alive) setClimate(d); })
-      .catch(() => { if (alive) setClimate(null); });
-    return () => { alive = false; };
-  }, []);
-
-  // No data (missing file, fetch error, or empty) → render nothing at all.
   if (!climate || !climate.resorts) return null;
+  const resorts = climate.resorts;
 
-  const DASH = '-';
+  const DASH = '—';
   const num = (v) => (typeof v === 'number' && isFinite(v) ? v : null);
   const fmt = (v, suffix = '', digits = 0) => {
     const n = num(v);
     return n === null ? DASH : `${n.toFixed(digits)}${suffix}`;
   };
 
-  // Only resorts in view that actually carry a climate entry. A trip with no
-  // entry (e.g. a beach trip) simply never appears — nothing snow-related is
-  // shown for it, and nothing crashes.
-  const entries = trips
-    .filter(t => t && t.name && t.name !== 'Trip' && climate.resorts[t.id])
-    .map(t => {
-      const c = climate.resorts[t.id] || {};
-      const tw = c.trip_window || {};
-      return {
-        id: t.id,
-        name: c.name || t.name,
-        // Only village_elevation_m exists today. Jason is supplying piste
-        // base/summit/vertical later — render them here when the file gains
-        // those keys, but never invent them in the meantime.
-        elevation: num(c.village_elevation_m),
-        median: num(tw.median_depth_cm),
-        snowfall: num(tw.avg_snowfall_cm_per_day),
-        high: num(tw.avg_high_c),
-        low: num(tw.avg_low_c),
-        base: num(tw.strong_base_pct),
-        years: num(tw.years_sampled),
-      };
-    });
-
+  const entries = Object.keys(resorts).map(id => {
+    const c = resorts[id] || {};
+    const tw = c.trip_window || {};
+    const p = c.piste || {};
+    return {
+      id,
+      name: c.name || id,
+      comparisonOnly: !!c.comparison_only,
+      // village_elevation_m is the weather-point DEM elevation and is DISTINCT
+      // from piste.base_elevation_m — never merged (T7).
+      village: num(c.village_elevation_m),
+      base: num(p.base_elevation_m),
+      summit: num(p.summit_elevation_m),
+      vertical: num(p.vertical_drop_m),
+      slopes: num(p.slopes_km),
+      lifts: num(p.lifts),
+      median: num(tw.median_depth_cm),
+      snowfall: num(tw.avg_snowfall_cm_per_day),
+      high: num(tw.avg_high_c),
+      low: num(tw.avg_low_c),
+      basePct: num(tw.strong_base_pct),
+      band: snowBand(num(tw.strong_base_pct)),
+      sectorNote: p.sector_note || null,
+      access: c.access || null,
+      years: num(tw.years_sampled),
+    };
+  });
   if (entries.length === 0) return null;
 
   const years = entries.map(e => e.years).filter(y => y !== null);
   const yearCount = years.length ? Math.max(...years) : null;
 
+  // Sortable numeric columns only. Snow reliability is a band, not a sortable
+  // percentage (T5), and `access` figures never appear in any column (T8).
   const COLUMNS = [
-    { key: 'elevation', label: 'Village elev.', suffix: ' m', digits: 0 },
+    { key: 'village', label: 'Village elev.', suffix: ' m', digits: 0 },
+    { key: 'base', label: 'Piste base', suffix: ' m', digits: 0 },
+    { key: 'summit', label: 'Piste summit', suffix: ' m', digits: 0 },
+    { key: 'vertical', label: 'Vertical', suffix: ' m', digits: 0 },
+    { key: 'slopes', label: 'Slopes', suffix: ' km', digits: 1 },
+    { key: 'lifts', label: 'Lifts', suffix: '', digits: 0 },
     { key: 'median', label: 'Median depth', suffix: ' cm', digits: 0 },
     { key: 'snowfall', label: 'Snowfall/day', suffix: ' cm', digits: 1 },
     { key: 'high', label: 'Typical high', suffix: '°C', digits: 1 },
     { key: 'low', label: 'Typical low', suffix: '°C', digits: 1 },
-    { key: 'base', label: 'Strong natural base', suffix: '%', digits: 0 },
   ];
 
   const setSort = (key) => {
-    if (key === sortKey) { setSortDir(d => (d === 'desc' ? 'asc' : 'desc')); }
+    if (key === sortKey) setSortDir(d => (d === 'desc' ? 'asc' : 'desc'));
     else { setSortKey(key); setSortDir('desc'); }
   };
-
-  // Nulls always sort last, whichever direction is active.
   const byKey = (key, dir) => (a, b) => {
     const av = a[key], bv = b[key];
     if (av === null && bv === null) return 0;
@@ -1303,23 +1047,39 @@ function HistoricalSnowStrip({ trips }) {
     if (bv === null) return -1;
     return dir === 'desc' ? bv - av : av - bv;
   };
-
   const sorted = [...entries].sort(byKey(sortKey, sortDir));
 
-  // Height + Snow (historical): physical axes, so people can compare beyond the
-  // 1-10 score. Bars normalise to the max present value in each group.
   const barGroup = (key) => {
     const rows = [...entries].sort(byKey(key, 'desc'));
     const max = Math.max(...rows.map(e => (e[key] === null ? 0 : e[key])), 0);
     return rows.map(e => ({ ...e, _pct: max > 0 && e[key] !== null ? (e[key] / max) * 100 : 0 }));
   };
-  const heightBars = barGroup('elevation');
+  const heightBars = barGroup('village');
   const snowBars = barGroup('median');
+
+  // Footnotes: sector caveats (T9) and cable-car access blocks (T8). Numbered so
+  // a marker can sit beside the resort name without cluttering the table.
+  const notes = [];
+  const noteIndex = {};
+  entries.forEach(e => {
+    const items = [];
+    if (e.sectorNote) items.push({ kind: 'sector', text: e.sectorNote });
+    if (e.access) {
+      const a = e.access;
+      items.push({
+        kind: 'access',
+        // groomed_piste_km is null for both access blocks: render the dash,
+        // never a zero, and never as a piste column/sort value.
+        text: `${a.label || 'Cable-car access'} — groomed piste ${fmt(a.groomed_piste_km, ' km', 1)}. ${a.note || ''}`.trim(),
+      });
+    }
+    if (items.length) { noteIndex[e.id] = notes.length + 1; notes.push({ name: e.name, items }); }
+  });
 
   return (
     <div className="climate-strip">
       <div className="climate-strip-head">
-        <h3>❄️ Historical snow &amp; climate</h3>
+        <h3>❄️ Historical snow &amp; piste facts</h3>
         <span className="climate-source">
           {climate._source || 'Open-Meteo ERA5'}{yearCount !== null ? ` · ${yearCount}-year average` : ''}
         </span>
@@ -1327,25 +1087,21 @@ function HistoricalSnowStrip({ trips }) {
 
       <div className="climate-bars">
         <div className="climate-bar-group">
-          <h4>⛰ Height (village elevation)</h4>
+          <h4>⛰ Village elevation</h4>
           {heightBars.map(e => (
             <div key={e.id} className="climate-bar-row">
               <span className="climate-bar-label" title={e.name}>{e.name}</span>
-              <div className="climate-bar-track">
-                <div className="climate-bar-fill height" style={{ width: `${e._pct}%` }} />
-              </div>
-              <span className="climate-bar-value">{fmt(e.elevation, ' m', 0)}</span>
+              <div className="climate-bar-track"><div className="climate-bar-fill height" style={{ width: `${e._pct}%` }} /></div>
+              <span className="climate-bar-value">{fmt(e.village, ' m', 0)}</span>
             </div>
           ))}
         </div>
         <div className="climate-bar-group">
-          <h4>❄️ Snow (historical median valley depth)</h4>
+          <h4>❄️ Historical median March depth (upper-mountain proxy)</h4>
           {snowBars.map(e => (
             <div key={e.id} className="climate-bar-row">
               <span className="climate-bar-label" title={e.name}>{e.name}</span>
-              <div className="climate-bar-track">
-                <div className="climate-bar-fill snow" style={{ width: `${e._pct}%` }} />
-              </div>
+              <div className="climate-bar-track"><div className="climate-bar-fill snow" style={{ width: `${e._pct}%` }} /></div>
               <span className="climate-bar-value">{fmt(e.median, ' cm', 0)}</span>
             </div>
           ))}
@@ -1359,29 +1115,48 @@ function HistoricalSnowStrip({ trips }) {
               <th>Resort</th>
               {COLUMNS.map(col => (
                 <th key={col.key} className="sortable" onClick={() => setSort(col.key)}>
-                  {col.label}
-                  {sortKey === col.key && (
-                    <span className="sort-caret">{sortDir === 'desc' ? '▼' : '▲'}</span>
-                  )}
+                  {col.label}{sortKey === col.key && <span className="sort-caret">{sortDir === 'desc' ? '▼' : '▲'}</span>}
                 </th>
               ))}
+              <th>Snow reliability</th>
             </tr>
           </thead>
           <tbody>
             {sorted.map(e => (
               <tr key={e.id}>
-                <td>{e.name}</td>
-                <td>{fmt(e.elevation, ' m', 0)}</td>
+                <td>
+                  {e.name}
+                  {e.comparisonOnly && <span className="cmp-tag">compare</span>}
+                  {noteIndex[e.id] && <sup className="fn-mark">{noteIndex[e.id]}</sup>}
+                </td>
+                <td>{fmt(e.village, ' m', 0)}</td>
+                <td>{fmt(e.base, ' m', 0)}</td>
+                <td>{fmt(e.summit, ' m', 0)}</td>
+                <td>{fmt(e.vertical, ' m', 0)}</td>
+                <td>{fmt(e.slopes, ' km', 1)}</td>
+                <td>{fmt(e.lifts, '', 0)}</td>
                 <td>{fmt(e.median, ' cm', 0)}</td>
                 <td>{fmt(e.snowfall, ' cm', 1)}</td>
                 <td>{fmt(e.high, '°C', 1)}</td>
                 <td>{fmt(e.low, '°C', 1)}</td>
-                <td>{fmt(e.base, '%', 0)}</td>
+                <td>{e.band ? <span className={`snow-band band-${e.band.replace(/\s+/g, '-').toLowerCase()}`}>{e.band}</span> : DASH}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+
+      {notes.length > 0 && (
+        <div className="climate-footnotes">
+          {notes.map((n, i) => (
+            <p key={i} className="climate-footnote">
+              <span className="fn-num">{i + 1}</span> <strong>{n.name}</strong> — {n.items.map((it, j) => (
+                <span key={j}>{j > 0 ? ' · ' : ''}{it.text}</span>
+              ))}
+            </p>
+          ))}
+        </div>
+      )}
 
       {climate._note && <p className="climate-caveat">{climate._note}</p>}
     </div>
@@ -1389,62 +1164,45 @@ function HistoricalSnowStrip({ trips }) {
 }
 
 /* ═══════════════════════════════════════════
-   RESORT COMPARE CHART (bar + radar, no new backend —
-   reuses TRIP_FACTORS already loaded from /api/scores)
+   FACTOR COMPARE (bookable trips only — comparison-only resorts have no factors)
    ═══════════════════════════════════════════ */
-
-function ResortCompareChart({ trips, factors }) {
-  const [chartMode, setChartMode] = useState('bar'); // 'bar' | 'radar'
+function FactorCompare({ trips, factors }) {
+  const [chartMode, setChartMode] = useState('bar');
   const [activeFactor, setActiveFactor] = useState(factors[0]?.id || 'snow');
 
   const rows = trips
     .map(t => ({ id: t.id, name: t.name, scores: TRIP_FACTORS[t.id] || {} }))
-    .filter(r => r.name && r.name !== 'Trip');
+    .filter(r => r.name && r.name !== 'Trip' && Object.keys(r.scores).length > 0);
 
+  if (rows.length === 0) return null;
   const activeFactorDef = factors.find(f => f.id === activeFactor) || factors[0];
+  const sortedByFactor = [...rows].sort((a, b) => (b.scores[activeFactor] || 0) - (a.scores[activeFactor] || 0));
 
-  const sortedByFactor = [...rows].sort(
-    (a, b) => (b.scores[activeFactor] || 0) - (a.scores[activeFactor] || 0)
-  );
-
-  // --- Radar geometry helpers (mirrors the gravity wheel's angle convention) ---
   const radarPoint = (angle, radiusPct, cx = 60, cy = 60, maxR = 44) => {
     const rad = (angle - 90) * Math.PI / 180;
     return [cx + (radiusPct / 100) * maxR * Math.cos(rad), cy + (radiusPct / 100) * maxR * Math.sin(rad)];
   };
-
-  const radarPolygon = (scores) => {
-    return factors
-      .map(f => {
-        const val = scores[f.id] || 0;
-        const [x, y] = radarPoint(f.angle, (val / 10) * 100);
-        return `${x.toFixed(1)},${y.toFixed(1)}`;
-      })
-      .join(' ');
-  };
-
+  const radarPolygon = (scores) => factors.map(f => {
+    const val = scores[f.id] || 0;
+    const [x, y] = radarPoint(f.angle, (val / 10) * 100);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
   const gridRing = (pct) => factors.map(f => radarPoint(f.angle, pct)).map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
 
   return (
     <div className="compare-chart">
-      <HistoricalSnowStrip trips={trips} />
+      <div className="sh" style={{ marginTop: 8 }}><h2>📊 Compare Factors</h2><p>1–10 factor scores across bookable trips</p></div>
       <div className="compare-subtoggle">
         <button className={chartMode === 'bar' ? 'active' : ''} onClick={() => setChartMode('bar')}>📶 Bar</button>
         <button className={chartMode === 'radar' ? 'active' : ''} onClick={() => setChartMode('radar')}>🕸 Radar</button>
       </div>
-
       {chartMode === 'bar' && (
         <div className="compare-bar-view">
           <div className="compare-factor-select">
             {factors.map(f => (
-              <button
-                key={f.id}
-                className={f.id === activeFactor ? 'active' : ''}
+              <button key={f.id} className={f.id === activeFactor ? 'active' : ''}
                 style={f.id === activeFactor ? { background: f.color, borderColor: f.color } : {}}
-                onClick={() => setActiveFactor(f.id)}
-              >
-                {f.icon} {f.name}
-              </button>
+                onClick={() => setActiveFactor(f.id)}>{f.icon} {f.name}</button>
             ))}
           </div>
           <div className="compare-bars">
@@ -1453,12 +1211,7 @@ function ResortCompareChart({ trips, factors }) {
               return (
                 <div key={r.id} className="compare-bar-row">
                   <span className="compare-bar-label">{r.name}</span>
-                  <div className="compare-bar-track">
-                    <div
-                      className="compare-bar-fill"
-                      style={{ width: `${val * 10}%`, background: activeFactorDef.color }}
-                    />
-                  </div>
+                  <div className="compare-bar-track"><div className="compare-bar-fill" style={{ width: `${val * 10}%`, background: activeFactorDef.color }} /></div>
                   <span className="compare-bar-value">{val.toFixed(1)}</span>
                 </div>
               );
@@ -1466,7 +1219,6 @@ function ResortCompareChart({ trips, factors }) {
           </div>
         </div>
       )}
-
       {chartMode === 'radar' && (
         <div className="compare-radar-grid">
           {rows.map(r => (
@@ -1475,10 +1227,7 @@ function ResortCompareChart({ trips, factors }) {
                 <polygon points={gridRing(100)} className="radar-grid-ring" />
                 <polygon points={gridRing(66)} className="radar-grid-ring" />
                 <polygon points={gridRing(33)} className="radar-grid-ring" />
-                {factors.map(f => {
-                  const [x, y] = radarPoint(f.angle, 100);
-                  return <line key={f.id} x1="60" y1="60" x2={x} y2={y} className="radar-spoke" />;
-                })}
+                {factors.map(f => { const [x, y] = radarPoint(f.angle, 100); return <line key={f.id} x1="60" y1="60" x2={x} y2={y} className="radar-spoke" />; })}
                 <polygon points={radarPolygon(r.scores)} className="radar-data-fill" />
               </svg>
               <div className="compare-radar-name">{r.name}</div>
@@ -1490,559 +1239,370 @@ function ResortCompareChart({ trips, factors }) {
   );
 }
 
+/* ═══════════════════════════════════════════
+   FINDER WHEEL (drag toward what matters; bookable trips only)
+   ═══════════════════════════════════════════ */
+function FinderWheel({ trips, factors, onSelect }) {
+  const containerRef = useRef(null);
+  const [blendPos, setBlendPos] = useState({ x: 50, y: 50 });
+  const [isDragging, setIsDragging] = useState(false);
+  const [factorWeights, setFactorWeights] = useState({});
+  const [rankedTrips, setRankedTrips] = useState([]);
 
-// Score Editor Component for Admin
-function ScoreEditor({ onBack }) {
-  const [scores, setScores] = React.useState({});
-  const [loading, setLoading] = React.useState(true);
-  const [saving, setSaving] = React.useState(null);
-  const [message, setMessage] = React.useState("");
-  
-  React.useEffect(() => {
-    loadScores();
-  }, []);
-  
-  const loadScores = async () => {
-    try {
-      const res = await fetch("/api/admin/scores", { credentials: "include" });
-      if (res.ok) {
-        const data = await res.json();
-        setScores(data.scores || {});
+  useEffect(() => {
+    if (!containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
+    const cx = rect.width / 2, cy = rect.height / 2;
+    const bx = (blendPos.x / 100) * rect.width, by = (blendPos.y / 100) * rect.height;
+    const radius = Math.min(cx, cy) * 0.7;
+    let totalInvDist = 0; const invDists = {};
+    factors.forEach(f => {
+      const rad = (f.angle - 90) * Math.PI / 180;
+      const fx = cx + radius * Math.cos(rad), fy = cy + radius * Math.sin(rad);
+      const dist = Math.sqrt((bx - fx) ** 2 + (by - fy) ** 2);
+      const invDist = 1 / Math.max(dist, 10) ** 1.5;
+      invDists[f.id] = invDist; totalInvDist += invDist;
+    });
+    const weights = {};
+    for (const [id, inv] of Object.entries(invDists)) weights[id] = (inv / totalInvDist) * 100;
+    setFactorWeights(weights);
+    const scored = trips.map(trip => {
+      const scores = TRIP_FACTORS[trip.id] || {};
+      let totalScore = 0, totalWeight = 0;
+      for (const [factorId, weight] of Object.entries(weights)) {
+        const score = scores[factorId] || 5;
+        totalScore += score * weight; totalWeight += weight;
       }
-    } catch (e) {
-      console.error("Error loading scores:", e);
-    }
-    setLoading(false);
+      return { ...trip, matchScore: totalWeight > 0 ? totalScore / totalWeight : 5 };
+    });
+    scored.sort((a, b) => b.matchScore - a.matchScore);
+    setRankedTrips(scored);
+  }, [blendPos, trips, factors]);
+
+  const handleDrag = (e) => {
+    if (!isDragging || !containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    const x = Math.max(15, Math.min(85, ((clientX - rect.left) / rect.width) * 100));
+    const y = Math.max(15, Math.min(85, ((clientY - rect.top) / rect.height) * 100));
+    setBlendPos({ x, y });
   };
-  
-  const saveScore = async (tripId, field, value) => {
-    setSaving(tripId);
-    try {
-      const res = await fetch(`/api/admin/scores/${tripId.replace("-2027", "").replace("-2026", "")}`, {
-        method: "PUT",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ [field]: parseInt(value) })
-      });
-      if (res.ok) {
-        setMessage(`✓ Saved ${field} for ${tripId}`);
-        // Update local state
-        setScores(prev => ({
-          ...prev,
-          [tripId]: { ...prev[tripId], [field]: parseInt(value) }
-        }));
-        setTimeout(() => setMessage(""), 2000);
-      }
-    } catch (e) {
-      setMessage(`✗ Error: ${e.message}`);
-    }
-    setSaving(null);
-  };
-  
-  if (loading) return <div style={{ textAlign: "center", padding: 40 }}>Loading scores...</div>;
-  
-  const skiTrips = Object.entries(scores).filter(([k, v]) => v.type === "ski");
-  const beachTrips = Object.entries(scores).filter(([k, v]) => v.type === "beach");
-  
+  useEffect(() => {
+    const endDrag = () => setIsDragging(false);
+    document.addEventListener('mouseup', endDrag); document.addEventListener('touchend', endDrag);
+    document.addEventListener('mousemove', handleDrag); document.addEventListener('touchmove', handleDrag);
+    return () => {
+      document.removeEventListener('mouseup', endDrag); document.removeEventListener('touchend', endDrag);
+      document.removeEventListener('mousemove', handleDrag); document.removeEventListener('touchmove', handleDrag);
+    };
+  }, [isDragging]);
+
+  if (trips.length === 0) return null;
   return (
-    <div>
-      <div className="sh">
-        <h2>📊 Score Editor</h2>
-        <p>Edit trip scores — changes sync with data model</p>
-      </div>
-      
-      {message && (
-        <div style={{ padding: "10px 16px", background: message.startsWith("✓") ? "#d4edda" : "#f8d7da", borderRadius: 8, marginBottom: 16, fontSize: "0.85rem" }}>
-          {message}
+    <div className="gravity-selector">
+      <div className="gravity-header">
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "12px", marginBottom: "8px" }}>
+          <img src={SPENCER_PHOTO} alt="Spencer" style={{ width: 45, height: 45, borderRadius: "50%", objectFit: "cover", border: "2px solid #3498db" }} />
+          <h1 style={{ margin: 0 }}>✨ Trip Finder</h1>
         </div>
-      )}
-      
-      <div style={{ marginBottom: 24 }}>
-        <h3 style={{ fontSize: "1rem", marginBottom: 12, color: "var(--deep)" }}>⛷ Ski Resorts</h3>
-        <div style={{ overflowX: "auto" }}>
-          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.85rem" }}>
-            <thead>
-              <tr style={{ background: "var(--ice)", textAlign: "left" }}>
-                <th style={{ padding: "10px 12px", fontWeight: 600 }}>Resort</th>
-                <th style={{ padding: "10px 8px", textAlign: "center", width: 60 }}>Snow</th>
-                <th style={{ padding: "10px 8px", textAlign: "center", width: 60 }}>Terrain</th>
-                <th style={{ padding: "10px 8px", textAlign: "center", width: 60 }}>Après</th>
-                <th style={{ padding: "10px 8px", textAlign: "center", width: 60 }}>Travel</th>
-                <th style={{ padding: "10px 8px", textAlign: "center", width: 60 }}>Value</th>
-                <th style={{ padding: "10px 12px", fontSize: "0.75rem", color: "var(--muted)" }}>80yr Avg</th>
-              </tr>
-            </thead>
-            <tbody>
-              {skiTrips.map(([tripId, s]) => (
-                <tr key={tripId} style={{ borderBottom: "1px solid var(--glacier)" }}>
-                  <td style={{ padding: "10px 12px", fontWeight: 500 }}>{s.name || tripId}</td>
-                  {["snow", "terrain", "apres", "travel", "value"].map(field => (
-                    <td key={field} style={{ padding: "6px 4px", textAlign: "center" }}>
-                      <select 
-                        value={s[field] || 5} 
-                        onChange={e => saveScore(tripId, field, e.target.value)}
-                        disabled={saving === tripId}
-                        style={{ width: 50, padding: "4px 2px", borderRadius: 4, border: "1px solid var(--glacier)", background: s.has_override ? "#fff3cd" : "white", cursor: "pointer" }}
-                      >
-                        {[1,2,3,4,5,6,7,8,9,10].map(n => <option key={n} value={n}>{n}</option>)}
-                      </select>
-                    </td>
-                  ))}
-                  <td style={{ padding: "10px 12px", fontSize: "0.75rem", color: "var(--muted)" }}>
-                    {s.avg_daily_snowfall_cm ? `${s.avg_daily_snowfall_cm.toFixed(1)} cm/day` : "—"}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <p>Drag the center point toward what matters most to you</p>
+      </div>
+      <div className="gravity-panels">
+        <div className="gravity-wheel-panel">
+          <div className="gravity-container" ref={containerRef}>
+            {factors.map(f => {
+              const rad = (f.angle - 90) * Math.PI / 180; const pct = 35;
+              return (
+                <div key={f.id} className="factor-node" style={{ left: `${50 + pct * Math.cos(rad)}%`, top: `${50 + pct * Math.sin(rad)}%`, background: f.color, transform: 'translate(-50%, -50%)', boxShadow: `0 4px 20px ${f.color}66` }}>
+                  <span className="factor-icon">{f.icon}</span><span className="factor-name">{f.name}</span>
+                </div>
+              );
+            })}
+            <div className="blend-point" style={{ left: `${blendPos.x}%`, top: `${blendPos.y}%`, transform: 'translate(-50%, -50%)' }}
+              onMouseDown={() => setIsDragging(true)} onTouchStart={() => setIsDragging(true)}>
+              <img src={SPENCER_PHOTO} alt="Spencer" style={{ width: 50, height: 50, borderRadius: "50%", objectFit: "cover", border: "3px solid rgba(255,255,255,0.8)" }} />
+            </div>
+          </div>
+          <div className="factor-weights">
+            {factors.map(f => (
+              <div key={f.id} className="factor-weight-row">
+                <span>{f.icon} {f.name}</span>
+                <div className="weight-bar"><div className="weight-fill" style={{ width: `${factorWeights[f.id] || 0}%`, background: f.color }} /></div>
+                <span className="weight-pct">{(factorWeights[f.id] || 0).toFixed(0)}%</span>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
-      
-      <div style={{ marginBottom: 24 }}>
-        <h3 style={{ fontSize: "1rem", marginBottom: 12, color: "var(--deep)" }}>🏖 Beach Resorts</h3>
-        <div style={{ overflowX: "auto" }}>
-          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.85rem" }}>
-            <thead>
-              <tr style={{ background: "var(--ice)", textAlign: "left" }}>
-                <th style={{ padding: "10px 12px", fontWeight: 600 }}>Resort</th>
-                <th style={{ padding: "10px 8px", textAlign: "center", width: 60 }}>Sun</th>
-                <th style={{ padding: "10px 8px", textAlign: "center", width: 60 }}>Beaches</th>
-                <th style={{ padding: "10px 8px", textAlign: "center", width: 60 }}>Diving</th>
-                <th style={{ padding: "10px 8px", textAlign: "center", width: 60 }}>Travel</th>
-                <th style={{ padding: "10px 8px", textAlign: "center", width: 60 }}>Value</th>
-              </tr>
-            </thead>
-            <tbody>
-              {beachTrips.map(([tripId, s]) => (
-                <tr key={tripId} style={{ borderBottom: "1px solid var(--glacier)" }}>
-                  <td style={{ padding: "10px 12px", fontWeight: 500 }}>{s.name || tripId}</td>
-                  {["sun", "beaches", "diving", "travel", "value"].map(field => (
-                    <td key={field} style={{ padding: "6px 4px", textAlign: "center" }}>
-                      <select 
-                        value={s[field] || 5} 
-                        onChange={e => saveScore(tripId, field, e.target.value)}
-                        disabled={saving === tripId}
-                        style={{ width: 50, padding: "4px 2px", borderRadius: 4, border: "1px solid var(--glacier)", background: s.has_override ? "#fff3cd" : "white", cursor: "pointer" }}
-                      >
-                        {[1,2,3,4,5,6,7,8,9,10].map(n => <option key={n} value={n}>{n}</option>)}
-                      </select>
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="gravity-results-panel">
+          <h2>🎿 Recommended Trips</h2>
+          <div className="trip-results">
+            {rankedTrips.slice(0, 5).map((trip, i) => (
+              <div key={trip.id} className={`trip-result-card ${i === 0 ? 'top-pick' : ''}`} onClick={() => onSelect(trip.id)}>
+                <div className="trip-rank">#{i + 1}</div>
+                <div className="trip-result-info">
+                  <div className="trip-result-name">{trip.name}</div>
+                  <div className="trip-result-location">{trip.location}</div>
+                  <div className="trip-result-date">{trip.date}</div>
+                </div>
+                <div className="trip-match-score"><div className="match-pct">{trip.matchScore.toFixed(1)}</div><div className="match-label">score</div></div>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
-      
-      <div style={{ padding: "14px 18px", background: "var(--ice)", borderRadius: "var(--radius-sm)", fontSize: "0.8rem", color: "var(--muted)", borderLeft: "3px solid var(--gold)" }}>
-        <strong style={{ color: "var(--deep)" }}>Data Sources:</strong> Snow scores from 80-year March weather history. Terrain computed from vertical/pistes/expert%. Yellow cells have manual overrides.
-      </div>
-      
-      <div style={{ marginTop: 16 }}>
-        <button className="btn" style={{ background: "transparent", color: "var(--muted)", border: "1.5px solid var(--glacier)" }} onClick={onBack}>← Back to Trip Manager</button>
       </div>
     </div>
   );
 }
 
-function App() {
-  const [allTrips, setAllTrips] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [tripId, setTripId] = useState(null);
-  const [tab, setTab] = useState("intro");
-  const [adminMode, setAdminMode] = useState(false);
-  const [adminAuthed, setAdminAuthed] = useState(false);
-  const [adminView, setAdminView] = useState("trips");
-  const [adminPass, setAdminPass] = useState("");
+/* ═══════════════════════════════════════════
+   RESORT GRID — entry points into Level 1
+   ═══════════════════════════════════════════ */
+function ResortGrid({ trips, onOpen }) {
+  if (trips.length === 0) return null;
+  return (
+    <div className="resort-grid">
+      {trips.map(t => (
+        <button key={t.id} className="resort-card" onClick={() => onOpen(t.id)}>
+          <div className="resort-card-photo" style={{ backgroundImage: `url('${t.heroImage}')` }} />
+          <div className="resort-card-body">
+            <div className="resort-card-name">{t.name}</div>
+            <div className="resort-card-meta">{t.country}{t.date ? ` · ${t.date}` : ''}</div>
+            {t.tagline && <div className="resort-card-tag">{t.tagline}</div>}
+            <div className="resort-card-open">Open trip →</div>
+          </div>
+        </button>
+      ))}
+    </div>
+  );
+}
 
-  // Fetch trips from API
-  useEffect(() => {
-    // Check for admin mode via URL
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('admin') === 'true') {
-      setAdminMode(true);
-      fetch("/api/admin/session", { credentials: "include" })
-        .then(r => r.ok ? r.json() : { authenticated: false })
-        .then(d => setAdminAuthed(!!d.authenticated))
-        .catch(() => {});
-    }
-    // Direct link to a trip
-    if (params.get('trip')) {
-      setTripId(params.get('trip'));
-    }
-    fetchTrips();
-  }, []);
+/* ═══════════════════════════════════════════
+   LEVEL 0 — ALL RESORTS (cross-resort landing)
+   ═══════════════════════════════════════════ */
+function AllResortsPage({ bookable, climate, onOpen }) {
+  const [collection, setCollection] = useState('ski');
+  const skiTrips = bookable.filter(t => t.type === 'ski');
+  const beachTrips = bookable.filter(t => t.type === 'beach');
 
-  const fetchTrips = async () => {
-    try {
-      const res = await fetch("/api/trips");
-      if (!res.ok) throw new Error("Failed to fetch trips");
-      const data = await res.json();
-      const rawTrips = data.trips || data || [];
-      const trips = [];
-      for (const t of rawTrips) {
-        try {
-          trips.push(transformTrip(t));
-        } catch (err) {
-          console.error("Error transforming trip:", t.id, err);
-        }
-      }
-      setAllTrips(trips);
-      setLoading(false);
-    } catch (e) {
-      console.error("Fetch error:", e);
-      setError(e.message);
-      setLoading(false);
-    }
-  };
+  // Comparison-only resorts: exist at Level 0, no Level 1 (a fact about the data,
+  // not a UI special case). Pulled straight from the climate file (T4).
+  const comparison = climate && climate.resorts
+    ? Object.keys(climate.resorts).filter(id => climate.resorts[id].comparison_only)
+        .map(id => ({ id, name: climate.resorts[id].name || id }))
+    : [];
 
-  const published = allTrips.filter(t => t.published);
-  const trip = published.find(t => t.id === tripId) || published[0] || null;
+  return (
+    <div className="l0">
+      <div className="l0-head">
+        <div className="l0-eyebrow">Spencer Whitt Travel</div>
+        <h1>All Resorts</h1>
+        <p>Compare across resorts, then open one for the full trip.</p>
+        <div className="trip-type-toggle l0-toggle">
+          <button className={collection === 'ski' ? 'active' : ''} onClick={() => setCollection('ski')}>⛷ Ski</button>
+          <button className={collection === 'beach' ? 'active' : ''} onClick={() => setCollection('beach')}>🏖 Beach</button>
+        </div>
+      </div>
 
-  // Auto-select first published trip
-  useEffect(() => {
-    if (!loading && published.length > 0 && !tripId) {
-      setTripId(published[0].id);
-    }
-  }, [loading, published.length]);
+      {collection === 'ski' ? (
+        <>
+          {skiTrips.length > 0
+            ? <ResortGrid trips={skiTrips} onOpen={onOpen} />
+            : <div className="rest-info"><p>No ski trips are published yet.</p></div>}
 
-  // Handle trip selection from gravity selector
-  const handleTripSelect = (id) => {
-    setTripId(id);
-    setTab("intro");
-  };
+          {comparison.length > 0 && (
+            <div className="compare-only-block">
+              <div className="sh" style={{ marginBottom: 10 }}><h2>🔭 Comparison-only resorts</h2><p>In the compare table below, but not bookable trips — no trip page.</p></div>
+              <div className="cmp-chips">{comparison.map(c => <span key={c.id} className="cmp-chip">{c.name}</span>)}</div>
+            </div>
+          )}
 
-  // Build tabs dynamically
-  const isBeach = trip?.type === "beach";
+          <HistoricalSnowStrip climate={climate} />
+          <FactorCompare trips={skiTrips} factors={SKI_FACTORS} />
+          <FinderWheel trips={skiTrips} factors={SKI_FACTORS} onSelect={onOpen} />
+        </>
+      ) : (
+        <>
+          {beachTrips.length > 0
+            ? <ResortGrid trips={beachTrips} onOpen={onOpen} />
+            : <div className="rest-info"><p>No beach trips are published yet — check back soon.</p></div>}
+          <FactorCompare trips={beachTrips} factors={BEACH_FACTORS} />
+        </>
+      )}
+    </div>
+  );
+}
+
+/* ═══════════════════════════════════════════
+   LEVEL 1 — RESORT CONTEXT (within-resort detail)
+   ═══════════════════════════════════════════ */
+function ResortDetail({ trip, onBack }) {
+  const [tab, setTab] = useState('overview');
+  const isSki = trip.type === 'ski';
+
   const TABS = [
-    { id: "intro", label: "Introduction", icon: "🏔" },
-    ...(isBeach && trip?.conditions ? [{ id: "conditions", label: "Conditions", icon: "🌊" }] : []),
-    ...(!isBeach ? [{ id: "conditions", label: "Conditions", icon: "🌨" }] : []),
-    { id: "flights", label: "Flights", icon: "✈" },
-    { id: "hotels", label: "Hotels", icon: "🏨" },
-    { id: "restaurants", label: "Restaurants", icon: "🍽" },
-    ...(!isBeach ? [{ id: "apres", label: "Après-Ski", icon: "🍸" }] : []),
-    { id: "rsvp", label: "RSVP", icon: "👥" },
-    { id: "packing", label: "Packing", icon: "🎒" },
-    { id: "chat", label: "Chat", icon: "💬" },
-    { id: "finder", label: "Trip Finder", icon: "✨" },
+    { id: 'overview', label: 'Overview', icon: '🏔' },
+    { id: 'hotels', label: 'Hotels', icon: '🏨' },
+    { id: 'restaurants', label: 'Restaurants', icon: '🍽' },
+    ...(isSki ? [{ id: 'apres', label: 'Après', icon: '🍸' }] : []),
+    { id: 'packing', label: 'Packing', icon: '🎒' },
+    { id: 'getting', label: 'Getting there', icon: '✈' },
   ];
 
-  // Admin actions
-  const togglePublish = async (tripToToggle) => {
-    const newStatus = tripToToggle.status === "published" ? "draft" : "published";
-    try {
-      const res = await fetch(`/api/admin/trips/${tripToToggle.id}/status`, {
-        method: "PATCH",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: newStatus })
-      });
-      if (!res.ok) throw new Error("Failed to update status");
-      // Refresh trips
-      await fetchTrips();
-    } catch (e) {
-      alert("Error: " + e.message);
-    }
-  };
-
-  // Publish all trips of a specific type
-  const publishAllByType = async (tripType) => {
-    const tripsToPublish = allTrips.filter(t => 
-      t.type === tripType && t.status !== 'published'
-    );
-    if (tripsToPublish.length === 0) {
-      alert(`All ${tripType} trips are already published!`);
-      return;
-    }
-    if (!confirm(`Publish all ${tripsToPublish.length} ${tripType} trips?`)) return;
-    
-    try {
-      for (const t of tripsToPublish) {
-        const res = await fetch(`/api/admin/trips/${t.id}/status`, {
-          method: "PATCH",
-          credentials: "include",
-        headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ status: "published" })
-        });
-        if (!res.ok) throw new Error(`Failed to publish ${t.name}`);
-      }
-      await fetchTrips();
-      alert(`Published ${tripsToPublish.length} ${tripType} trips!`);
-    } catch (e) {
-      alert("Error: " + e.message);
-      await fetchTrips();
-    }
-  };
-
-  // Unpublish all trips of a specific type
-  const unpublishAllByType = async (tripType) => {
-    const tripsToUnpublish = allTrips.filter(t => 
-      t.type === tripType && t.status === 'published'
-    );
-    if (tripsToUnpublish.length === 0) {
-      alert(`No ${tripType} trips are published!`);
-      return;
-    }
-    if (!confirm(`Unpublish all ${tripsToUnpublish.length} ${tripType} trips?`)) return;
-    
-    try {
-      for (const t of tripsToUnpublish) {
-        const res = await fetch(`/api/admin/trips/${t.id}/status`, {
-          method: "PATCH",
-          credentials: "include",
-        headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ status: "draft" })
-        });
-        if (!res.ok) throw new Error(`Failed to unpublish ${t.name}`);
-      }
-      await fetchTrips();
-      alert(`Unpublished ${tripsToUnpublish.length} ${tripType} trips!`);
-    } catch (e) {
-      alert("Error: " + e.message);
-      await fetchTrips();
-    }
-  };
-
-  const handleAdminLogin = async () => {
-    try {
-      const res = await fetch("/api/admin/login", {
-        method: "POST",
-        credentials: "include",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password: adminPass })
-      });
-      if (res.ok) {
-        setAdminAuthed(true);
-        setAdminPass("");
-      } else {
-        alert("Incorrect password");
-      }
-    } catch (e) {
-      alert("Login error: " + e.message);
-    }
-  };
-
-  if (loading) return (
-    <div style={{ fontFamily: "'DM Sans',sans-serif", textAlign: "center", padding: 80, color: "#6B8299" }}>
-      <div style={{ fontSize: 48 }}>✈️</div>
-      <p style={{ marginTop: 12 }}>Loading trips...</p>
-    </div>
-  );
-
-  if (error) return (
-    <div style={{ fontFamily: "'DM Sans',sans-serif", textAlign: "center", padding: 80, color: "#6B8299" }}>
-      <div style={{ fontSize: 48 }}>⚠️</div>
-      <p style={{ marginTop: 12 }}>Error: {error}</p>
-      <button onClick={fetchTrips} style={{ marginTop: 20, padding: "10px 20px", cursor: "pointer" }}>Retry</button>
-    </div>
-  );
-
-  const activeType = trip ? trip.type : "ski";
-  const isSki = activeType === "ski";
   const flakes = Array.from({ length: 14 }, (_, i) => ({
     left: `${(i * 7.3 + 4) % 100}%`, delay: `${(i * 0.65) % 6}s`, dur: `${6 + i * 0.38}s`,
     sym: isSki ? ["❄", "✦", "·", "∗", "❅"][i % 5] : ["~", "≈", "·", "∼", "〰"][i % 5],
   }));
 
-  // Loading state
-  if (loading) return (
-    <div style={{ fontFamily: "'DM Sans',sans-serif", textAlign: "center", padding: 80, color: "#6B8299" }}>
-      <style>{getCSS("ski")}</style>
-      <div style={{ fontSize: 48 }}>✈️</div>
-      <h2 style={{ fontFamily: "'Playfair Display',serif", marginBottom: 12 }}>Loading trips...</h2>
+  return (
+    <div className="app">
+      <div className="hero l1-hero">
+        <div className="hero-bg" style={{ backgroundImage: `url('${trip.heroImage}')` }} />
+        <div className="hero-overlay" />
+        <div className="hero-particles">{flakes.map((f, i) => <span key={i} className="flake" style={{ left: f.left, animationDelay: f.delay, animationDuration: f.dur }}>{f.sym}</span>)}</div>
+        <div className="hero-content">
+          <button className="breadcrumb" onClick={onBack}>← All Resorts</button>
+          <div className="hero-badge">{trip.badge}</div>
+          <h1>{trip.heroTitle[0]}<br /><em>{trip.heroTitle[1] || trip.location.split(",")[0]}</em></h1>
+          <div className="hero-sub">{trip.heroSub}</div>
+          <div className="hero-stats">
+            {trip.heroStats.map(([v, l]) => <div key={l} className="hero-stat"><span className="hero-stat-val">{v}</span><span className="hero-stat-label">{l}</span></div>)}
+          </div>
+          {/* RSVP is rendered only when a form URL exists (T10). None do yet, so
+              nothing renders — never a fabricated link. */}
+          {trip.rsvpUrl && <a className="btn rsvp-link" href={trip.rsvpUrl} target="_blank" rel="noopener noreferrer">RSVP ↗</a>}
+        </div>
+      </div>
+
+      <div className="nav-wrap">
+        <div className="nav-inner">
+          <button className="nav-tab breadcrumb-tab" onClick={onBack}><span>←</span>All Resorts</button>
+          {TABS.map(t => <button key={t.id} className={`nav-tab ${tab === t.id ? "active" : ""}`} onClick={() => setTab(t.id)}><span>{t.icon}</span>{t.label}</button>)}
+        </div>
+      </div>
+
+      <div className="main">
+        <Countdown trip={trip} />
+        {tab === 'overview' && (
+          <>
+            <IntroPage trip={trip} />
+            {isSki ? <SkiConditionsPage trip={trip} /> : (trip.conditions && <ConditionsPage trip={trip} />)}
+          </>
+        )}
+        {tab === 'hotels' && <HotelsPage trip={trip} />}
+        {tab === 'restaurants' && <RestaurantsPage trip={trip} />}
+        {tab === 'apres' && <ApresSkiPage trip={trip} />}
+        {tab === 'packing' && <PackingPage trip={trip} />}
+        {tab === 'getting' && <FlightsPage trip={trip} />}
+      </div>
     </div>
   );
+}
 
-  // No trips published and not in admin
-  if (!trip && !adminMode) return (
-    <div style={{ fontFamily: "'DM Sans',sans-serif", textAlign: "center", padding: 80, color: "#6B8299" }}>
-      <style>{getCSS("ski")}</style>
-      <div style={{ fontSize: 48 }}>✈️</div>
-      <h2 style={{ fontFamily: "'Playfair Display',serif", marginBottom: 12 }}>No trips published yet</h2>
-      <p style={{ marginBottom: 24 }}>Check back soon — or log in as admin to publish a trip.</p>
-      <button className="btn" onClick={() => setAdminMode(true)}>🔒 Admin Login</button>
-    </div>
+/* ═══════════════════════════════════════════
+   APP — two-level router (Level 0 landing ↔ Level 1 resort)
+   ═══════════════════════════════════════════ */
+function App() {
+  const [allTrips, setAllTrips] = useState([]);
+  const [climate, setClimate] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [selectedId, setSelectedId] = useState(null);
+
+  useEffect(() => { loadData(); }, []);
+
+  const loadData = async () => {
+    setLoading(true); setError(null);
+    try {
+      const getJson = async (path) => {
+        const r = await fetch(path);
+        if (!r.ok) throw new Error(`${path} → ${r.status}`);
+        return r.json();
+      };
+      // Every read is a static path under /data/ (T1): Phase 3 swaps this Flask
+      // app for a static host with zero frontend change.
+      const [registry, factors, climateData, settings] = await Promise.all([
+        getJson('/data/trips/registry.json'),
+        getJson('/data/factors.json'),
+        getJson('/data/resort_climate.json').catch(() => null),
+        getJson('/data/settings.json').catch(() => ({})),
+      ]);
+      TRIP_FACTORS = factors || {};
+      setClimate(climateData);
+
+      // A trip is ski iff it has a climate entry; else beach. Derived, not guessed.
+      const skiIdSet = new Set(climateData && climateData.resorts ? Object.keys(climateData.resorts) : []);
+
+      const entries = Array.isArray(registry) ? registry : [];
+      const configs = await Promise.all(entries.map(e =>
+        getJson(`/data/trips/${e.id}.json`).catch(err => { console.warn('trip load failed', e.id, err); return null; })
+      ));
+      const trips = [];
+      entries.forEach((e, i) => {
+        const cfg = configs[i];
+        if (!cfg) return;
+        // registry is the source of truth for status/name/dates.
+        const merged = { ...cfg, id: e.id, name: e.name || cfg.name, status: e.status || cfg.status,
+          country: e.country || cfg.country, dates_start: e.dates_start || cfg.dates_start,
+          dates_end: e.dates_end || cfg.dates_end, tagline: e.tagline || cfg.tagline };
+        try { trips.push(transformTrip(merged, skiIdSet)); }
+        catch (err) { console.error('transform failed', e.id, err); }
+      });
+
+      // Optional ordering hint: put the settings default_trip first in its grid.
+      const def = settings && settings.default_trip;
+      if (def) trips.sort((a, b) => (a.id === def ? -1 : b.id === def ? 1 : 0));
+
+      setAllTrips(trips);
+
+      const params = new URLSearchParams(window.location.search);
+      const wanted = params.get('trip');
+      if (wanted && trips.some(t => t.id === wanted && t.published)) setSelectedId(wanted);
+
+      setLoading(false);
+    } catch (e) {
+      console.error('load error', e);
+      setError(e.message);
+      setLoading(false);
+    }
+  };
+
+  const bookable = allTrips.filter(t => t.published);
+  const selected = selectedId ? bookable.find(t => t.id === selectedId) : null;
+  const activeType = selected ? selected.type : 'ski';
+
+  if (loading) return (
+    <>
+      <style>{getCSS('ski')}</style>
+      <div style={{ fontFamily: "'DM Sans',sans-serif", textAlign: "center", padding: 80, color: "#6B8299" }}>
+        <div style={{ fontSize: 48 }}>✈️</div>
+        <h2 style={{ fontFamily: "'Playfair Display',serif", marginBottom: 12 }}>Loading resorts…</h2>
+      </div>
+    </>
+  );
+  if (error) return (
+    <>
+      <style>{getCSS('ski')}</style>
+      <div style={{ fontFamily: "'DM Sans',sans-serif", textAlign: "center", padding: 80, color: "#6B8299" }}>
+        <div style={{ fontSize: 48 }}>⚠️</div>
+        <p style={{ marginTop: 12 }}>Couldn't load trip data: {error}</p>
+        <button className="btn" onClick={loadData} style={{ marginTop: 20 }}>Retry</button>
+      </div>
+    </>
   );
 
   return (
     <>
       <style>{getCSS(activeType)}</style>
-      <div className="app">
-        {/* HERO */}
-        {trip && !adminMode && (
-          <div className="hero">
-            <div className="hero-bg" style={{ backgroundImage: `url('${trip.heroImage}')` }} />
-            <div className="hero-overlay" />
-            <div className="hero-particles">{flakes.map((f, i) => <span key={i} className="flake" style={{ left: f.left, animationDelay: f.delay, animationDuration: f.dur }}>{f.sym}</span>)}</div>
-            {isSki && (
-              <svg className="hero-silhouette" viewBox="0 0 1440 130" preserveAspectRatio="none">
-                <path d="M0,130 L0,88 L72,44 L148,72 L248,18 L348,58 L428,8 L528,52 L608,22 L712,64 L796,28 L896,58 L978,12 L1076,48 L1158,28 L1258,62 L1338,32 L1440,54 L1440,130Z" fill="rgba(8,24,40,0.72)" />
-                <path d="M0,130 L0,108 L96,70 L196,90 L296,48 L396,78 L496,42 L596,72 L696,52 L796,84 L896,48 L996,76 L1096,56 L1196,80 L1296,52 L1440,76 L1440,130Z" fill="rgba(8,24,40,0.45)" />
-              </svg>
-            )}
-            {!isSki && (
-              <svg className="hero-silhouette" viewBox="0 0 1440 120" preserveAspectRatio="none">
-                <path d="M0,120 L0,80 Q180,40 360,70 Q540,100 720,60 Q900,20 1080,65 Q1260,100 1440,55 L1440,120Z" fill="rgba(255,250,245,0.7)" />
-                <path d="M0,120 L0,90 Q200,60 400,85 Q600,110 800,75 Q1000,40 1200,80 Q1350,95 1440,70 L1440,120Z" fill="rgba(255,250,245,0.45)" />
-              </svg>
-            )}
-            <div className="hero-content">
-              <div className="hero-badge">{trip.badge}</div>
-              <h1>{trip.heroTitle[0]}<br /><em>{trip.heroTitle[1] || trip.location.split(",")[0]}</em></h1>
-              <div className="hero-sub">{trip.heroSub}</div>
-              <div className="hero-stats">
-                {trip.heroStats.map(([v, l]) => <div key={l} className="hero-stat"><span className="hero-stat-val">{v}</span><span className="hero-stat-label">{l}</span></div>)}
-              </div>
-            </div>
-            <div className="hero-scroll"><span>Scroll to explore</span><span>↓</span></div>
-          </div>
-        )}
-
-        {/* NAV */}
-        <div className="nav-wrap">
-          <div className="nav-inner">
-            {!adminMode && TABS.map(t => <button key={t.id} className={`nav-tab ${tab === t.id ? "active" : ""}`} onClick={() => setTab(t.id)}><span>{t.icon}</span>{t.label}</button>)}
-            {adminMode && <button className="nav-tab active"><span>🔐</span>Admin Panel</button>}
-            {adminMode && (
-              <button className="nav-tab" style={{ marginLeft: "auto" }} onClick={() => setAdminMode(false)}>
-                <span>←</span>Back to Site
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* MAIN */}
-        <div className="main">
-          {adminMode ? (
-            !adminAuthed ? (
-              <div style={{ maxWidth: 380, margin: "60px auto", textAlign: "center" }}>
-                <div className="welcome-card" style={{ padding: 36 }}>
-                  <div style={{ fontSize: 36, marginBottom: 12 }}>🔐</div>
-                  <div className="wc-title">Admin Login</div>
-                  <p className="wc-text" style={{ marginBottom: 20 }}>Enter the admin API key to manage trips.</p>
-                  <input className="input" type="password" value={adminPass} onChange={e => setAdminPass(e.target.value)} onKeyDown={e => e.key === "Enter" && handleAdminLogin()} placeholder="Password" style={{ marginBottom: 12, display: "block", width: "100%" }} />
-                  <button className="btn" style={{ width: "100%" }} onClick={handleAdminLogin}>Sign In</button>
-                </div>
-              </div>
-            ) : (
-              <div>
-                <div style={{ display: "flex", gap: 12, marginBottom: 20 }}>
-                  <button onClick={() => setAdminView("trips")} style={{ padding: "10px 20px", background: adminView === "trips" ? "var(--deep)" : "var(--ice)", color: adminView === "trips" ? "white" : "var(--deep)", border: "none", borderRadius: 8, fontWeight: 600, cursor: "pointer" }}>🔐 Trips</button>
-                  <button onClick={() => setAdminView("scores")} style={{ padding: "10px 20px", background: adminView === "scores" ? "var(--deep)" : "var(--ice)", color: adminView === "scores" ? "white" : "var(--deep)", border: "none", borderRadius: 8, fontWeight: 600, cursor: "pointer" }}>📊 Scores</button>
-                </div>
-                
-                {adminView === "scores" ? (
-                  <ScoreEditor onBack={() => setAdminView("trips")} />
-                ) : (
-                  <>
-                <div className="sh"><h2>🔐 Trip Manager</h2><p>{allTrips.length} trips · {allTrips.filter(t => t.published).length} published</p></div>
-                
-                {/* Genre Publishing Buttons */}
-                <div style={{ display: "flex", gap: 12, marginBottom: 20, flexWrap: "wrap" }}>
-                  <div style={{ flex: 1, minWidth: 200, padding: 16, background: "linear-gradient(135deg, var(--deep), var(--alpine))", borderRadius: 12, color: "white" }}>
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
-                      <span style={{ fontSize: 24 }}>⛷</span>
-                      <span style={{ fontSize: "0.75rem", opacity: 0.8 }}>{allTrips.filter(t => t.type === "ski" && t.published).length}/{allTrips.filter(t => t.type === "ski").length} live</span>
-                    </div>
-                    <div style={{ fontWeight: 600, marginBottom: 8 }}>Ski Trips</div>
-                    <div style={{ display: "flex", gap: 8 }}>
-                      <button onClick={() => publishAllByType("ski")} style={{ flex: 1, padding: "8px 12px", background: "#51cf66", color: "#0c0f15", border: "none", borderRadius: 6, fontWeight: 600, fontSize: "0.75rem", cursor: "pointer" }}>Publish All</button>
-                      <button onClick={() => unpublishAllByType("ski")} style={{ flex: 1, padding: "8px 12px", background: "rgba(255,255,255,0.2)", color: "white", border: "none", borderRadius: 6, fontWeight: 600, fontSize: "0.75rem", cursor: "pointer" }}>Unpublish All</button>
-                    </div>
-                  </div>
-                  <div style={{ flex: 1, minWidth: 200, padding: 16, background: "linear-gradient(135deg, #f093fb, #f5576c)", borderRadius: 12, color: "white" }}>
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
-                      <span style={{ fontSize: 24 }}>🏖</span>
-                      <span style={{ fontSize: "0.75rem", opacity: 0.8 }}>{allTrips.filter(t => t.type === "beach" && t.published).length}/{allTrips.filter(t => t.type === "beach").length} live</span>
-                    </div>
-                    <div style={{ fontWeight: 600, marginBottom: 8 }}>Beach Trips</div>
-                    <div style={{ display: "flex", gap: 8 }}>
-                      <button onClick={() => publishAllByType("beach")} style={{ flex: 1, padding: "8px 12px", background: "#51cf66", color: "#0c0f15", border: "none", borderRadius: 6, fontWeight: 600, fontSize: "0.75rem", cursor: "pointer" }}>Publish All</button>
-                      <button onClick={() => unpublishAllByType("beach")} style={{ flex: 1, padding: "8px 12px", background: "rgba(255,255,255,0.2)", color: "white", border: "none", borderRadius: 6, fontWeight: 600, fontSize: "0.75rem", cursor: "pointer" }}>Unpublish All</button>
-                    </div>
-                  </div>
-                </div>
-                
-                {allTrips.map(t => (
-                  <div key={t.id} className="welcome-card" style={{ padding: "18px 24px", marginBottom: 12, display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 14, flex: 1, minWidth: 200 }}>
-                      <div style={{ width: 44, height: 44, borderRadius: 10, background: t.type === "ski" ? "linear-gradient(135deg, var(--deep), var(--alpine))" : "linear-gradient(135deg, #f093fb, #f5576c)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, flexShrink: 0 }}>
-                        {t.type === "ski" ? "⛷" : "🏖"}
-                      </div>
-                      <div>
-                        <div style={{ fontWeight: 600, fontSize: "0.95rem" }}>{t.name}</div>
-                        <div style={{ color: "var(--muted)", fontSize: "0.78rem" }}>{t.date} · {t.location}</div>
-                        <div style={{ display: "flex", gap: 12, marginTop: 4, fontSize: "0.72rem", color: "var(--muted)" }}>
-                          <span>✈ {t.flights.length} flights</span>
-                          <span>🏨 {t.hotels.length} hotels</span>
-                          <span>🍽 {t.restaurants.length} restaurants</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                      <span style={{ fontSize: "0.72rem", fontWeight: 700, padding: "3px 10px", borderRadius: 12, background: t.published ? "rgba(45,106,79,0.12)" : "rgba(192,57,43,0.12)", color: t.published ? "var(--pine)" : "#C0392B" }}>
-                        {t.published ? "● LIVE" : "● DRAFT"}
-                      </span>
-                      <button className="btn" style={{ background: t.published ? "#ff6b6b" : "#51cf66", color: t.published ? "white" : "#0c0f15", fontSize: "0.82rem", padding: "8px 18px" }} onClick={() => togglePublish(t)}>
-                        {t.published ? "Unpublish" : "Publish"}
-                      </button>
-                    </div>
-                  </div>
-                ))}
-                <div style={{ marginTop: 20, padding: "14px 18px", background: "var(--ice)", borderRadius: "var(--radius-sm)", fontSize: "0.8rem", color: "var(--muted)", borderLeft: "3px solid var(--gold)" }}>
-                  <strong style={{ color: "var(--deep)" }}>How it works:</strong> Publishing a trip makes it visible on the guest site. Changes sync with the Azure backend.
-                </div>
-                <div style={{ marginTop: 12 }}>
-                  <button className="btn" style={{ background: "transparent", color: "var(--muted)", border: "1.5px solid var(--glacier)", fontSize: "0.82rem" }} onClick={() => { fetch("/api/admin/logout", { method: "POST", credentials: "include" }).catch(() => {}); setAdminAuthed(false); setAdminMode(false); }}>Sign Out</button>
-                </div>
-                  </>
-                )}
-              </div>
-            )
-          ) : (
-            <>
-              {!trip ? (
-                <div style={{ textAlign: "center", padding: 60, color: "var(--muted)" }}>
-                  <div style={{ fontSize: 48, marginBottom: 12 }}>✈️</div>
-                  <h2 style={{ fontFamily: "'Playfair Display',serif", color: "var(--deep)", marginBottom: 8 }}>No trips published yet</h2>
-                  <p>Log in as admin to publish a trip.</p>
-                </div>
-              ) : (
-                <>
-                  {published.length > 1 && (
-                    <div className="trip-switcher">
-                      {published.map(t => (
-                        <button key={t.id} className={`trip-sw-btn ${t.id === tripId ? "active" : ""}`} onClick={() => { setTripId(t.id); setTab("intro"); }}>
-                          {t.type === "ski" ? "⛷" : "🏖"} {t.name}
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                  <Countdown trip={trip} />
-                  {tab === "intro" && <IntroPage trip={trip} />}
-                  {tab === "conditions" && (isBeach ? <ConditionsPage trip={trip} /> : <SkiConditionsPage trip={trip} />)}
-                  {tab === "flights" && <FlightsPage trip={trip} />}
-                  {tab === "hotels" && <HotelsPage trip={trip} />}
-                  {tab === "restaurants" && <RestaurantsPage trip={trip} />}
-                  {tab === "apres" && <ApresSkiPage trip={trip} />}
-                  {tab === "rsvp" && <RSVPPage trip={trip} onRSVP={fetchTrips} />}
-                  {tab === "packing" && <PackingPage trip={trip} />}
-                  {tab === "chat" && <ChatPage trip={trip} />}
-                  {tab === "finder" && <GravityTripSelector trips={published} onSelect={handleTripSelect} />}
-                </>
-              )}
-            </>
-          )}
-        </div>
-      </div>
+      {selected
+        ? <ResortDetail trip={selected} onBack={() => setSelectedId(null)} />
+        : <div className="app"><div className="main l0-main"><AllResortsPage bookable={bookable} climate={climate} onOpen={setSelectedId} /></div></div>}
     </>
   );
 }
 
-ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+  ReactDOM.createRoot(document.getElementById("root")).render(<App />);
   </script>
 </body>
 </html>
