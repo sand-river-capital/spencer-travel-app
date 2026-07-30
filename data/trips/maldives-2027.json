@@ -1,0 +1,315 @@
+{
+  "conditions": {
+    "packing": {
+      "items": [
+        {
+          "item": "Reef-safe sunscreen SPF 50+",
+          "note": "Required — regular sunscreen damages coral"
+        },
+        {
+          "item": "Rashguard / UV swim shirts",
+          "note": "Sun protection for snorkeling"
+        },
+        {
+          "item": "Polarized sunglasses",
+          "note": "Essential for water glare"
+        },
+        {
+          "item": "Underwater camera / GoPro",
+          "note": "Capture the marine life"
+        },
+        {
+          "item": "Snorkel gear",
+          "note": "Resort provides, but bring your own if preferred"
+        },
+        {
+          "item": "Light cover-ups / sarongs",
+          "note": "For resort dinners"
+        },
+        {
+          "item": "Water shoes",
+          "note": "For reef walking"
+        },
+        {
+          "item": "Waterproof phone pouch",
+          "note": "Protect your phone"
+        },
+        {
+          "item": "Aloe vera gel",
+          "note": "Post-sun skin care"
+        },
+        {
+          "item": "Insect repellent",
+          "note": "For evening mosquitos"
+        },
+        {
+          "item": "Flip flops / sandals",
+          "note": "Barefoot luxury lifestyle"
+        },
+        {
+          "item": "Light rain jacket",
+          "note": "For brief tropical showers"
+        }
+      ],
+      "title": "🎒 Beach Packing Essentials"
+    },
+    "section_title": "🌤️ Paradise Conditions",
+    "weather_essay": "<p>The Maldives in late March offers absolutely <strong>perfect beach weather</strong>, sitting right at the tail end of the dry northeast monsoon season. With average temperatures hovering between 28-31°C (82-88°F) and humidity around 75%, the climate is warm and tropical without being oppressively hot. The sun shines for an average of 8-9 hours daily, and the seas are remarkably calm — perfect for snorkeling, diving, and those iconic overwater bungalow experiences. Rain, when it comes, arrives in brief afternoon showers that cool everything down before disappearing as quickly as they came.</p>\n\n<p>What makes the Maldivian beaches truly extraordinary is their <strong>luminous white sand</strong>, which is actually composed almost entirely of coral and marine organism remains. Unlike most beaches around the world that feature silica-based sand weathered from rocks, Maldivian sand is <strong>biogenic</strong> — meaning it's created by living organisms. The primary architects of this sand are parrotfish, which spend their days munching on coral and algae, then excreting the calcium carbonate as fine white sand. A single parrotfish can produce up to 200 pounds of sand per year! This organic origin gives Maldivian sand its distinctive bright white color and remarkably soft, flour-like texture that feels incredible between your toes.</p>\n\n<p>The science behind this sand extends even deeper. The Maldives sits atop ancient coral atolls — ring-shaped reefs that formed millions of years ago around volcanic islands that have since subsided beneath the waves. The continuous cycle of coral growth, erosion, and biological processing has created beaches that are literally <strong>living geological formations</strong>. The calcium carbonate composition also means the sand stays cooler than silica sand in direct sunlight, so you can walk barefoot on the beach even at midday. Combined with the impossibly turquoise water (a result of the shallow lagoons and white sandy bottom reflecting sunlight), you'll understand why the Maldives is consistently ranked among the most beautiful beach destinations on Earth.</p>"
+  },
+  "countdown": {
+    "label": "Spring Break Countdown",
+    "subtitle": "Sat, March 20, 2027 · JFK → Singapore → Malé",
+    "target_datetime": "2027-03-20T10:00:00"
+  },
+  "country": "Maldives",
+  "created_at": "2026-03-28T20:21:03.240043+00:00",
+  "created_by": "Spencer",
+  "dates_end": "2027-03-28",
+  "dates_start": "2027-03-20",
+  "flights": {
+    "options": [
+      {
+        "airline": "Singapore Airlines via Singapore",
+        "arrives": "7:30 PM +1 (Malé)",
+        "booking_label": "Singapore Airlines via Singapore",
+        "booking_url": "https://www.singaporeair.com/",
+        "departs": "10:25 AM",
+        "destination": "MLE",
+        "duration": "~22h total",
+        "flight_number": "SQ 25 + SQ 452",
+        "id": "1",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20MLE%20on%202027-03-20%20through%202027-03-28",
+        "note": "World's best airline. Amazing Changi Airport layover. Seaplane to resort from Malé.",
+        "origin": "JFK",
+        "theme": "blue"
+      },
+      {
+        "airline": "Thai Airways via Bangkok",
+        "arrives": "8:45 PM +1 (Malé)",
+        "booking_label": "Thai Airways via Bangkok",
+        "booking_url": "https://www.thaiairways.com/",
+        "departs": "12:30 AM",
+        "destination": "MLE",
+        "duration": "~24h total",
+        "flight_number": "TG 501 + TG 175",
+        "id": "2",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20MLE%20on%202027-03-20%20through%202027-03-28",
+        "note": "Excellent service. Option to add Bangkok stopover. Thai hospitality.",
+        "origin": "JFK",
+        "theme": "dark"
+      }
+    ]
+  },
+  "hero": {
+    "badge": "🌴 Spring Break 2027",
+    "photo": "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=1400&q=85&fit=crop",
+    "stats": [
+      {
+        "label": "Guests",
+        "value": "15-20"
+      },
+      {
+        "label": "Islands",
+        "value": "1,200+"
+      },
+      {
+        "label": "Water Temp",
+        "value": "29°C"
+      },
+      {
+        "label": "Sunsets",
+        "value": "∞"
+      }
+    ],
+    "subtitle": "March 20-28, 2027 · Overwater Villas · Indian Ocean",
+    "title_line1": "The Maldives",
+    "title_line2": ""
+  },
+  "hotels": {
+    "featured": {
+      "description": "<p><strong>Soneva Fushi</strong> is the original barefoot luxury resort, and it remains the gold standard for Maldivian hospitality. Set on the pristine island of Kunfunadhoo in the Baa Atoll UNESCO Biosphere Reserve, this resort pioneered the concept of 'intelligent luxury' — sophisticated comfort that exists in complete harmony with nature.</p>\n\n<p>Each villa is a private sanctuary, handcrafted from sustainable materials and designed to blur the lines between indoor and outdoor living. You'll wake up to the sound of waves, step directly from your bedroom onto powder-soft sand, and fall asleep under a canopy of stars visible through your retractable roof. The resort's <strong>no news, no shoes</strong> philosophy means you'll truly disconnect — your phone goes into a bag upon arrival, and you won't want it back.</p>\n\n<p>What sets Soneva apart is its extraordinary attention to detail: a dedicated 'barefoot butler' for each villa, an open-air cinema under the stars, an astronomical observatory with one of the largest telescopes in the Indian Ocean, and nine restaurants serving everything from Japanese omakase to wood-fired pizza. The house reef is one of the best in the Maldives, meaning world-class snorkeling is just steps from your villa. This isn't just a hotel — it's a transformative experience that will redefine your understanding of paradise.</p>",
+      "name": "Soneva Fushi",
+      "photo": "https://images.unsplash.com/photo-1540541338287-41700207dee6?w=1200&q=85&fit=crop"
+    },
+    "gallery": [
+      {
+        "caption": "Overwater Villa Suite",
+        "photo": "https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=800&q=85&fit=crop"
+      },
+      {
+        "caption": "Private Beach Access",
+        "photo": "https://images.unsplash.com/photo-1602002418082-a4443e081dd1?w=800&q=85&fit=crop"
+      },
+      {
+        "caption": "Sunset Dining Deck",
+        "photo": "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800&q=85&fit=crop"
+      }
+    ],
+    "section_intro": "We've selected one of the Maldives' most exceptional resorts — a private island sanctuary where luxury meets the natural world in perfect harmony.",
+    "section_title": "🏨 Where We're Staying"
+  },
+  "id": "maldives-2027",
+  "intro": {
+    "cinematic": {
+      "photo": "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=1400&q=85&fit=crop",
+      "subtitle": "March 20-28, 2027 · Spring Break Adventure",
+      "title": "Welcome to <em style='color:#00CED1;font-style:italic'>Paradise</em>"
+    },
+    "gallery": [
+      {
+        "caption": "Overwater Villa Living",
+        "photo": "https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=85&fit=crop"
+      },
+      {
+        "caption": "Crystal Clear Lagoons",
+        "photo": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=85&fit=crop"
+      },
+      {
+        "caption": "Sunset Deck Views",
+        "photo": "https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=800&q=85&fit=crop"
+      },
+      {
+        "caption": "Underwater Paradise",
+        "photo": "https://images.unsplash.com/photo-1602002418082-a4443e081dd1?w=800&q=85&fit=crop"
+      }
+    ],
+    "welcome": {
+      "body": "Get ready for the <strong>ultimate spring break escape</strong>. The Maldives is a chain of over 1,200 islands scattered across the Indian Ocean — a place where the water is so clear you can see fish swimming beneath your glass-floor villa. We'll be staying in <strong>luxury overwater bungalows</strong>, with direct access to the lagoon from our private decks. Days will be spent snorkeling with manta rays and sea turtles, relaxing on powder-white sandbars, and watching sunsets paint the sky in shades of orange and pink. This is <strong>pure paradise</strong> — no schedule, no stress, just the gentle rhythm of the ocean.",
+      "label": "✦ A Message to the Group",
+      "title": "Turquoise Waters & Overwater Dreams"
+    }
+  },
+  "name": "Maldives",
+  "restaurants": {
+    "note": "<p><strong>📍 Group Dining:</strong> We'll be eating all meals together at the hotel each night. The resort's culinary team will create custom menus for our group, featuring the freshest seafood, organic ingredients from the resort's gardens, and flavors from around the world. Dress code is barefoot casual — no shoes required, even at the finest restaurants.</p>",
+    "section_intro": "All meals will be enjoyed together as a group at our resort. Soneva Fushi offers nine extraordinary restaurants, and we'll rotate through the best of them — from beachside grills to starlit fine dining.",
+    "section_title": "🍽️ Dining"
+  },
+  "status": "draft",
+  "tagline": "Ultimate Overwater Paradise",
+  "theme": {
+    "accent_color": "#FF7F50",
+    "gradient_end": "#00CED1",
+    "gradient_start": "#006994",
+    "primary_color": "#00CED1"
+  },
+  "transportation": {
+    "flights": {
+      "options": [
+        {
+          "airline": "Singapore Airlines via Singapore",
+          "arrives": "7:30 PM +1 (Malé)",
+          "booking_label": "Singapore Airlines via Singapore",
+          "booking_url": "https://www.singaporeair.com/",
+          "departs": "10:25 AM",
+          "destination": "MLE",
+          "duration": "~22h total",
+          "flight_number": "SQ 25 + SQ 452",
+          "id": "1",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20MLE%20on%202027-03-20%20through%202027-03-28",
+          "note": "World's best airline. Amazing Changi Airport layover. Seaplane to resort from Malé.",
+          "origin": "JFK",
+          "theme": "blue"
+        },
+        {
+          "airline": "Thai Airways via Bangkok",
+          "arrives": "8:45 PM +1 (Malé)",
+          "booking_label": "Thai Airways via Bangkok",
+          "booking_url": "https://www.thaiairways.com/",
+          "departs": "12:30 AM",
+          "destination": "MLE",
+          "duration": "~24h total",
+          "flight_number": "TG 501 + TG 175",
+          "id": "2",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20MLE%20on%202027-03-20%20through%202027-03-28",
+          "note": "Excellent service. Option to add Bangkok stopover. Thai hospitality.",
+          "origin": "JFK",
+          "theme": "dark"
+        }
+      ]
+    },
+    "ground_transport": {
+      "airport_to_hotel": {
+        "options": [
+          {
+            "booking_label": "Book here",
+            "booking_url": "https://www.transmaldivian.com/",
+            "cons": [
+              "Weather dependent",
+              "Daylight hours only"
+            ],
+            "description": "Seaplane transfer over the atolls — an unforgettable scenic flight. Land directly on the water next to your resort.",
+            "duration": "30-45 minutes",
+            "id": "1",
+            "map_label": "Location",
+            "map_url": "https://www.google.com/search?q=Trans%20Maldivian%20Airways%20Seaplane",
+            "mode": "helicopter",
+            "price_currency": "USD",
+            "price_estimate": "400-600",
+            "pros": [
+              "Stunning aerial views",
+              "Iconic Maldives experience",
+              "Direct to resort"
+            ],
+            "provider": "Trans Maldivian Airways Seaplane"
+          },
+          {
+            "cons": [
+              "Longer journey"
+            ],
+            "description": "Luxury speedboat transfer across the lagoons. Available 24/7 for resorts within range.",
+            "duration": "45-90 minutes",
+            "id": "2",
+            "map_label": "Location",
+            "map_url": "https://www.google.com/search?q=Resort%20Speedboat",
+            "mode": "private_transfer",
+            "price_currency": "USD",
+            "price_estimate": "150-300",
+            "pros": [
+              "Available at any hour",
+              "More affordable"
+            ],
+            "provider": "Resort Speedboat"
+          }
+        ],
+        "subtitle": "Arrival transfers",
+        "title": "🛩️ Malé → 🏝️ Resort"
+      },
+      "hotel_to_airport": {
+        "options": [
+          {
+            "booking_label": "Book here",
+            "booking_url": "https://www.transmaldivian.com/",
+            "cons": [
+              "Must depart before sunset"
+            ],
+            "description": "Return seaplane flight. Book early morning for international connections.",
+            "duration": "30-45 minutes",
+            "id": "1",
+            "map_label": "Location",
+            "map_url": "https://www.google.com/search?q=Trans%20Maldivian%20Airways%20Seaplane",
+            "mode": "helicopter",
+            "price_currency": "USD",
+            "price_estimate": "400-600",
+            "pros": [
+              "Best views at sunrise",
+              "Direct from resort"
+            ],
+            "provider": "Trans Maldivian Airways Seaplane"
+          }
+        ],
+        "subtitle": "Departure transfers",
+        "title": "🏝️ Resort → 🛩️ Malé"
+      },
+      "section_intro": "Getting from Malé to your resort is an adventure itself — by seaplane or speedboat across crystal-clear waters."
+    },
+    "section_subtitle": "Getting to Paradise",
+    "section_title": "🌴 Transportation"
+  },
+  "trip_type": "beach",
+  "updated_at": "2026-03-28T20:21:03.240056+00:00"
+}

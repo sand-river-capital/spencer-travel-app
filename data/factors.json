@@ -1,0 +1,100 @@
+{
+  "kitz-2027": {
+    "snow": 7,
+    "terrain": 8,
+    "apres": 10,
+    "value": 5,
+    "travel": 8
+  },
+  "verbier-2027": {
+    "snow": 8,
+    "terrain": 10,
+    "apres": 5,
+    "value": 3,
+    "travel": 7
+  },
+  "courchevel-2027": {
+    "snow": 8,
+    "terrain": 9,
+    "apres": 6,
+    "value": 2,
+    "travel": 5
+  },
+  "stanton-2027": {
+    "snow": 9,
+    "terrain": 10,
+    "apres": 10,
+    "value": 5,
+    "travel": 8
+  },
+  "chamonix-2027": {
+    "snow": 7,
+    "terrain": 10,
+    "apres": 6,
+    "value": 7,
+    "travel": 8
+  },
+  "lech-2027": {
+    "snow": 8,
+    "terrain": 8,
+    "apres": 8,
+    "value": 5,
+    "travel": 8
+  },
+  "valdisere-2027": {
+    "snow": 8,
+    "terrain": 9,
+    "apres": 7,
+    "value": 5,
+    "travel": 5
+  },
+  "zermatt-2027": {
+    "snow": 9,
+    "terrain": 10,
+    "apres": 3,
+    "value": 4,
+    "travel": 3
+  },
+  "altabadia-2026": {
+    "snow": 6,
+    "terrain": 7,
+    "apres": 5,
+    "value": 8,
+    "travel": 5
+  },
+  "maldives-2027": {
+    "sun": 10,
+    "beaches": 10,
+    "diving": 10,
+    "value": 2,
+    "travel": 4
+  },
+  "fiji-2027": {
+    "sun": 9,
+    "beaches": 9,
+    "diving": 9,
+    "value": 5,
+    "travel": 3
+  },
+  "borabora-2027": {
+    "sun": 10,
+    "beaches": 10,
+    "diving": 8,
+    "value": 2,
+    "travel": 3
+  },
+  "seychelles-2027": {
+    "sun": 9,
+    "beaches": 10,
+    "diving": 9,
+    "value": 4,
+    "travel": 5
+  },
+  "zanzibar-2027": {
+    "sun": 9,
+    "beaches": 8,
+    "diving": 7,
+    "value": 9,
+    "travel": 5
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "conditions": {
+    "packing": {
+      "items": [
+        {
+          "item": "Reef-safe sunscreen SPF 50+",
+          "note": "Marine park protection required"
+        },
+        {
+          "item": "Hiking sandals / water shoes",
+          "note": "For granite boulder climbing"
+        },
+        {
+          "item": "Snorkel gear",
+          "note": "Essential for marine park exploration"
+        },
+        {
+          "item": "Underwater camera",
+          "note": "Capture the sea turtles"
+        },
+        {
+          "item": "Lightweight hiking clothes",
+          "note": "For jungle walks"
+        },
+        {
+          "item": "Binoculars",
+          "note": "Bird watching — many endemic species"
+        },
+        {
+          "item": "Insect repellent",
+          "note": "For jungle trails"
+        },
+        {
+          "item": "Light rain jacket",
+          "note": "For sudden tropical showers"
+        },
+        {
+          "item": "Sarong / cover-ups",
+          "note": "For beach-to-dinner transitions"
+        },
+        {
+          "item": "Polarized sunglasses",
+          "note": "Essential for tropical glare"
+        },
+        {
+          "item": "Dry bag",
+          "note": "For island-hopping excursions"
+        },
+        {
+          "item": "Reusable water bottle",
+          "note": "Stay hydrated"
+        }
+      ],
+      "title": "🎒 Beach Packing Essentials"
+    },
+    "section_title": "🌤️ Paradise Conditions",
+    "weather_essay": "<p>Late March in the Seychelles falls during the transitional period between the northwest monsoon and the southeast trade winds, offering <strong>some of the year's best beach weather</strong>. Temperatures remain consistently warm at 27-30°C (80-86°F), with calm seas and excellent visibility for snorkeling and diving. The humidity is moderate, and afternoon sea breezes keep the heat comfortable. While occasional brief showers are possible, they rarely last more than 30 minutes and often occur at night, leaving days bright and sunny.</p>\n\n<p>What makes Seychelles beaches utterly unique is their <strong>ancient granite boulder formations</strong> — massive, smooth rocks that look like they were placed by giants. These aren't volcanic rocks like you'd find in Hawaii or the Caribbean; they're granite boulders over <strong>750 million years old</strong>, remnants of the supercontinent Gondwana. When Africa and India separated, a small piece of continental crust — the Seychelles microcontinent — was left behind, carrying these prehistoric granite formations. Over millions of years, tropical weathering sculpted the granite into the smooth, rounded shapes we see today, creating those iconic silhouettes that make Seychelles beaches instantly recognizable.</p>\n\n<p>The sand itself is equally remarkable, composed primarily of <strong>coral fragments and the shells of foraminifera</strong> — tiny marine organisms whose calcium carbonate remains have accumulated over millennia. But what gives some Seychelles beaches their distinctive pinkish or golden hues is the presence of <strong>rose-colored feldspar crystals</strong> eroded from the granite boulders themselves. This mixing of continental granite minerals with marine coral creates sand unlike anywhere else on Earth — soft and fine as talcum powder, yet with subtle mineral sparkles that catch the tropical light. At Anse Source d'Argent, often called the world's most photographed beach, you'll see this geological story written in every handful of sand: the ancient granite of Gondwana meeting the living coral reef of the Indian Ocean.</p>"
+  },
+  "countdown": {
+    "label": "Spring Break Countdown",
+    "subtitle": "Mon, March 22, 2027 · JFK → Singapore → Seychelles",
+    "target_datetime": "2027-03-22T18:00:00"
+  },
+  "country": "Seychelles",
+  "created_at": "2026-03-28T20:23:26.882940+00:00",
+  "created_by": "Spencer",
+  "dates_end": "2027-03-30",
+  "dates_start": "2027-03-22",
+  "flights": {
+    "options": [
+      {
+        "airline": "Singapore Airlines via Singapore",
+        "arrives": "9:30 PM +1 (Seychelles)",
+        "booking_label": "Singapore Airlines via Singapore",
+        "booking_url": "https://www.singaporeair.com/",
+        "departs": "10:25 AM",
+        "destination": "SEZ",
+        "duration": "~22h total",
+        "flight_number": "SQ 25 + SQ 358",
+        "id": "1",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20SEZ%20on%202027-03-22%20through%202027-03-30",
+        "note": "Excellent Singapore Changi layover. Direct to Mahé. World-class service.",
+        "origin": "JFK",
+        "theme": "blue"
+      },
+      {
+        "airline": "Thai Airways via Bangkok",
+        "arrives": "Evening +1 (Seychelles)",
+        "booking_label": "Thai Airways via Bangkok",
+        "booking_url": "https://www.thaiairways.com/",
+        "departs": "12:30 AM",
+        "destination": "SEZ",
+        "duration": "~24h total",
+        "flight_number": "TG 501 + connection",
+        "id": "2",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20SEZ%20on%202027-03-22%20through%202027-03-30",
+        "note": "Bangkok stopover possible. Experience Thai hospitality.",
+        "origin": "JFK",
+        "theme": "dark"
+      }
+    ]
+  },
+  "hero": {
+    "badge": "🐢 Spring Break 2027",
+    "photo": "https://images.unsplash.com/photo-1589979481223-deb893043163?w=1400&q=85&fit=crop",
+    "stats": [
+      {
+        "label": "Guests",
+        "value": "15-20"
+      },
+      {
+        "label": "Islands",
+        "value": "115"
+      },
+      {
+        "label": "Tortoises",
+        "value": "🐢"
+      },
+      {
+        "label": "Heritage",
+        "value": "UNESCO"
+      }
+    ],
+    "subtitle": "March 22-30, 2027 · Mahé & Praslin · Giant Tortoises",
+    "title_line1": "Seychelles",
+    "title_line2": ""
+  },
+  "hotels": {
+    "featured": {
+      "description": "<p><strong>Four Seasons Resort Seychelles</strong> is unlike any resort you've ever experienced. Built into the lush hillside of Mahé's southwestern coast at Petite Anse bay, each villa is a private treehouse sanctuary, seamlessly integrated into the tropical forest canopy with panoramic views of the Indian Ocean. This isn't a resort that was imposed upon the landscape — it was designed to feel like a natural extension of the jungle itself.</p>\n\n<p>Each villa features an <strong>infinity-edge plunge pool</strong> that appears to merge with the ocean horizon, outdoor rain showers surrounded by tropical foliage, and private sundeck terraces where you might spot fruit bats gliding past at dusk. The architecture draws inspiration from traditional Seychellois construction, using local materials and open-air design to create spaces that blur the boundary between indoor comfort and outdoor paradise. Wake up to the calls of endemic birds, watch giant tortoises wander the grounds, and fall asleep to the sound of waves on the beach below.</p>\n\n<p>Beyond the extraordinary accommodations, Four Seasons Seychelles offers <strong>experiences that connect you deeply with this unique ecosystem</strong>. The resort's marine biologists lead snorkeling excursions to pristine coral gardens, while nature guides take you on jungle hikes to discover endemic plants found nowhere else on Earth. The spa uses local botanicals and Seychellois healing traditions. And the dining — whether at the beachfront restaurant or in your private villa — showcases Creole cuisine that reflects the islands' African, Asian, and European influences. This is a place where luxury and nature exist in perfect balance.</p>",
+      "name": "Four Seasons Resort Seychelles",
+      "photo": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&q=85&fit=crop"
+    },
+    "gallery": [
+      {
+        "caption": "Hillside Villa",
+        "photo": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=85&fit=crop"
+      },
+      {
+        "caption": "Infinity Pool Views",
+        "photo": "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&q=85&fit=crop"
+      },
+      {
+        "caption": "Private Beach Access",
+        "photo": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=85&fit=crop"
+      }
+    ],
+    "section_intro": "We've selected one of the Seychelles' most extraordinary resorts — a hillside sanctuary where luxury meets the untouched natural world.",
+    "section_title": "🏨 Where We're Staying"
+  },
+  "id": "seychelles-2027",
+  "intro": {
+    "cinematic": {
+      "photo": "https://images.unsplash.com/photo-1559628233-100c798642d4?w=1400&q=85&fit=crop",
+      "subtitle": "March 22-30, 2027 · Spring Break Adventure",
+      "title": "Welcome to <em style='color:#98D8C8;font-style:italic'>Seychelles</em>"
+    },
+    "gallery": [
+      {
+        "caption": "Granite Boulder Beaches",
+        "photo": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=85&fit=crop"
+      },
+      {
+        "caption": "Anse Source d'Argent",
+        "photo": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=85&fit=crop"
+      },
+      {
+        "caption": "Private Island Luxury",
+        "photo": "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&q=85&fit=crop"
+      },
+      {
+        "caption": "Jungle Meets Sea",
+        "photo": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=85&fit=crop"
+      }
+    ],
+    "welcome": {
+      "body": "The Seychelles is like nowhere else on Earth. Imagine <strong>prehistoric granite boulders</strong> the size of houses, scattered across beaches of powder-white sand, surrounded by jungle so lush it feels primordial. This is one of the world's last true <strong>island Edens</strong>. We'll meet <strong>giant Aldabra tortoises</strong> that have lived for over 100 years, snorkel through protected marine parks, and discover the rare <strong>coco de mer</strong> palm — found nowhere else on the planet. The beaches here — Anse Source d'Argent, Anse Lazio — are consistently voted the most beautiful in the world. And unlike the Caribbean, there are no hurricanes, just <strong>pure natural paradise</strong>.",
+      "label": "✦ A Message to the Group",
+      "title": "Where Giant Boulders Meet Powder Sand"
+    }
+  },
+  "name": "Seychelles",
+  "restaurants": {
+    "note": "<p><strong>📍 Group Dining:</strong> We'll be eating all meals together at the hotel each night. The resort's culinary team will create experiences that showcase the unique flavors of Seychellois cuisine — fresh-caught fish prepared with Indian spices, Creole curries, tropical fruits, and dishes that reflect the islands' multicultural heritage. Beachside dinners under the stars and private villa barbecues will be highlights of our trip!</p>",
+    "section_intro": "All meals will be enjoyed together as a group at our resort. Four Seasons Seychelles offers exceptional Creole-fusion cuisine with ingredients sourced from local fishermen and the resort's own organic gardens.",
+    "section_title": "🍽️ Dining"
+  },
+  "status": "draft",
+  "tagline": "Granite Paradise in the Indian Ocean",
+  "theme": {
+    "accent_color": "#F4A460",
+    "gradient_end": "#98D8C8",
+    "gradient_start": "#2E8B57",
+    "primary_color": "#98D8C8"
+  },
+  "transportation": {
+    "flights": {
+      "options": [
+        {
+          "airline": "Singapore Airlines via Singapore",
+          "arrives": "9:30 PM +1 (Seychelles)",
+          "booking_label": "Singapore Airlines via Singapore",
+          "booking_url": "https://www.singaporeair.com/",
+          "departs": "10:25 AM",
+          "destination": "SEZ",
+          "duration": "~22h total",
+          "flight_number": "SQ 25 + SQ 358",
+          "id": "1",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20SEZ%20on%202027-03-22%20through%202027-03-30",
+          "note": "Excellent Singapore Changi layover. Direct to Mahé. World-class service.",
+          "origin": "JFK",
+          "theme": "blue"
+        },
+        {
+          "airline": "Thai Airways via Bangkok",
+          "arrives": "Evening +1 (Seychelles)",
+          "booking_label": "Thai Airways via Bangkok",
+          "booking_url": "https://www.thaiairways.com/",
+          "departs": "12:30 AM",
+          "destination": "SEZ",
+          "duration": "~24h total",
+          "flight_number": "TG 501 + connection",
+          "id": "2",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20SEZ%20on%202027-03-22%20through%202027-03-30",
+          "note": "Bangkok stopover possible. Experience Thai hospitality.",
+          "origin": "JFK",
+          "theme": "dark"
+        }
+      ]
+    },
+    "ground_transport": {
+      "airport_to_hotel": {
+        "options": [
+          {
+            "cons": [],
+            "description": "Private car to your resort in Mahé. Scenic coastal drive with mountain views.",
+            "duration": "20-45 minutes",
+            "id": "1",
+            "map_label": "Location",
+            "map_url": "https://www.google.com/search?q=Resort%20Transfer",
+            "mode": "private_transfer",
+            "price_currency": "EUR",
+            "price_estimate": "40-80",
+            "pros": [
+              "Direct service",
+              "Air conditioned",
+              "Immediate departure"
+            ],
+            "provider": "Resort Transfer"
+          },
+          {
+            "booking_label": "Book here",
+            "booking_url": "https://www.zilair.com/",
+            "cons": [
+              "Premium price"
+            ],
+            "description": "Helicopter to outer islands. Breathtaking aerial views of the archipelago.",
+            "duration": "15 minutes to Praslin",
+            "id": "2",
+            "map_label": "Location",
+            "map_url": "https://www.google.com/search?q=Zil%20Air",
+            "mode": "helicopter",
+            "price_currency": "EUR",
+            "price_estimate": "200-500",
+            "pros": [
+              "Spectacular scenery",
+              "Fast to outer islands"
+            ],
+            "provider": "Zil Air"
+          }
+        ],
+        "subtitle": "Arrival options",
+        "title": "✈️ Mahé Airport → 🏨 Hotel"
+      },
+      "hotel_to_airport": {
+        "options": [
+          {
+            "cons": [],
+            "description": "Private car pickup. Hotels coordinate timing with your flight.",
+            "duration": "20-45 minutes",
+            "id": "1",
+            "map_label": "Location",
+            "map_url": "https://www.google.com/search?q=Resort%20Transfer",
+            "mode": "private_transfer",
+            "price_currency": "EUR",
+            "price_estimate": "40-80",
+            "pros": [
+              "Reliable timing",
+              "Direct service"
+            ],
+            "provider": "Resort Transfer"
+          }
+        ],
+        "subtitle": "Departure options",
+        "title": "🏨 Hotel → ✈️ Mahé Airport"
+      },
+      "section_intro": "Explore multiple islands — Mahé, Praslin, and La Digue each offer unique experiences connected by scenic ferries and short flights."
+    },
+    "section_subtitle": "Getting to Eden",
+    "section_title": "🌿 Transportation"
+  },
+  "trip_type": "beach",
+  "updated_at": "2026-03-28T20:23:26.882954+00:00"
+}

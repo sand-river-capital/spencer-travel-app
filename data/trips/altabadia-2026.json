@@ -1,0 +1,568 @@
+{
+  "apres_ski": [
+    {
+      "hours": "Early afternoon into evening",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Club%20Constantin%20Alta%20Badia",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Club%20Constantin%20Alta%20Badia",
+      "name": "Club Constantin",
+      "type": "Lounge",
+      "vibe": "Slopeside terrace lounge on the Alta Badia circuit — DJ sets, prosecco, mountain views."
+    },
+    {
+      "hours": "Midday through late afternoon",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Piz%20La%20Ila%20Alta%20Badia",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Piz%20La%20Ila%20Alta%20Badia",
+      "name": "Piz La Ila",
+      "type": "Bar",
+      "vibe": "Panoramic terrace bar with a fun, sociable crowd right where the pistes converge."
+    },
+    {
+      "hours": "Afternoon",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=La%20Ila%20Umbrella%20Bar%20Alta%20Badia",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=La%20Ila%20Umbrella%20Bar%20Alta%20Badia",
+      "name": "La Ila Umbrella Bar",
+      "type": "Bar",
+      "vibe": "Laid-back sun-terrace vibe for a slower unwind after a Dolomites day."
+    }
+  ],
+  "booking_reminder": {
+    "icon": "⚠",
+    "text": "St. Hubertus (3★) needs 2–3 months ahead. La Stüa de Michil is easier but still book early. ‘A Taste for Skiing’ runs all season — the Gourmet Ski Safari day must be booked in advance."
+  },
+  "conditions_intro": {
+    "body": "Alta Badia sits at the heart of the <strong>Dolomiti Superski</strong> network — 1,200 km of interconnected slopes across 12 valleys. The Sella Ronda circuit alone is a 26-km loop around the Sella massif. Late March in the Dolomites typically means <strong>settled snowpack</strong>, long sun-soaked days, and softer afternoon snow perfect for cruising. The altitude (base at 1,500m, top at 2,800m) provides reliable coverage, and the region's south-facing exposure means warm spring skiing without the crowds of peak season.",
+    "title": "The Sella Ronda Advantage"
+  },
+  "countdown": {
+    "label": "Trip Complete!",
+    "subtitle": "March 8–15, 2026 · Hotel La Perla, Corvara",
+    "target_datetime": "2026-03-08T17:00:00"
+  },
+  "country": "Italy",
+  "created_at": "2025-09-01T00:00:00Z",
+  "created_by": "Trip Organizer",
+  "dates_end": "2026-03-15",
+  "dates_start": "2026-03-08",
+  "flights": {
+    "options": [
+      {
+        "aircraft": "B777",
+        "airline": "Austrian via Vienna to Innsbruck",
+        "arrives": "~12:00 PM +1",
+        "booking_label": "Austrian via Vienna to Innsbruck",
+        "booking_url": "https://www.austrian.com/",
+        "departs": "6:15 PM",
+        "destination": "INN",
+        "duration": "~12h total",
+        "flight_number": "OS 88 + OS connection",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20INN%20on%202026-03-08%20through%202026-03-15",
+        "note": "Innsbruck is ~2.5hrs drive to Corvara via Brenner Pass.",
+        "origin": "JFK",
+        "terminal": "T1",
+        "theme": "dark"
+      },
+      {
+        "aircraft": "A330",
+        "airline": "Delta to Venice Marco Polo",
+        "arrives": "8:00 AM +1",
+        "booking_label": "Delta to Venice Marco Polo",
+        "booking_url": "https://www.delta.com/",
+        "departs": "5:30 PM",
+        "destination": "VCE",
+        "duration": "~8h 30m",
+        "flight_number": "DL 418 (seasonal)",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20VCE%20on%202026-03-08%20through%202026-03-15",
+        "note": "Venice is ~3hrs drive to Corvara. Scenic route through Italian Dolomites.",
+        "origin": "JFK",
+        "terminal": "T4",
+        "theme": "blue"
+      }
+    ]
+  },
+  "hero": {
+    "badge": "🏔 Dolomites Ski Trip 2026",
+    "photo": "https://images.unsplash.com/photo-1542332213-31f87348057f?w=1400&q=85&fit=crop",
+    "stats": [
+      {
+        "label": "Guests",
+        "value": "20–30"
+      },
+      {
+        "label": "Pistes",
+        "value": "130km"
+      },
+      {
+        "label": "Restaurants",
+        "value": "6"
+      },
+      {
+        "label": "Hotel",
+        "value": "1"
+      },
+      {
+        "label": "INN Transfer",
+        "value": "∼2.5 hrs"
+      }
+    ],
+    "subtitle": "March 8, 2026 · JFK → Venice/Innsbruck · Dolomiti Superski",
+    "title_line1": "Alta Badia,",
+    "title_line2": "Italy"
+  },
+  "hotels": [
+    {
+      "authentic_experience": "La Perla has been the Costa family's obsession since 1956. What started as a small pensione is now one of Italy's most celebrated small hotels — a place where the wine cellar holds 35,000 bottles, the spa features Hay Baths drawn from Alpine meadows, and the family still greets guests personally. The architecture preserves traditional Ladin carved wood while adding contemporary touches. Every detail here has a story.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.laperlacorvara.it/en",
+      "description": "The heart of our trip. Three generations of the Costa family running 51 rooms in central Corvara. La Stüa de Michil (1 Michelin star, Chef Simone Cantafio), the legendary Mahatma Wine Cellar (27,000 bottles), pool with grotto waterfalls, Turkish bath, spa. Half-board included. L’Murin après-ski bar next door.",
+      "highlights": "51 rooms · 1 Michelin star · 27,000-bottle cellar · Pool with grottos · Half-board",
+      "id": "la-perla",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Hotel%20La%20Perla%20Alta%20Badia",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Hotel%20La%20Perla%20Alta%20Badia",
+      "name": "Hotel La Perla",
+      "price": "$500–$800",
+      "price_note": "per room / per night · March peak · Half-board included",
+      "stars": "★★★★★",
+      "tags": [
+        {
+          "label": "Our Hotel ❤",
+          "type": "gold"
+        },
+        {
+          "label": "Michelin Star",
+          "type": "gold"
+        },
+        {
+          "label": "27,000 Wine Cellar",
+          "type": ""
+        },
+        {
+          "label": "Since 1939",
+          "type": ""
+        }
+      ],
+      "trip_impact": "La Perla is the prestige choice: the hotel where serious skiers and food lovers stay when they want both at the highest level. Its restaurant (La Stüa de Michil) has a Michelin star, so you can dine exceptionally without leaving the building. The 10-room scale means personalized attention and an intimate atmosphere for group dinners."
+    },
+    {
+      "authentic_experience": "Rosa Alpina houses <strong>St. Hubertus</strong>, the only three-Michelin-star restaurant in a ski resort anywhere. But the Pizzinini family has kept the hotel refreshingly unstuffy — kids play in the corridors, the spa is serene rather than scene-y, and the village of San Cassiano (population 700) remains authentically quiet. The wine bar in the evenings is where guests gather before and after the main event upstairs.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.rosalpina.it/en/",
+      "description": "In nearby San Cassiano (10 min drive). Home to St. Hubertus (3 Michelin stars, Chef Norbert Niederkofler) — entirely locally-foraged cuisine. Two spas, Scandinavian-chic interiors, frescoed walls, roaring fires. Part of The Leading Hotels of the World.",
+      "highlights": "3 Michelin stars · 2 spas · Since 1850 · Scandi-chic design",
+      "id": "rosa-alpina",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Rosa%20Alpina%20%28San%20Cassiano%29%20Alta%20Badia",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Rosa%20Alpina%20%28San%20Cassiano%29%20Alta%20Badia",
+      "name": "Rosa Alpina (San Cassiano)",
+      "price": "$600–$1,000",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★★",
+      "tags": [
+        {
+          "label": "3★ St. Hubertus",
+          "type": "gold"
+        },
+        {
+          "label": "2 Spas",
+          "type": ""
+        },
+        {
+          "label": "Scandi-Chic",
+          "type": "gold"
+        },
+        {
+          "label": "Since 1850",
+          "type": ""
+        }
+      ],
+      "trip_impact": "This is the choice for groups where a transcendent meal is the highlight of the trip. St. Hubertus requires reservations months in advance and delivers a once-in-a-lifetime experience. The hotel itself is comfortable rather than flashy — the star wattage is reserved for the plate."
+    },
+    {
+      "authentic_experience": "Ciasa Salares is a 50-room art hotel where contemporary sculpture fills the hallways and the design feels more Manhattan gallery than mountain lodge. The Wieser family has cultivated this aesthetic for decades, and the hotel's restaurant — La Siriola, also Michelin-starred — continues the theme with architectural plating and tasting menus that push boundaries. The spa and pool have Dolomite views that feel almost surreal.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.ciasasalares.it/en/",
+      "description": "Also in San Cassiano. Home to La Siriola (2 Michelin stars, Chef Matteo Metullio). Intimate mountain charm with an exceptional wine collection. Lower key than Rosa Alpina but equally stellar dining.",
+      "highlights": "2 Michelin stars · Wine collection · Mountain charm · San Cassiano",
+      "id": "ciasa-salares",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Ciasa%20Salares%20%28San%20Cassiano%29%20Alta%20Badia",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Ciasa%20Salares%20%28San%20Cassiano%29%20Alta%20Badia",
+      "name": "Ciasa Salares (San Cassiano)",
+      "price": "$400–$700",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★",
+      "tags": [
+        {
+          "label": "2★ La Siriola",
+          "type": "gold"
+        },
+        {
+          "label": "Mountain Charm",
+          "type": ""
+        },
+        {
+          "label": "Wine Collection",
+          "type": "gold"
+        },
+        {
+          "label": "Intimate",
+          "type": ""
+        }
+      ],
+      "trip_impact": "For design-conscious travelers, Ciasa Salares offers the most visually striking environment in the valley. It's a conversation-starter hotel, and the proximity to La Siriola means Michelin dining steps from your room. The contemporary aesthetic may appeal more to couples than families."
+    }
+  ],
+  "hotels_intro": {
+    "body": "Alta Badia's hotel scene is unlike anywhere else in the Alps. These aren't generic ski lodges — they're family-run establishments where the same families have welcomed guests for generations, often combining <strong>world-class restaurants</strong> with intimate, design-forward accommodations. The Dolomites' UNESCO heritage means every window frames jagged pink-gold peaks. Hotels here understand that you come for the skiing, but you stay for the experience — and they've built their reputations on <strong>Ladin hospitality</strong>, where three-star Michelin dining and warm, unpretentious service coexist seamlessly.",
+    "title": "The Heart of the Dolomites"
+  },
+  "id": "altabadia-2026",
+  "intro": {
+    "cinematic": {
+      "photo": "https://images.unsplash.com/photo-1542332213-31f87348057f?w=1400&q=85&fit=crop",
+      "subtitle": "March 8–15, 2026 · Our Group Trip to the Dolomites",
+      "title": "Welcome back to <em style='color:#C9A84C;font-style:italic'>Alta Badia</em>,<br/>Italy."
+    },
+    "highlights": [
+      {
+        "icon": "🏔",
+        "text": "The Dolomites’ jagged peaks are a UNESCO site — no other ski area has scenery like this.",
+        "title": "UNESCO World Heritage"
+      },
+      {
+        "icon": "⛷",
+        "text": "The legendary ski circuit connecting four Dolomite valleys in a single loop. We did it!",
+        "title": "Sellaronda Circuit"
+      },
+      {
+        "icon": "⭐",
+        "text": "‘A Taste for Skiing’ — Michelin chefs serve exclusive dishes at altitude huts throughout the season.",
+        "title": "Michelin on the Mountain"
+      },
+      {
+        "icon": "🏨",
+        "text": "Three generations of the Costa family. 51 rooms, Michelin star, 27,000-bottle wine cellar. Our home.",
+        "title": "Hotel La Perla"
+      },
+      {
+        "icon": "🇮🇹",
+        "text": "Ladin culture meets Italian cuisine. Speck, canederli, strangolapreti — mountain food at its finest.",
+        "title": "Italian Dolce Vita"
+      },
+      {
+        "icon": "🍷",
+        "text": "The Mahatma Wine Cellar at La Perla — one of the world’s great hotel wine collections.",
+        "title": "27,000 Bottles"
+      }
+    ],
+    "photos": [
+      {
+        "caption": "The Dolomites",
+        "src": "https://images.unsplash.com/photo-1542332213-31f87348057f?w=1200&q=85&fit=crop"
+      },
+      {
+        "caption": "On the Slopes",
+        "src": "https://images.unsplash.com/photo-1551524559-8af4e6624178?w=1200&q=85&fit=crop"
+      },
+      {
+        "caption": "Sellaronda",
+        "src": "https://images.unsplash.com/photo-1520763185298-1b434c919102?w=1200&q=85&fit=crop"
+      },
+      {
+        "caption": "Alpine Panorama",
+        "src": "https://images.unsplash.com/photo-1491555103944-7c647fd857e6?w=1400&q=85&fit=crop"
+      },
+      {
+        "caption": "Corvara Village",
+        "src": "https://images.unsplash.com/photo-1548802673-380ab8ebc7b7?w=1200&q=85&fit=crop"
+      },
+      {
+        "caption": "Après-Ski at L’Murin",
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/First_Class_Ski_Resort_Arlberg_%28201246045%29.jpeg/1920px-First_Class_Ski_Resort_Arlberg_%28201246045%29.jpeg"
+      }
+    ],
+    "welcome": {
+      "body": "We did it — and <strong>Alta Badia was everything we hoped for</strong>. The UNESCO Dolomites rising like cathedrals around us. Skiing the Sellaronda circuit through four valleys in a single day. Michelin-starred dishes served at <strong>2,000 meters in mountain huts</strong> as part of the legendary ‘A Taste for Skiing’ program. And at the heart of it all, <strong>Hotel La Perla in Corvara</strong> — three generations of the Costa family making us feel like one of their own. The Mahatma Wine Cellar with 27,000 bottles. La Stüa de Michil’s Michelin-starred magic. The pool with grotto waterfalls. <strong>This is our benchmark</strong> for every trip that follows.",
+      "label": "✦ A Trip to Remember",
+      "title": "The Dolomites Delivered"
+    }
+  },
+  "name": "Alta Badia",
+  "notes": "OUR BENCHMARK TRIP. Hotel La Perla was perfect for the group — half-board included, wine cellar, Michelin star on-site, pool, L’Murin next door for après. The ‘A Taste for Skiing’ program is unique to Alta Badia and was the highlight. 6 Michelin stars within 15km². Italian hospitality + Ladin culture + Dolomites scenery = unbeatable combination. Use this as reference when comparing all other destinations.",
+  "packing_categories": [
+    {
+      "icon": "⛷",
+      "id": "ski",
+      "items": [
+        "Ski jacket",
+        "Ski pants",
+        "Base layer top",
+        "Base layer bottoms",
+        "Ski socks (x5)",
+        "Ski gloves",
+        "Ski goggles",
+        "Ski helmet",
+        "Neck gaiter",
+        "Hand warmers"
+      ],
+      "title": "Ski Gear"
+    },
+    {
+      "icon": "👕",
+      "id": "cloth",
+      "items": [
+        "Fleece / mid-layer",
+        "Après-ski outfit",
+        "Dinner clothes (Michelin nights)",
+        "Casual sweaters",
+        "Underwear (x7)",
+        "Warm hat",
+        "Jeans / casual pants",
+        "Slippers"
+      ],
+      "title": "Clothing"
+    },
+    {
+      "icon": "🕶",
+      "id": "access",
+      "items": [
+        "Sunscreen SPF 50+",
+        "Lip balm SPF",
+        "Sunglasses",
+        "Passport",
+        "Travel insurance docs",
+        "EU adapter",
+        "Power bank",
+        "Headphones",
+        "Camera (Dolomites views!)"
+      ],
+      "title": "Accessories"
+    },
+    {
+      "icon": "💊",
+      "id": "health",
+      "items": [
+        "Prescription meds",
+        "Ibuprofen / Advil",
+        "Altitude meds",
+        "Blister plasters",
+        "Hand sanitizer",
+        "First aid kit"
+      ],
+      "title": "Health & Safety"
+    },
+    {
+      "icon": "🧒",
+      "id": "kids",
+      "items": [
+        "Children's ski helmet",
+        "Kids ski gloves",
+        "Warm underlayers",
+        "Kids' snow boots",
+        "Snacks for slopes",
+        "Tablet/games",
+        "Swim gear for pool"
+      ],
+      "title": "Kids' Essentials"
+    },
+    {
+      "icon": "📄",
+      "id": "docs",
+      "items": [
+        "Passport (valid 6mo+)",
+        "Ski pass confirmation",
+        "Hotel booking",
+        "Flight e-tickets",
+        "Travel insurance",
+        "€ cash",
+        "Credit card",
+        "Emergency contacts"
+      ],
+      "title": "Documents"
+    }
+  ],
+  "restaurants": [
+    {
+      "address": "Rosa Alpina, Str. Micurà de Rü 20, San Cassiano",
+      "authentic_experience": "Chef Norbert Niederkofler earned his third star in 2018 with 'Cook the Mountain' — a philosophy of cooking <strong>only</strong> with ingredients that can be sourced within the Alps. No citrus, no olive oil, no chocolate. The result is a multi-hour exploration of what Alto Adige tastes like at its purest: fermented cabbage, aged butter, mountain herbs, smoked trout, and preparations that feel both ancient and avant-garde.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.rosalpina.it/en/dining/st-hubertus/",
+      "default_booking": {
+        "booked": true,
+        "date": "Mar 12",
+        "note": "We went! Incredible. Book 2–3 months ahead.",
+        "time": "7:30 PM"
+      },
+      "description": "Chef Norbert Niederkofler’s temple of locally-foraged Alpine cuisine. Everything from within a 70km radius. 450+ types of vegetables. Cook the Mountain philosophy. One of only 14 three-star restaurants in Italy.",
+      "id": 1,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=St.%20Hubertus%20%28Rosa%20Alpina%29%20Alta%20Badia",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=St.%20Hubertus%20%28Rosa%20Alpina%29%20Alta%20Badia",
+      "name": "St. Hubertus (Rosa Alpina)",
+      "rating": "3 Michelin ⭐⭐⭐",
+      "stars_display": "⭐⭐⭐",
+      "tier": "star3",
+      "trip_impact": "This is the reservation that defines the trip. St. Hubertus requires planning (book at least 2-3 months ahead) and a willingness to surrender to the experience — the tasting menu is the only option. For food-obsessed travelers, this is a pilgrimage. For others, it's a chance to see what 'best in the world' actually means."
+    },
+    {
+      "address": "Ciasa Salares, Str. Pre de Vi 31, San Cassiano",
+      "authentic_experience": "Matteo Metullio's kitchen at La Siriola offers two-star cooking in a more accessible format than St. Hubertus. The style is contemporary Italian with Alto Adige influences — think hand-rolled pasta with mountain butter, venison with fermented vegetables, desserts that play with Alpine botanicals. The room itself is sleek and minimal, letting the plates provide the drama.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.ciasasalares.it/en/restaurants",
+      "default_booking": {
+        "booked": true,
+        "date": "Mar 10",
+        "note": "Loved it. Book 4–6 weeks ahead.",
+        "time": "8:00 PM"
+      },
+      "description": "Chef Matteo Metullio at Ciasa Salares. Class of 1989, originally from Trieste. Creative Dolomite cuisine with Italian roots. Intimate mountain setting.",
+      "id": 2,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=La%20Siriola%20%28Ciasa%20Salares%29%20Alta%20Badia",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=La%20Siriola%20%28Ciasa%20Salares%29%20Alta%20Badia",
+      "name": "La Siriola (Ciasa Salares)",
+      "rating": "2 Michelin ⭐⭐",
+      "stars_display": "⭐⭐",
+      "tier": "star2",
+      "trip_impact": "La Siriola is the alternative for groups that want Michelin-level dining without the St. Hubertus commitment. It's easier to book, slightly less expensive, and the à la carte format means flexibility. An excellent choice for a second special dinner."
+    },
+    {
+      "address": "Hotel La Perla, Str. Col Alt 105, Corvara",
+      "authentic_experience": "The Costa family's in-house restaurant has held a Michelin star for over two decades. The wood-paneled stüa (traditional Ladin parlor) dates from the 1600s and the cooking draws from South Tyrolean traditions — wine-braised beef, chanterelles from nearby forests, handmade spätzle. Service is warm and slightly formal, with an exceptional wine list curated from the hotel's legendary cellar.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.lastuademichil.it/en/",
+      "default_booking": {
+        "booked": true,
+        "date": "Mar 9 & 13",
+        "note": "We ate here twice! Chef Cantafio is brilliant.",
+        "time": "7:30 PM"
+      },
+      "description": "Chef Simone Cantafio at our hotel. Blends Japanese precision (ex-Bras in Hokkaido) with Ladin tradition and Italian products. Intimate dining room with vast wine selection from the Mahatma cellar.",
+      "id": 3,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=La%20St%C3%BCa%20de%20Michil%20%28La%20Perla%29%20Alta%20Badia",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=La%20St%C3%BCa%20de%20Michil%20%28La%20Perla%29%20Alta%20Badia",
+      "name": "La Stüa de Michil (La Perla)",
+      "rating": "1 Michelin ⭐",
+      "stars_display": "⭐",
+      "tier": "star1",
+      "trip_impact": "For guests staying at La Perla, this is the obvious choice for at least one dinner. The convenience of dining in-house, combined with genuine one-star quality, makes it a relaxed option after a day on the mountain. The historic room adds atmosphere that newer restaurants can't replicate."
+    },
+    {
+      "address": "Various mountain huts across Alta Badia slopes",
+      "authentic_experience": "Not a single restaurant, but a concept: a guided day of skiing between Alta Badia's mountain rifugios and restaurants, with each stop featuring a course from a different chef. The route changes based on conditions and reservations, but might include stops at Club Moritzino, Ütia de Bioch, and L'Murin, each serving a 2-3 course lunch paired with wines.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.altabadia.org/",
+      "default_booking": {
+        "booked": true,
+        "date": "Mar 11",
+        "note": "Highlight of the trip! Alajmo’s tortellini at Ütia Bioch was transcendent.",
+        "time": "All day"
+      },
+      "description": "Alta Badia’s unique program: Michelin-starred chefs create exclusive dishes served in mountain huts at 2,000m. Ski from hut to hut tasting each course. Unlike anything else in the ski world.",
+      "id": 4,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=A%20Taste%20for%20Skiing%20%28Gourmet%20Ski%20Safari%29%20Alta%20Badia",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=A%20Taste%20for%20Skiing%20%28Gourmet%20Ski%20Safari%29%20Alta%20Badia",
+      "name": "A Taste for Skiing (Gourmet Ski Safari)",
+      "rating": "Michelin Chefs at Altitude",
+      "stars_display": "⭐🏔",
+      "tier": "star1",
+      "trip_impact": "The Gourmet Ski Safari is the quintessential Alta Badia experience and the reason many travelers choose this destination over others. It combines exceptional skiing with exceptional eating in a way that's only possible here. Requires advance booking through the hotel or tourism office."
+    },
+    {
+      "address": "Piz La Ila, 2,100m, Alta Badia",
+      "authentic_experience": "At 2,100m on the slopes above La Villa, Club Moritzino is a legendary on-mountain restaurant where DJs spin through lunch, Champagne flows freely, and the terrace becomes a see-and-be-seen scene on sunny days. The food is surprisingly good — fresh pasta, grilled meats, proper wine service — but the energy is the main course. It's where Alta Badia lets its hair down.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.moritzino.it/en/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "The après-ski was incredible. Italian-style party on the mountain.",
+        "time": ""
+      },
+      "description": "Legendary mountain hut and après-ski destination at 2,100m. Gourmet dishes by day, DJ sets and dancing by afternoon. Italian energy at altitude.",
+      "id": 5,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Club%20Moritzino%20Alta%20Badia",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Club%20Moritzino%20Alta%20Badia",
+      "name": "Club Moritzino",
+      "rating": "Mountain Hut & Party",
+      "stars_display": "🎉",
+      "tier": "bib",
+      "trip_impact": "Club Moritzino is mandatory for at least one lunch. It's the social heart of Alta Badia skiing, and the atmosphere captures what makes this valley special: serious skiing, serious food, and an Italian flair for celebration that's rare in the Alps."
+    },
+    {
+      "address": "Opposite Hotel La Perla, Corvara",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.hotellaperla.it/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "Our nightly hangout. Bean soup is legendary.",
+        "time": ""
+      },
+      "description": "The old village mill opposite La Perla, now a rustic tavern. Legendary bean soup and sour baby ribs. Shifts from chill brewery in summer to buzzing après-ski in winter.",
+      "id": 6,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=L%E2%80%99Murin%20%28La%20Perla%29%20Alta%20Badia",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=L%E2%80%99Murin%20%28La%20Perla%29%20Alta%20Badia",
+      "name": "L’Murin (La Perla)",
+      "rating": "Après-Ski Brewery",
+      "stars_display": "🍺",
+      "tier": "bib"
+    }
+  ],
+  "restaurants_intro": {
+    "body": "Alta Badia has the highest concentration of Michelin-starred mountain restaurants in the world — and many are only accessible by ski. The <strong>Gourmet Ski Safari</strong> concept was born here: wake up, ski to a three-star lunch at 2,000 meters, then ski to another acclaimed restaurant for dinner. These aren't celebrity chef outposts; they're family kitchens elevated to art, rooted in Ladin traditions of preserved vegetables, smoked meats, and Alpine dairy. The result is a culinary culture that feels both ancient and cutting-edge.",
+    "title": "Skiing Between Michelin Stars"
+  },
+  "status": "published",
+  "tagline": "Dolomites · Last Year’s Trip",
+  "transportation": {
+    "flights": {
+      "options": [
+        {
+          "aircraft": "B777",
+          "airline": "Austrian via Vienna to Innsbruck",
+          "arrives": "~12:00 PM +1",
+          "booking_label": "Austrian via Vienna to Innsbruck",
+          "booking_url": "https://www.austrian.com/",
+          "departs": "6:15 PM",
+          "destination": "INN",
+          "duration": "~12h total",
+          "flight_number": "OS 88 + OS connection",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20INN%20on%202026-03-08%20through%202026-03-15",
+          "note": "Innsbruck is ~2.5hrs drive to Corvara via Brenner Pass.",
+          "origin": "JFK",
+          "terminal": "T1",
+          "theme": "dark"
+        },
+        {
+          "aircraft": "A330",
+          "airline": "Delta to Venice Marco Polo",
+          "arrives": "8:00 AM +1",
+          "booking_label": "Delta to Venice Marco Polo",
+          "booking_url": "https://www.delta.com/",
+          "departs": "5:30 PM",
+          "destination": "VCE",
+          "duration": "~8h 30m",
+          "flight_number": "DL 418 (seasonal)",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20VCE%20on%202026-03-08%20through%202026-03-15",
+          "note": "Venice is ~3hrs drive to Corvara. Scenic route through Italian Dolomites.",
+          "origin": "JFK",
+          "terminal": "T4",
+          "theme": "blue"
+        }
+      ]
+    }
+  },
+  "updated_at": "2026-03-15T00:00:00Z"
+}

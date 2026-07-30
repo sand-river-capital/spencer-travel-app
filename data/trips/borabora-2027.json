@@ -1,0 +1,288 @@
+{
+  "conditions": {
+    "packing": {
+      "items": [
+        {
+          "item": "Reef-safe sunscreen SPF 50+",
+          "note": "Required — French Polynesia bans harmful sunscreens"
+        },
+        {
+          "item": "Snorkel mask & fins",
+          "note": "Resort provides, but your own fit is better"
+        },
+        {
+          "item": "Polarized sunglasses",
+          "note": "Essential for spotting rays in the lagoon"
+        },
+        {
+          "item": "GoPro / underwater camera",
+          "note": "Capture the sharks and rays"
+        },
+        {
+          "item": "Light sundresses / linen shirts",
+          "note": "French Polynesian style"
+        },
+        {
+          "item": "Water shoes",
+          "note": "For reef walking and coral protection"
+        },
+        {
+          "item": "Sarong / pareo",
+          "note": "Traditional Polynesian cover-up"
+        },
+        {
+          "item": "Wide-brim hat",
+          "note": "Essential sun protection"
+        },
+        {
+          "item": "Dry bag",
+          "note": "For boat excursions"
+        },
+        {
+          "item": "Motion sickness meds",
+          "note": "For boat transfers if prone"
+        },
+        {
+          "item": "Waterproof phone case",
+          "note": "Protect your phone on the water"
+        },
+        {
+          "item": "Aloe vera & after-sun lotion",
+          "note": "The Polynesian sun is strong"
+        }
+      ],
+      "title": "🎒 Beach Packing Essentials"
+    },
+    "section_title": "🌤️ Paradise Conditions",
+    "weather_essay": "<p>March in Bora Bora marks the transition from the wet season to the dry season, offering <strong>ideal tropical conditions</strong> for a spring break escape. Temperatures hover around a perfect 27-30°C (80-86°F), with warm, gentle trade winds providing natural air conditioning. The water temperature stays at a bathwater-warm 28°C (82°F), perfect for hours of snorkeling without a wetsuit. While brief tropical showers are possible, they typically pass quickly and give way to brilliant sunshine — often creating spectacular rainbows over Mount Otemanu.</p>\n\n<p>The beaches of Bora Bora are famous for their <strong>distinctive white and pink-tinged sand</strong>, which tells a fascinating geological story millions of years in the making. Unlike continental beaches made from weathered rock, Bora Bora's sand is primarily composed of <strong>coral fragments, foraminifera shells, and coralline algae</strong>. The pink hues come from crushed coral and a microscopic organism called <em>Homotrema rubrum</em>, a type of foraminifera with a reddish-pink calcium carbonate shell. When these tiny shells break down, they mix with the white coral sand to create the subtle rose-gold coloring that makes Bora Bora's beaches so distinctive in photographs.</p>\n\n<p>What makes this sand truly remarkable is how it's constantly being <strong>renewed by the living reef system</strong> that surrounds the island. The barrier reef that creates Bora Bora's famous lagoon is a massive biological factory, with corals, mollusks, and echinoderms all contributing to sand production. Parrotfish play a crucial role, as they graze on coral and excrete the calcium carbonate as fine sand — listen carefully when snorkeling and you can actually hear them crunching! The result is sand so fine and pure that it squeaks underfoot, stays cool in the tropical sun, and creates those impossibly turquoise shallows that have made Bora Bora the world's most photographed lagoon.</p>"
+  },
+  "countdown": {
+    "label": "Spring Break Countdown",
+    "subtitle": "Mon, March 15, 2027 · LAX → Singapore → Papeete → Bora Bora",
+    "target_datetime": "2027-03-15T08:00:00"
+  },
+  "country": "French Polynesia",
+  "created_at": "2026-03-28T20:22:15.669339+00:00",
+  "created_by": "Spencer",
+  "dates_end": "2027-03-23",
+  "dates_start": "2027-03-15",
+  "flights": {
+    "options": [
+      {
+        "airline": "Singapore Airlines + Air Tahiti Nui",
+        "arrives": "Next day evening (Bora Bora)",
+        "booking_label": "Singapore Airlines + Air Tahiti Nui",
+        "booking_url": "https://www.singaporeair.com/",
+        "departs": "11:00 PM",
+        "destination": "BOB",
+        "duration": "~18h to Papeete + 45min to BOB",
+        "flight_number": "SQ 35 + TN connection",
+        "id": "1",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20LAX%20to%20BOB%20on%202027-03-15%20through%202027-03-23",
+        "note": "Singapore stopover option. Connect through Papeete to Bora Bora.",
+        "origin": "LAX",
+        "theme": "blue"
+      },
+      {
+        "airline": "Thai Airways via Bangkok + Air Tahiti",
+        "arrives": "Next day",
+        "booking_label": "Thai Airways via Bangkok + Air Tahiti",
+        "booking_url": "https://www.thaiairways.com/",
+        "departs": "Evening",
+        "destination": "BOB",
+        "duration": "~24h total",
+        "flight_number": "TG via BKK + VT",
+        "id": "2",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20LAX%20to%20BOB%20on%202027-03-15%20through%202027-03-23",
+        "note": "Bangkok layover option. Excellent Thai hospitality throughout.",
+        "origin": "LAX",
+        "theme": "dark"
+      }
+    ]
+  },
+  "hero": {
+    "badge": "🐚 Spring Break 2027",
+    "photo": "https://images.unsplash.com/photo-1589197331516-4d84b72ebde3?w=1400&q=85&fit=crop",
+    "stats": [
+      {
+        "label": "Guests",
+        "value": "15-20"
+      },
+      {
+        "label": "Island Length",
+        "value": "6 mi"
+      },
+      {
+        "label": "Water Temp",
+        "value": "28°C"
+      },
+      {
+        "label": "Volcano",
+        "value": "1"
+      }
+    ],
+    "subtitle": "March 15-23, 2027 · Mount Otemanu · Overwater Bungalows",
+    "title_line1": "Bora Bora,",
+    "title_line2": "French Polynesia"
+  },
+  "hotels": {
+    "featured": {
+      "description": "<p><strong>Four Seasons Bora Bora</strong> is widely considered the finest resort in French Polynesia, and once you arrive, you'll immediately understand why. Perched on a private motu with unobstructed views of Mount Otemanu, this resort delivers the quintessential Bora Bora fantasy — overwater bungalows with glass floor panels, private decks descending directly into the lagoon, and service that anticipates your every desire.</p>\n\n<p>Each overwater bungalow suite is a masterpiece of Polynesian-inspired design, featuring hand-carved native woods, thatched pandanus roofs, and floor-to-ceiling windows framing the impossibly blue lagoon. Step out of bed and onto your private deck, where stairs lead directly into the warm, crystal-clear water. At night, underwater lights illuminate the marine life swimming beneath your villa — watch as reef sharks, rays, and tropical fish glide past while you sip champagne.</p>\n\n<p>Beyond the legendary accommodations, Four Seasons Bora Bora offers <strong>experiences you'll find nowhere else</strong>: sunset sailing on a traditional Polynesian catamaran, private snorkeling excursions to the reef's most spectacular sites, and fire-lit Polynesian dinner shows on the beach. The resort's Ruahatu Lagoon Sanctuary is home to rehabilitating sea turtles and manta rays you can swim alongside. And the spa — suspended over the water with views of Otemanu — might be the most beautiful place on Earth to receive a massage. This is the trip that will redefine your standards for paradise.</p>",
+      "name": "Four Seasons Resort Bora Bora",
+      "photo": "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=1200&q=85&fit=crop"
+    },
+    "gallery": [
+      {
+        "caption": "Overwater Bungalow",
+        "photo": "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&q=85&fit=crop"
+      },
+      {
+        "caption": "Lagoon Views",
+        "photo": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=85&fit=crop"
+      },
+      {
+        "caption": "Private Deck Living",
+        "photo": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=85&fit=crop"
+      }
+    ],
+    "section_intro": "We've selected one of Bora Bora's most iconic resorts — where overwater luxury meets the world's most beautiful lagoon.",
+    "section_title": "🏨 Where We're Staying"
+  },
+  "id": "borabora-2027",
+  "intro": {
+    "cinematic": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Boraboraluft.jpg/1920px-Boraboraluft.jpg",
+      "subtitle": "March 15-23, 2027 · Spring Break Adventure",
+      "title": "Welcome to <em style='color:#40E0D0;font-style:italic'>Bora Bora</em>"
+    },
+    "gallery": [
+      {
+        "caption": "Mount Otemanu Views",
+        "photo": "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800&q=85&fit=crop"
+      },
+      {
+        "caption": "Lagoon Paradise",
+        "photo": "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&q=85&fit=crop"
+      },
+      {
+        "caption": "Overwater Living",
+        "photo": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=85&fit=crop"
+      },
+      {
+        "caption": "Polynesian Sunset",
+        "photo": "https://images.unsplash.com/photo-1559628233-100c798642d4?w=800&q=85&fit=crop"
+      }
+    ],
+    "welcome": {
+      "body": "Bora Bora has been called <strong>the most beautiful island on Earth</strong> — and for good reason. The iconic silhouette of <strong>Mount Otemanu</strong> rises dramatically from the center of the island, surrounded by a lagoon so impossibly blue it looks like a painting. We'll be staying in <strong>overwater bungalows</strong> perched above the crystal-clear lagoon, with views of the dormant volcano from our private decks. Days will be spent snorkeling with sharks and rays, paddleboarding across the lagoon, and exploring the island's lush interior. Evenings bring <strong>Polynesian feasts</strong>, fire dancing, and stargazing under the Southern Cross.",
+      "label": "✦ A Message to the Group",
+      "title": "The Most Beautiful Island in the World"
+    }
+  },
+  "name": "Bora Bora",
+  "restaurants": {
+    "note": "<p><strong>📍 Group Dining:</strong> We'll be eating all meals together at the hotel each night. The resort features multiple restaurants including the renowned Sunset Restaurant & Bar with French-Polynesian fusion cuisine, and FARE HŌA Beach Bar & Grill for casual barefoot dining on the sand. Expect fresh-caught fish, tropical fruits, and dishes that blend French culinary techniques with Polynesian traditions. Traditional Tahitian feast nights will be a highlight!</p>",
+    "section_intro": "All meals will be enjoyed together as a group at our resort. Four Seasons Bora Bora offers extraordinary culinary experiences, from beachside breakfasts to romantic overwater dining.",
+    "section_title": "🍽️ Dining"
+  },
+  "status": "draft",
+  "tagline": "The Pearl of the Pacific",
+  "theme": {
+    "accent_color": "#FF6B6B",
+    "gradient_end": "#40E0D0",
+    "gradient_start": "#0077B6",
+    "primary_color": "#40E0D0"
+  },
+  "transportation": {
+    "flights": {
+      "options": [
+        {
+          "airline": "Singapore Airlines + Air Tahiti Nui",
+          "arrives": "Next day evening (Bora Bora)",
+          "booking_label": "Singapore Airlines + Air Tahiti Nui",
+          "booking_url": "https://www.singaporeair.com/",
+          "departs": "11:00 PM",
+          "destination": "BOB",
+          "duration": "~18h to Papeete + 45min to BOB",
+          "flight_number": "SQ 35 + TN connection",
+          "id": "1",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20LAX%20to%20BOB%20on%202027-03-15%20through%202027-03-23",
+          "note": "Singapore stopover option. Connect through Papeete to Bora Bora.",
+          "origin": "LAX",
+          "theme": "blue"
+        },
+        {
+          "airline": "Thai Airways via Bangkok + Air Tahiti",
+          "arrives": "Next day",
+          "booking_label": "Thai Airways via Bangkok + Air Tahiti",
+          "booking_url": "https://www.thaiairways.com/",
+          "departs": "Evening",
+          "destination": "BOB",
+          "duration": "~24h total",
+          "flight_number": "TG via BKK + VT",
+          "id": "2",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20LAX%20to%20BOB%20on%202027-03-15%20through%202027-03-23",
+          "note": "Bangkok layover option. Excellent Thai hospitality throughout.",
+          "origin": "LAX",
+          "theme": "dark"
+        }
+      ]
+    },
+    "ground_transport": {
+      "airport_to_hotel": {
+        "options": [
+          {
+            "cons": [],
+            "description": "Complimentary luxury boat transfer from the airport motu to your resort. First glimpse of that legendary lagoon!",
+            "duration": "15-30 minutes",
+            "id": "1",
+            "map_label": "Location",
+            "map_url": "https://www.google.com/search?q=Resort%20Boat%20Transfer",
+            "mode": "private_transfer",
+            "price_currency": "USD",
+            "price_estimate": "Included",
+            "pros": [
+              "Free with resort booking",
+              "Champagne service",
+              "Stunning first impression"
+            ],
+            "provider": "Resort Boat Transfer"
+          }
+        ],
+        "subtitle": "Lagoon transfer",
+        "title": "✈️ Airport → 🏝️ Resort"
+      },
+      "hotel_to_airport": {
+        "options": [
+          {
+            "cons": [],
+            "description": "Return boat transfer. Hotels coordinate based on your flight time.",
+            "duration": "15-30 minutes",
+            "id": "1",
+            "map_label": "Location",
+            "map_url": "https://www.google.com/search?q=Resort%20Boat%20Transfer",
+            "mode": "private_transfer",
+            "price_currency": "USD",
+            "price_estimate": "Included",
+            "pros": [
+              "Seamless coordination",
+              "Included in stay"
+            ],
+            "provider": "Resort Boat Transfer"
+          }
+        ],
+        "subtitle": "Departure transfer",
+        "title": "🏝️ Resort → ✈️ Airport"
+      },
+      "section_intro": "The Bora Bora airport is on a motu (small island). All resorts provide boat transfers across the legendary lagoon."
+    },
+    "section_subtitle": "Journey to Paradise",
+    "section_title": "🌺 Transportation"
+  },
+  "trip_type": "beach",
+  "updated_at": "2026-03-28T20:22:15.669354+00:00"
+}

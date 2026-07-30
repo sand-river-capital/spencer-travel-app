@@ -1,0 +1,546 @@
+{
+  "apres_ski": [
+    {
+      "hours": "Late afternoon into night",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=MBC%20%28MicroBrasserie%20de%20Chamonix%29%20Chamonix",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=MBC%20%28MicroBrasserie%20de%20Chamonix%29%20Chamonix",
+      "name": "MBC (MicroBrasserie de Chamonix)",
+      "type": "Brewery/Bar",
+      "vibe": "Local craft brewery with a lively, unpretentious crowd — a Chamonix classic."
+    },
+    {
+      "booking_label": "Website",
+      "booking_url": "https://www.chambreneuf.com/",
+      "hours": "From ~4pm, peaks in the evening",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Chambre%20Neuf%20Chamonix",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Chambre%20Neuf%20Chamonix",
+      "name": "Chambre Neuf",
+      "type": "Bar",
+      "vibe": "Rowdy, dance-on-the-tables après spot right in town — loud, fun, a bit chaotic."
+    },
+    {
+      "hours": "Afternoon through evening",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Elevation%201904%20Chamonix",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Elevation%201904%20Chamonix",
+      "name": "Elevation 1904",
+      "type": "Bar/Restaurant",
+      "vibe": "Central terrace bar, easy hangout with good people-watching on the main square."
+    }
+  ],
+  "booking_reminder": {
+    "icon": "⚠",
+    "text": "Albert 1er (1★) is the only Michelin star in Chamonix — book 2–4 weeks ahead. Ski areas are separate (not linked) — plan which area each day. Vallée Blanche requires a mountain guide."
+  },
+  "conditions_intro": {
+    "body": "Chamonix is legendary for a reason: the Vallée Blanche, the Grands Montets, and dozens of couloirs that serious skiers dream about. March brings <strong>spring transformation</strong> — corn snow, stable conditions, and the kind of sun-warmed afternoons that make high-Alpine skiing magical. The terrain ranges from cruisers at Les Houches to the extreme routes off the Aiguille du Midi. Hiring a guide opens access to off-piste runs that rank among the best in the world.",
+    "title": "The Steeps and the Goods"
+  },
+  "countdown": {
+    "label": "Departure Countdown",
+    "subtitle": "Sun, March 14, 2027 · JFK & EWR → Geneva",
+    "target_datetime": "2027-03-14T19:25:00"
+  },
+  "country": "France",
+  "created_at": "2026-03-26T00:00:00Z",
+  "created_by": "Trip Organizer",
+  "dates_end": "2027-03-21",
+  "dates_start": "2027-03-14",
+  "flights": {
+    "options": [
+      {
+        "aircraft": "A330-300",
+        "airline": "SWISS International Air Lines · Non-Stop",
+        "arrives": "9:15 AM +1",
+        "booking_label": "SWISS International Air Lines · Non-Stop",
+        "booking_url": "https://www.swiss.com/",
+        "departs": "7:25 PM",
+        "destination": "GVA",
+        "duration": "7h 50m",
+        "flight_number": "LX 23",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20GVA%20on%202027-03-14%20through%202027-03-21",
+        "note": "Geneva is only ~1 hour from Chamonix! Shortest transfer of any resort.",
+        "origin": "JFK",
+        "terminal": "T1",
+        "theme": "dark"
+      },
+      {
+        "aircraft": "B767-300",
+        "airline": "United Airlines · Non-Stop",
+        "arrives": "6:25 AM +1",
+        "departs": "5:35 PM*",
+        "destination": "GVA",
+        "duration": "7h 50m",
+        "flight_number": "UA 956",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20EWR%20to%20GVA%20on%202027-03-14%20through%202027-03-21",
+        "note": "*Departs slightly before 6:30 PM. You’ll be in Chamonix by 8 AM!",
+        "origin": "EWR",
+        "terminal": "T-C",
+        "theme": "blue"
+      }
+    ]
+  },
+  "hero": {
+    "badge": "🏔 Mont Blanc Ski Trip 2027",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Mont_Blanc_Du_Tacul_Chamonix_%28236735583%29.jpeg/1920px-Mont_Blanc_Du_Tacul_Chamonix_%28236735583%29.jpeg",
+    "stats": [
+      {
+        "label": "Guests",
+        "value": "20–30"
+      },
+      {
+        "label": "Pistes",
+        "value": "119km"
+      },
+      {
+        "label": "Restaurants",
+        "value": "5"
+      },
+      {
+        "label": "Hotels",
+        "value": "3"
+      },
+      {
+        "label": "GVA Transfer",
+        "value": "∼1 hr"
+      }
+    ],
+    "subtitle": "March 14, 2027 · JFK & EWR → Geneva · Mont Blanc",
+    "title_line1": "Chamonix,",
+    "title_line2": "France"
+  },
+  "hotels": [
+    {
+      "authentic_experience": "The Mont-Blanc has anchored Chamonix's Place de l'Église since 1849, watching generations of climbers and skiers pass through its doors. Now part of the Maisons & Hôtels Sibuet collection, it's been reimagined with warm woods, Savoyard textiles, and a spa that soothes après-ski aches. The location — steps from the pedestrian center — puts you in the heart of Chamonix's social scene.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.hotelmontblancchamonix.com/en/",
+      "description": "Heritage 5-star since 1849, Chamonix’s grand dame. 40 rooms, Le Matafan restaurant (GaultMillau), spa with Mont Blanc views, and a central location steps from the Aiguille du Midi cable car.",
+      "highlights": "40 rooms · Since 1849 · Le Matafan restaurant · Mont Blanc spa views",
+      "id": "hotel-mont-blanc",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=H%C3%B4tel%20Mont-Blanc%20Chamonix",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=H%C3%B4tel%20Mont-Blanc%20Chamonix",
+      "name": "Hôtel Mont-Blanc",
+      "price": "$500–$800",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★★",
+      "tags": [
+        {
+          "label": "Since 1849",
+          "type": "gold"
+        },
+        {
+          "label": "Matafan Restaurant",
+          "type": ""
+        },
+        {
+          "label": "Mont Blanc Views",
+          "type": "gold"
+        },
+        {
+          "label": "Central",
+          "type": ""
+        }
+      ],
+      "trip_impact": "Hôtel Mont-Blanc is the <strong>central hub</strong> choice: walkable to restaurants, bars, and the Aiguille du Midi cable car. The atmosphere skews sophisticated but relaxed, and the restaurant is strong enough for nights when you don't want to venture out."
+    },
+    {
+      "authentic_experience": "The Carrier-Maillet family has run Albert 1er for five generations, and their Michelin-starred restaurant has been Chamonix's finest table for decades. The property includes both the main hotel and a collection of chalets at La Ferme, where rooms come with private terraces facing the Aiguilles. The spa uses local products, and breakfast features house-baked pastries from their on-site boulangerie.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.hameaualbert.fr/en/",
+      "description": "Relais & Châteaux property with farmhouse charm. Albert 1er restaurant (1 Michelin star), pool, garden, and spa. Chef Damien Lavault creates alpine-French fine dining with seasonal ingredients.",
+      "highlights": "Relais & Châteaux · 1 Michelin star · Pool & garden · Farmhouse setting",
+      "id": "hameau-albert",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Le%20Hameau%20Albert%201er%20Chamonix",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Le%20Hameau%20Albert%201er%20Chamonix",
+      "name": "Le Hameau Albert 1er",
+      "price": "$400–$700",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★★",
+      "tags": [
+        {
+          "label": "Relais & Châteaux",
+          "type": "gold"
+        },
+        {
+          "label": "1★ Restaurant",
+          "type": "gold"
+        },
+        {
+          "label": "Pool & Garden",
+          "type": ""
+        },
+        {
+          "label": "Farmhouse Charm",
+          "type": ""
+        }
+      ],
+      "trip_impact": "Albert 1er is <strong>the foodie choice</strong> — staying here means dinner at one of the Alps' best restaurants is a walk across the garden. The Ferme chalets are particularly suited to families or groups who want extra space and independence."
+    },
+    {
+      "authentic_experience": "A boutique property on Rue du Docteur Paccard, the Grand Hôtel des Alpes combines Belle Époque architecture with contemporary interiors. Rooms feature floor-to-ceiling windows, and the rooftop terrace offers Mont Blanc views that stop conversation. The hotel's intimacy — just 30 rooms — means personalized service and a quiet retreat from Chamonix's busier spots.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.grandhoteldesalpes.com/en/",
+      "description": "Boutique 5-star with 30 rooms in the heart of Chamonix. Modern alpine design, intimate atmosphere, and walking distance to all lifts, shops, and restaurants.",
+      "highlights": "30 rooms · Boutique · Modern alpine design · Central village",
+      "id": "grand-hotel-alpes",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Grand%20H%C3%B4tel%20des%20Alpes%20Chamonix",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Grand%20H%C3%B4tel%20des%20Alpes%20Chamonix",
+      "name": "Grand Hôtel des Alpes",
+      "price": "$400–$650",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★★",
+      "tags": [
+        {
+          "label": "Boutique",
+          "type": "gold"
+        },
+        {
+          "label": "30 Rooms",
+          "type": ""
+        },
+        {
+          "label": "Modern Alpine",
+          "type": "gold"
+        },
+        {
+          "label": "Central",
+          "type": ""
+        }
+      ],
+      "trip_impact": "This is a romantic choice, ideal for couples or travelers who prioritize design and atmosphere over extensive facilities. The central location keeps restaurants and nightlife close, while the hotel itself remains calm."
+    }
+  ],
+  "hotels_intro": {
+    "body": "Chamonix isn't a manicured resort village — it's a real Alpine town with 10,000 year-round residents, and its hotels reflect that authenticity. The properties here range from century-old grand dames to chef-owned boutiques, all set against the <strong>most dramatic mountain scenery in Europe</strong>. Mont Blanc, the Aiguilles, the Mer de Glace — every hotel window is a postcard. What Chamonix lacks in ski-in/ski-out convenience, it makes up in character, culinary credibility, and access to terrain that humbles even expert skiers.",
+    "title": "Mountain Town Character"
+  },
+  "id": "chamonix-2027",
+  "intro": {
+    "cinematic": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Mont_Blanc_Du_Tacul_Chamonix_%28236735583%29.jpeg/1920px-Mont_Blanc_Du_Tacul_Chamonix_%28236735583%29.jpeg",
+      "subtitle": "March 14–21, 2027 · A Group Adventure 20–30 Strong",
+      "title": "Welcome to <em style='color:#C9A84C;font-style:italic'>Chamonix</em>,<br/>France."
+    },
+    "highlights": [
+      {
+        "icon": "🏔",
+        "text": "Ski beneath Western Europe’s highest peak. The Aiguille du Midi cable car (3,842m) offers one of the world’s great viewpoints.",
+        "title": "Mont Blanc (4,808m)"
+      },
+      {
+        "icon": "⛷",
+        "text": "The legendary 20km off-piste descent through glacier terrain — one of skiing’s greatest experiences.",
+        "title": "Vallée Blanche"
+      },
+      {
+        "icon": "⏱",
+        "text": "By far the shortest transfer of any resort. Off the plane and on the slopes faster than anywhere else.",
+        "title": "1 Hour from Geneva"
+      },
+      {
+        "icon": "💰",
+        "text": "5-star hotels from $400/night. The most affordable luxury ski destination on our list.",
+        "title": "Best Value"
+      },
+      {
+        "icon": "🏘",
+        "text": "Year-round community with authentic shops, restaurants, and culture — not just a resort.",
+        "title": "Real Mountain Town"
+      },
+      {
+        "icon": "🇮🇹",
+        "text": "30 minutes through the tunnel to Courmayeur, Italy for a day of Italian skiing and cuisine.",
+        "title": "Mont Blanc Tunnel to Italy"
+      }
+    ],
+    "photos": [
+      {
+        "caption": "Mont Blanc",
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Mont_Blanc_Du_Tacul_Chamonix_%28236735583%29.jpeg/1920px-Mont_Blanc_Du_Tacul_Chamonix_%28236735583%29.jpeg"
+      },
+      {
+        "caption": "Alpine Skiing",
+        "src": "https://images.unsplash.com/photo-1551524559-8af4e6624178?w=1200&q=85&fit=crop"
+      },
+      {
+        "caption": "Cable Cars",
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Piste_de_ski_descendant_%C3%A0_Courchevel_1850_%28d%C3%A9cembre_2019%29.JPG/1920px-Piste_de_ski_descendant_%C3%A0_Courchevel_1850_%28d%C3%A9cembre_2019%29.JPG"
+      },
+      {
+        "caption": "Mountain Views",
+        "src": "https://images.unsplash.com/photo-1491555103944-7c647fd857e6?w=1400&q=85&fit=crop"
+      },
+      {
+        "caption": "Powder Runs",
+        "src": "https://images.unsplash.com/photo-1520763185298-1b434c919102?w=1200&q=85&fit=crop"
+      },
+      {
+        "caption": "Après-Ski",
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/First_Class_Ski_Resort_Arlberg_%28201246045%29.jpeg/1920px-First_Class_Ski_Resort_Arlberg_%28201246045%29.jpeg"
+      }
+    ],
+    "welcome": {
+      "body": "This March, we’re heading to the foot of <strong>Mont Blanc — the highest peak in Western Europe at 4,808m</strong> — and Chamonix is where the adventure begins. This isn’t a manicured luxury resort — it’s a <strong>real mountain town</strong> with year-round residents, authentic restaurants, and a raw alpine energy that’s existed since the birth of mountaineering in 1786. The skiing is <strong>legendary and diverse</strong>: expert-only Grands Montets, the scenic Brévent-Flégère, and the mythical <strong>Vallée Blanche — a 20km off-piste descent through glacier terrain</strong>. Best of all? <strong>It’s just 1 hour from Geneva Airport</strong> — the shortest transfer of any resort we’re considering — and the most affordable option on the list.",
+      "label": "✦ A Message to the Group",
+      "title": "Beneath the Roof of Europe"
+    }
+  },
+  "name": "Chamonix",
+  "notes": "Most affordable and easiest logistics (1hr from GVA). But ski area is smaller (119km) and split across separate zones requiring driving/bus. Best for adventurous groups who value terrain over luxury. Beginners may find some areas intimidating. Mont Blanc Tunnel day trip to Courmayeur is a unique bonus.",
+  "packing_categories": [
+    {
+      "icon": "⛷",
+      "id": "ski",
+      "items": [
+        "Ski jacket",
+        "Ski pants",
+        "Base layer top",
+        "Base layer bottoms",
+        "Ski socks (x5)",
+        "Ski gloves",
+        "Ski goggles",
+        "Ski helmet",
+        "Neck gaiter",
+        "Hand warmers"
+      ],
+      "title": "Ski Gear"
+    },
+    {
+      "icon": "👕",
+      "id": "cloth",
+      "items": [
+        "Fleece / mid-layer",
+        "Après-ski outfit",
+        "Dinner clothes",
+        "Casual sweaters",
+        "Underwear (x7)",
+        "Warm hat",
+        "Jeans / casual pants",
+        "Hiking boots (optional)"
+      ],
+      "title": "Clothing"
+    },
+    {
+      "icon": "🕶",
+      "id": "access",
+      "items": [
+        "Sunscreen SPF 50+",
+        "Lip balm SPF",
+        "Sunglasses",
+        "Passport",
+        "Travel insurance docs",
+        "EU adapter",
+        "Power bank",
+        "Headphones",
+        "Camera (Mont Blanc views!)"
+      ],
+      "title": "Accessories"
+    },
+    {
+      "icon": "💊",
+      "id": "health",
+      "items": [
+        "Prescription meds",
+        "Ibuprofen / Advil",
+        "Altitude meds (for Aiguille du Midi)",
+        "Blister plasters",
+        "Hand sanitizer",
+        "First aid kit"
+      ],
+      "title": "Health & Safety"
+    },
+    {
+      "icon": "🧒",
+      "id": "kids",
+      "items": [
+        "Children's ski helmet",
+        "Kids ski gloves",
+        "Warm underlayers",
+        "Kids' snow boots",
+        "Snacks for slopes",
+        "Tablet/games",
+        "Swim gear for pool"
+      ],
+      "title": "Kids' Essentials"
+    },
+    {
+      "icon": "📄",
+      "id": "docs",
+      "items": [
+        "Passport (valid 6mo+)",
+        "Ski pass confirmation",
+        "Hotel booking",
+        "Flight e-tickets",
+        "Travel insurance",
+        "€ cash",
+        "Credit card",
+        "Emergency contacts"
+      ],
+      "title": "Documents"
+    }
+  ],
+  "restaurants": [
+    {
+      "address": "Le Hameau Albert 1er, 38 Route du Bouchet, Chamonix",
+      "authentic_experience": "Pierre Maillet's one-star kitchen draws from the family's garden, the forests above Chamonix, and the best Alpine suppliers. The dining room is elegant without stiffness, and the menu balances French technique with mountain rusticity — think venison with juniper, local fish from mountain lakes, and desserts that showcase seasonal fruit. The wine cellar is exceptional.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.hameaualbert.fr/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "Book 2–4 weeks ahead.",
+        "time": ""
+      },
+      "description": "Chef Damien Lavault at Le Hameau Albert 1er. Alpine-French fine dining with seasonal mountain ingredients. Relais & Châteaux dining in a farmhouse setting.",
+      "id": 1,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Albert%201er%20Chamonix",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Albert%201er%20Chamonix",
+      "name": "Albert 1er",
+      "rating": "1 Michelin ⭐",
+      "stars_display": "⭐",
+      "tier": "star1",
+      "trip_impact": "Albert 1er is Chamonix's <strong>special occasion restaurant</strong>. It justifies its star with every course and offers the kind of dining experience that anchors a trip's memories. Reserve well ahead, and consider the tasting menu for the full experience."
+    },
+    {
+      "address": "Hôtel Mont-Blanc, 62 Allée du Majestic, Chamonix",
+      "authentic_experience": "Set inside a converted stable with exposed stone and timber, Le Matafan delivers hearty Savoyard cooking with creative touches. The menu features local cheeses, cured meats from the valley, and dishes like tartiflette elevated with quality ingredients. The atmosphere is rustic and convivial — exactly what you want after a cold day in the mountains.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.hotelmontblancchamonix.com/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "Request window table for Mont Blanc views.",
+        "time": ""
+      },
+      "description": "At Hôtel Mont-Blanc. Panoramic Mont Blanc views through floor-to-ceiling windows. Contemporary French cuisine with mountain influence.",
+      "id": 2,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Le%20Matafan%20Chamonix",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Le%20Matafan%20Chamonix",
+      "name": "Le Matafan",
+      "rating": "GaultMillau",
+      "stars_display": "🏅",
+      "tier": "bib",
+      "trip_impact": "Le Matafan is the <strong>everyday choice</strong>: approachable, delicious, and authentically Savoyard. It's where you go for comfort food done right, without the formality of a starred restaurant."
+    },
+    {
+      "address": "Les Praz de Chamonix",
+      "authentic_experience": "A timber-clad mountain restaurant at the base of the Flégère gondola, La Cabane des Praz has been serving skiers since 1928. The terrace fills on sunny days, and the kitchen turns out classic mountain fare — fondue, raclette, côte de boeuf — alongside more refined dishes. The views of the Mont Blanc massif are unobstructed.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.restaurant-cabane-chamonix.com/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "Great for casual group dinners.",
+        "time": ""
+      },
+      "description": "Charming mountain restaurant near the Flégère cable car. Wood-fired specialties, hearty Savoyard cuisine, and a warm, rustic atmosphere.",
+      "id": 3,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=La%20Cabane%20des%20Praz%20Chamonix",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=La%20Cabane%20des%20Praz%20Chamonix",
+      "name": "La Cabane des Praz",
+      "rating": "Mountain Bistro",
+      "stars_display": "🏔",
+      "tier": "bib",
+      "trip_impact": "La Cabane is the <strong>on-mountain lunch spot</strong>: ski to it, settle in with a carafe of wine, and watch the afternoon light play across the peaks. An essential Chamonix experience."
+    },
+    {
+      "address": "Les Houches slopes, Chamonix Valley",
+      "authentic_experience": "Hidden in a 250-year-old farmhouse above Argentière, Les Vieilles Luges ('The Old Sleds') serves exactly what you'd hope: tartiflette bubbling in copper pans, plates of charcuterie and local cheeses, and homemade tarts. The décor is a museum of vintage ski equipment. Reservations are essential; tables fill weeks ahead.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.vieillesluges.com/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "Lunch only. Ski-in access from Les Houches.",
+        "time": ""
+      },
+      "description": "On the Les Houches slopes. Traditional Savoyard cooking in a rustic mountain setting. Named after the old sleds that decorate the interior. Local favorite.",
+      "id": 4,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Les%20Vieilles%20Luges%20Chamonix",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Les%20Vieilles%20Luges%20Chamonix",
+      "name": "Les Vieilles Luges",
+      "rating": "Mountain Restaurant",
+      "stars_display": "🏔",
+      "tier": "bib",
+      "trip_impact": "This is Chamonix's <strong>unmissable rustic experience</strong> — the place everyone tells you to go, and they're right. Perfect for groups, especially on a snowy evening when the fireplace is roaring."
+    },
+    {
+      "address": "Le Hameau Albert 1er, Chamonix",
+      "authentic_experience": "Part of the Hameau Albert 1er complex, La Maison Carrier is the family's casual bistro, set in a beautifully restored farmhouse. The cooking is Savoyard with attention to detail: pierrade (stone-grilled meats), fondue, and polenta with wild mushrooms. The atmosphere is warmer and more relaxed than the main restaurant.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.hameaualbert.fr/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "Perfect group spot for fondue night.",
+        "time": ""
+      },
+      "description": "Part of Le Hameau Albert 1er. Authentic Savoyard farmhouse serving fondue, raclette, and regional specialties. 300-year-old building with original beams.",
+      "id": 5,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=La%20Maison%20Carrier%20Chamonix",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=La%20Maison%20Carrier%20Chamonix",
+      "name": "La Maison Carrier",
+      "rating": "Traditional Savoyard",
+      "stars_display": "🧀",
+      "tier": "bib",
+      "trip_impact": "La Maison Carrier offers <strong>Albert 1er quality in a casual setting</strong>. It's ideal for families, groups, or nights when you want excellent food without the multi-course commitment."
+    }
+  ],
+  "restaurants_intro": {
+    "body": "Chamonix's restaurant scene reflects its identity as a mountain-sport mecca. You'll find <strong>Michelin-starred restaurants</strong> where alpinists dine before summiting Mont Blanc, and rustic fermes where raclette is served on wood slabs. The French commitment to cuisine doesn't waver at altitude — boulangeries turn out perfect croissants, cheese shops age local Reblochon, and wine lists feature small Savoyard producers. Evening dining here is social and extended, with restaurants that fill late and stay lively.",
+    "title": "Where French Gastronomy Meets the Extreme"
+  },
+  "status": "published",
+  "tagline": "Mont Blanc Adventure 2027",
+  "transportation": {
+    "flights": {
+      "options": [
+        {
+          "aircraft": "A330-300",
+          "airline": "SWISS International Air Lines · Non-Stop",
+          "arrives": "9:15 AM +1",
+          "booking_label": "SWISS International Air Lines · Non-Stop",
+          "booking_url": "https://www.swiss.com/",
+          "departs": "7:25 PM",
+          "destination": "GVA",
+          "duration": "7h 50m",
+          "flight_number": "LX 23",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20GVA%20on%202027-03-14%20through%202027-03-21",
+          "note": "Geneva is only ~1 hour from Chamonix! Shortest transfer of any resort.",
+          "origin": "JFK",
+          "terminal": "T1",
+          "theme": "dark"
+        },
+        {
+          "aircraft": "B767-300",
+          "airline": "United Airlines · Non-Stop",
+          "arrives": "6:25 AM +1",
+          "departs": "5:35 PM*",
+          "destination": "GVA",
+          "duration": "7h 50m",
+          "flight_number": "UA 956",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20EWR%20to%20GVA%20on%202027-03-14%20through%202027-03-21",
+          "note": "*Departs slightly before 6:30 PM. You’ll be in Chamonix by 8 AM!",
+          "origin": "EWR",
+          "terminal": "T-C",
+          "theme": "blue"
+        }
+      ]
+    }
+  },
+  "updated_at": "2026-03-26T00:00:00Z"
+}
