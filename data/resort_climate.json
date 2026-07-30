@@ -1,7 +1,7 @@
 {
   "_source": "datalakemeridian reference/travel/fact_snow_depth_march_historical (Delta, ERA5-Land), March daily 1950-2026",
-  "_coverage": "1950-2026, March daily, 21483 rows",
-  "_generated": "2026-07-23",
+  "_coverage": "1950-2026, March daily; 9 resorts from the Delta SSOT (21483 rows), 6 added 2026-07-29 computed directly from ERA5-Land",
+  "_generated": "2026-07-29",
   "_good_base_threshold_cm": 120,
   "resorts": {
     "altabadia-2026": {
@@ -27,7 +27,10 @@
         "vertical_drop_m": 1454,
         "source": "skiresort.info",
         "source_url": "https://www.skiresort.info/ski-resort/alta-badia/",
-        "note": "Alta Badia (Dolomiti Superski)"
+        "note": "Alta Badia (Dolomiti Superski)",
+        "slopes_km": 130.0,
+        "lifts": 53,
+        "verified": "2026-07-29"
       },
       "village_elevation_m": 1529
     },
@@ -54,9 +57,25 @@
         "vertical_drop_m": 1495,
         "source": "skiresort.info",
         "source_url": "https://www.skiresort.info/ski-resort/brevent-flegere-chamonix/",
-        "note": "Brévent-Flégère (Chamonix) — lift-served sector; Aiguille du Midi cable-car reaches 3,842m for off-piste"
+        "note": "Brévent-Flégère (Chamonix) — lift-served sector; Aiguille du Midi cable-car reaches 3,842m for off-piste",
+        "slopes_km": 56.0,
+        "lifts": 17,
+        "verified": "2026-07-29",
+        "sector_note": "Brévent/Flégère only — one of five Chamonix-valley sectors on skiresort.info."
       },
-      "village_elevation_m": 1041
+      "village_elevation_m": 1041,
+      "access": {
+        "label": "Aiguille du Midi cable car",
+        "base_elevation_m": 1035,
+        "summit_elevation_m": 3842,
+        "vertical_drop_m": 2807,
+        "lifts": 5,
+        "groomed_piste_km": null,
+        "ski_routes_km": 24.0,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/aiguille-du-midi-chamonix/",
+        "note": "Cable-car/glacier access (Vallée Blanche). No groomed piste — 24 km of ski routes only. Not comparable with lift-served piste figures."
+      }
     },
     "courchevel-2027": {
       "name": "Courchevel",
@@ -81,7 +100,10 @@
         "vertical_drop_m": 2130,
         "source": "skiresort.info",
         "source_url": "https://www.skiresort.info/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/",
-        "note": "Les 3 Vallées"
+        "note": "Les 3 Vallées",
+        "slopes_km": 600.0,
+        "lifts": 159,
+        "verified": "2026-07-29"
       },
       "village_elevation_m": 1742
     },
@@ -108,7 +130,10 @@
         "vertical_drop_m": 1200,
         "source": "skiresort.info",
         "source_url": "https://www.skiresort.info/ski-resort/kitzski-kitzbuehel-kirchberg/",
-        "note": "KitzSki – Kitzbühel/Kirchberg"
+        "note": "KitzSki – Kitzbühel/Kirchberg",
+        "slopes_km": 188.0,
+        "lifts": 58,
+        "verified": "2026-07-29"
       },
       "village_elevation_m": 758
     },
@@ -134,8 +159,12 @@
         "summit_elevation_m": 2811,
         "vertical_drop_m": 1507,
         "source": "skiresort.info",
-        "source_url": "https://www.skiresort.info/ski-resort/ski-arlberg-st-anton-st-christoph-stuben-lech-zuers-warth-schroecken/",
-        "note": "Ski Arlberg (linked area)"
+        "source_url": "https://www.skiresort.info/ski-resort/st-anton-st-christoph-stuben-lech-zuers-warth-schroecken-ski-arlberg/",
+        "note": "Ski Arlberg (linked area)",
+        "slopes_km": 300.0,
+        "lifts": 85,
+        "verified": "2026-07-29",
+        "sector_note": "Ski Arlberg linked area, shared with St. Anton."
       },
       "village_elevation_m": 1440
     },
@@ -161,8 +190,12 @@
         "summit_elevation_m": 2811,
         "vertical_drop_m": 1507,
         "source": "skiresort.info",
-        "source_url": "https://www.skiresort.info/ski-resort/ski-arlberg-st-anton-st-christoph-stuben-lech-zuers-warth-schroecken/",
-        "note": "Ski Arlberg (linked area)"
+        "source_url": "https://www.skiresort.info/ski-resort/st-anton-st-christoph-stuben-lech-zuers-warth-schroecken-ski-arlberg/",
+        "note": "Ski Arlberg (linked area)",
+        "slopes_km": 300.0,
+        "lifts": 85,
+        "verified": "2026-07-29",
+        "sector_note": "Ski Arlberg linked area, shared with Lech/Zürs."
       },
       "village_elevation_m": 1291
     },
@@ -189,7 +222,10 @@
         "vertical_drop_m": 1906,
         "source": "skiresort.info",
         "source_url": "https://www.skiresort.info/ski-resort/tignes-val-disere/",
-        "note": "Tignes/Val d'Isère (Espace Killy)"
+        "note": "Tignes/Val d'Isère (Espace Killy)",
+        "slopes_km": 300.0,
+        "lifts": 80,
+        "verified": "2026-07-29"
       },
       "village_elevation_m": 1834
     },
@@ -216,7 +252,10 @@
         "vertical_drop_m": 1980,
         "source": "skiresort.info",
         "source_url": "https://www.skiresort.info/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/",
-        "note": "4 Vallées"
+        "note": "4 Vallées",
+        "slopes_km": 412.0,
+        "lifts": 68,
+        "verified": "2026-07-29"
       },
       "village_elevation_m": 1496
     },
@@ -243,12 +282,216 @@
         "vertical_drop_m": 2337,
         "source": "skiresort.info",
         "source_url": "https://www.skiresort.info/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/",
-        "note": "Zermatt/Cervinia – Matterhorn"
+        "note": "Zermatt/Cervinia – Matterhorn",
+        "slopes_km": 322.0,
+        "lifts": 51,
+        "verified": "2026-07-29"
       },
       "village_elevation_m": 1613
+    },
+    "megeve-2027": {
+      "name": "Megève",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 169.2,
+        "median_depth_cm": 161.1,
+        "min_year_depth_cm": 61.8,
+        "max_year_depth_cm": 282.9,
+        "strong_base_pct": 87,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 1.9,
+        "avg_high_c": 7.2,
+        "avg_low_c": -3.2
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 169.3,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 850,
+        "summit_elevation_m": 2353,
+        "vertical_drop_m": 1503,
+        "slopes_km": 185.0,
+        "lifts": 60,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/megeve-saint-gervais/",
+        "verified": "2026-07-29",
+        "note": "Megève/Saint-Gervais — the Évasion Mont-Blanc core.",
+        "sector_note": "Les Portes du Mont-Blanc (Combloux/Megève le Jaillet) is a separate adjacent entry."
+      },
+      "village_elevation_m": 1097
+    },
+    "gstaad-2027": {
+      "name": "Gstaad",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 163.4,
+        "median_depth_cm": 159.2,
+        "min_year_depth_cm": 72.4,
+        "max_year_depth_cm": 270.1,
+        "strong_base_pct": 84,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.0,
+        "avg_high_c": 7.0,
+        "avg_low_c": -3.1
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 163.1,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 992,
+        "summit_elevation_m": 2151,
+        "vertical_drop_m": 1159,
+        "slopes_km": 58.0,
+        "lifts": 9,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/eggli-la-videmanette-gstaad-saanen-rougemont/",
+        "verified": "2026-07-29",
+        "note": "Eggli/La Videmanette — Gstaad/Saanen/Rougemont.",
+        "sector_note": "ONE OF FOUR Gstaad sectors published separately (Eggli/La Videmanette, Wasserngrat, Wispile, Heiti). skiresort.info publishes no combined Gstaad Mountain Rides total, so this understates the destination."
+      },
+      "village_elevation_m": 1058
+    },
+    "stmoritz-2027": {
+      "name": "St. Moritz",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 155.6,
+        "median_depth_cm": 153.1,
+        "min_year_depth_cm": 91.2,
+        "max_year_depth_cm": 262.8,
+        "strong_base_pct": 84,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 1.7,
+        "avg_high_c": 1.3,
+        "avg_low_c": -7.6
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 155.2,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1772,
+        "summit_elevation_m": 3057,
+        "vertical_drop_m": 1285,
+        "slopes_km": 155.0,
+        "lifts": 23,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/st-moritz-corviglia/",
+        "verified": "2026-07-29",
+        "note": "St. Moritz — Corviglia.",
+        "sector_note": "Corvatsch/Furtschellas (to 3,303 m) and Diavolezza/Lagalb are separate entries."
+      },
+      "village_elevation_m": 1851
+    },
+    "cortina-2027": {
+      "name": "Cortina d'Ampezzo",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 114.7,
+        "median_depth_cm": 112.4,
+        "min_year_depth_cm": 35.3,
+        "max_year_depth_cm": 264.9,
+        "strong_base_pct": 45,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.0,
+        "avg_high_c": 5.7,
+        "avg_low_c": -2.6
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 114.5,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1217,
+        "summit_elevation_m": 2828,
+        "vertical_drop_m": 1611,
+        "slopes_km": 120.0,
+        "lifts": 25,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/cortina-dampezzo/",
+        "verified": "2026-07-29",
+        "note": "Cortina d'Ampezzo (Dolomiti Superski)."
+      },
+      "village_elevation_m": 1228
+    },
+    "courmayeur-2027": {
+      "name": "Courmayeur",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 202.0,
+        "median_depth_cm": 199.0,
+        "min_year_depth_cm": 123.5,
+        "max_year_depth_cm": 303.8,
+        "strong_base_pct": 100,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.4,
+        "avg_high_c": 6.4,
+        "avg_low_c": -2.7
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 201.8,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1205,
+        "summit_elevation_m": 2755,
+        "vertical_drop_m": 1550,
+        "slopes_km": 41.5,
+        "lifts": 18,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/courmayeur-checrouit-val-veny/",
+        "verified": "2026-07-29",
+        "note": "Courmayeur — Chécrouit/Val Veny."
+      },
+      "village_elevation_m": 1184,
+      "access": {
+        "label": "Skyway Monte Bianco cable car",
+        "base_elevation_m": 1370,
+        "summit_elevation_m": 3466,
+        "vertical_drop_m": 2096,
+        "lifts": 2,
+        "groomed_piste_km": null,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/monte-bianco-courmayeur/",
+        "note": "Cable-car access to Punta Helbronner. No groomed piste. Not comparable with lift-served piste figures."
+      }
+    },
+    "davos-2027": {
+      "name": "Davos",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 147.2,
+        "median_depth_cm": 149.4,
+        "min_year_depth_cm": 91.8,
+        "max_year_depth_cm": 214.9,
+        "strong_base_pct": 81,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.0,
+        "avg_high_c": 3.6,
+        "avg_low_c": -6.0
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 146.7,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 810,
+        "summit_elevation_m": 2844,
+        "vertical_drop_m": 2034,
+        "slopes_km": 95.5,
+        "lifts": 18,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/parsenn-davos-klosters/",
+        "verified": "2026-07-29",
+        "note": "Parsenn (Davos Klosters).",
+        "sector_note": "PARSENN ONLY — largest of six Davos Klosters mountains. The 'davos-klosters' URL returns identical Parsenn figures; no combined-area total is published."
+      },
+      "village_elevation_m": 1569
     }
   },
-  "_piste_note": "Lift-served base/summit/vertical from skiresort.info, verified 2026-07-23. St. Anton and Lech share the linked Ski Arlberg figures. Chamonix is the Brévent-Flégère lift-served sector; the Aiguille du Midi cable car accesses ~3,842m for off-piste/glacier, which is a different measure.",
-  "_enrichment_note": "Snowfall and temperature (trip window, 2005-2024) and village_elevation_m are from the Open-Meteo archive; snow-depth stats and strong_base_pct are from the 77-year Delta table. village_elevation_m is the weather-point elevation, distinct from piste.base_elevation_m (lift base from skiresort.info).",
-  "_note": "Snow depth is ERA5-Land reanalysis (valley point), directional not piste depth per the table's own reliability_note. 'strong_base_pct' = share of years whose mean mid-March depth reached >=120cm - the natural break between the high resorts and the Kitzbuhel/Alta Badia band."
+  "_piste_note": "Lift-served base/summit/vertical/slopes-km/lift-count from skiresort.info, all 15 re-verified 2026-07-29. vertical_drop_m == summit - base for every entry (asserted). Where a destination is published as multiple sectors, piste.sector_note names what the figure covers and what it omits. 'access' blocks describe cable-car/glacier access (Chamonix Aiguille du Midi, Courmayeur Skyway) which carry NO groomed piste and must never be compared against piste figures.",
+  "_enrichment_note": "Snow-depth stats for the original 9 come from the 77-year Delta table. The 6 added 2026-07-29 were computed directly from Open-Meteo ERA5-Land (daily snow_depth_mean, March 4-31, per-year mean, 1950-2026) because no Delta write path was used. That pipeline was validated against two committed resorts before use: Kitzbuhel reproduced to 115.7 cm avg / 47% strong base (committed 115.7 / 47) and Alta Badia to 104.2/104.7/42.4/220.1/34 (committed 104.1/104.6/42.5/220.0/34) - all within 0.1-0.2 cm. Snowfall and temperature are from the default ERA5 model (era5_land returns null snowfall), March 4-31, 2005-2024. village_elevation_m is the weather-point DEM elevation, distinct from piste.base_elevation_m.",
+  "_note": "Snow depth is ERA5-Land reanalysis (valley point), directional not piste depth per the table's own reliability_note. 'strong_base_pct' = share of years whose mean mid-March depth reached >=120cm - the natural break between the high resorts and the Kitzbuhel/Alta Badia band. The >=120 cm threshold was re-tested after adding 6 resorts: across all 15 the largest gap in the ranking remains exactly there - 34 points between Davos (81%) and Kitzbuhel (47%) - so the break still holds. Resorts marked comparison_only appear in Compare Resorts but are not bookable trips."
 }
