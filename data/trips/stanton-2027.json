@@ -1,0 +1,553 @@
+{
+  "apres_ski": [
+    {
+      "booking_label": "Website",
+      "booking_url": "https://www.mooserwirt.at/",
+      "hours": "From ~2:30pm, peaks late afternoon",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Mooserwirt%20St.%20Anton",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Mooserwirt%20St.%20Anton",
+      "name": "Mooserwirt",
+      "type": "Bar",
+      "vibe": "One of the wildest slopeside party bars in the Alps — legendary, loud, and famously chaotic on the ski-down."
+    },
+    {
+      "booking_label": "Website",
+      "booking_url": "https://www.krazykanguruh.com/en/",
+      "hours": "Early-mid afternoon",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Krazy%20Kanguruh%20St.%20Anton",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Krazy%20Kanguruh%20St.%20Anton",
+      "name": "Krazy Kanguruh",
+      "type": "Bar",
+      "vibe": "St. Anton's original après-ski bar — a historic institution, still a mandatory stop."
+    },
+    {
+      "hours": "Evening into night",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Piccadilly%20St.%20Anton",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Piccadilly%20St.%20Anton",
+      "name": "Piccadilly",
+      "type": "Bar/Club",
+      "vibe": "Where the night continues after Mooserwirt closes — dancing well past dinner."
+    }
+  ],
+  "booking_reminder": {
+    "icon": "⚠",
+    "text": "Hospiz Alm in St. Christoph has one of Europe’s best wine cellars — book ahead. MooserWirt needs no reservation — just courage. Tannenhof has only 7 suites."
+  },
+  "conditions_intro": {
+    "body": "St. Anton's ski area is the proving ground for serious skiers: steep slopes, reliable snowfall, and off-piste terrain that rewards expertise and punishes overconfidence. The <strong>Ski Arlberg</strong> pass connects to Lech, Zürs, and beyond — 305 km of varied terrain. March brings spring conditions, longer days, and the chance to catch late-season powder on north-facing aspects. The vibe is energetic: St. Anton skiers push hard, then celebrate accordingly.",
+    "title": "Legendary Terrain, Legendary Snow"
+  },
+  "countdown": {
+    "label": "Departure Countdown",
+    "subtitle": "Sun, March 14, 2027 · JFK → Zurich or Innsbruck",
+    "target_datetime": "2027-03-14T17:00:00"
+  },
+  "country": "Austria",
+  "created_at": "2026-03-26T00:00:00Z",
+  "created_by": "Trip Organizer",
+  "dates_end": "2027-03-21",
+  "dates_start": "2027-03-14",
+  "flights": {
+    "options": [
+      {
+        "aircraft": "A340-300",
+        "airline": "SWISS International Air Lines · Non-Stop to Zurich",
+        "arrives": "7:20 AM +1",
+        "booking_label": "SWISS International Air Lines · Non-Stop to Zurich",
+        "booking_url": "https://www.swiss.com/",
+        "departs": "5:30 PM",
+        "destination": "ZRH",
+        "duration": "7h 50m",
+        "flight_number": "LX 17",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20ZRH%20on%202027-03-14%20through%202027-03-21",
+        "note": "Zurich is ~3hrs drive to St. Anton. Train option available (scenic Arlberg railway).",
+        "origin": "JFK",
+        "terminal": "T1",
+        "theme": "dark"
+      },
+      {
+        "aircraft": "B777-200",
+        "airline": "Austrian via Vienna · One Stop to Innsbruck",
+        "arrives": "11:40 AM +1",
+        "booking_label": "Austrian via Vienna · One Stop to Innsbruck",
+        "booking_url": "https://www.austrian.com/",
+        "departs": "6:15 PM",
+        "destination": "INN",
+        "duration": "~12h total",
+        "flight_number": "OS 88 + OS 907",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20INN%20on%202027-03-14%20through%202027-03-21",
+        "note": "Via Vienna. Innsbruck is only 1.5hrs from St. Anton. More convenient but longer travel day.",
+        "origin": "JFK",
+        "terminal": "T1",
+        "theme": "blue"
+      }
+    ]
+  },
+  "hero": {
+    "badge": "⛷ Arlberg Ski Trip 2027",
+    "photo": "https://images.unsplash.com/photo-1551524559-8af4e6624178?w=1400&q=85&fit=crop",
+    "stats": [
+      {
+        "label": "Guests",
+        "value": "20–30"
+      },
+      {
+        "label": "Pistes",
+        "value": "305km"
+      },
+      {
+        "label": "Restaurants",
+        "value": "5"
+      },
+      {
+        "label": "Hotels",
+        "value": "3"
+      },
+      {
+        "label": "INN Transfer",
+        "value": "∼1.5 hrs"
+      }
+    ],
+    "subtitle": "March 14, 2027 · JFK → Zurich/Innsbruck · Ski Arlberg",
+    "title_line1": "St. Anton,",
+    "title_line2": "Austria"
+  },
+  "hotels": [
+    {
+      "authentic_experience": "The Raffl family has operated this hotel since the early days of St. Anton skiing, and their Raffl Stube restaurant holds a Gault Millau toque. The property blends traditional Tyrolean style with modern wellness facilities, including a pool and spa complex. Location is central, steps from the Galzigbahn gondola.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.raffl.com/",
+      "description": "The only 5-star in St. Anton’s center. 39 rooms with fireplaces and modern Austrian design. Raffl Stube restaurant (15 GaultMillau points), indoor pool, spa, and access to Hell’s Club nightclub at sister property.",
+      "highlights": "39 rooms · 15 GaultMillau pts · Indoor pool · Nightclub access",
+      "id": "antoner-hof",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Raffl%E2%80%99s%20St.%20Antoner%20Hof%20St.%20Anton",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Raffl%E2%80%99s%20St.%20Antoner%20Hof%20St.%20Anton",
+      "name": "Raffl’s St. Antoner Hof",
+      "price": "$500–$900",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★★",
+      "tags": [
+        {
+          "label": "Central Village",
+          "type": "gold"
+        },
+        {
+          "label": "Indoor Pool",
+          "type": ""
+        },
+        {
+          "label": "GaultMillau 15pts",
+          "type": "gold"
+        },
+        {
+          "label": "Nightclub",
+          "type": ""
+        }
+      ],
+      "trip_impact": "St. Antoner Hof is <strong>the traditional choice</strong>: genuine Austrian hospitality from a family that helped build the resort. The Raffl Stube makes evening logistics easy, and the central position keeps everything accessible."
+    },
+    {
+      "authentic_experience": "A contemporary boutique hotel built with clean lines and natural materials. Das Mooser emphasizes design without pretension — think concrete, timber, and oversized windows facing the slopes. The spa is serene, and the restaurant has earned its own reputation. Ski storage and boot heating are thoughtfully designed.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.mooserhotel.at/en/",
+      "description": "Stunning contemporary hotel built into the rock at the foot of the mountain. Outdoor heated infinity pool carved into the gorge with dreamy views. Fully soundproofed. Spa with 4 different saunas.",
+      "highlights": "Ski-in/ski-out · Rock-carved infinity pool · 4 saunas · Contemporary design",
+      "id": "mooser-hotel",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Das%20Mooser%20Hotel%20St.%20Anton",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Das%20Mooser%20Hotel%20St.%20Anton",
+      "name": "Das Mooser Hotel",
+      "price": "$400–$700",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★½",
+      "tags": [
+        {
+          "label": "Ski-in/Ski-out",
+          "type": "gold"
+        },
+        {
+          "label": "Infinity Pool",
+          "type": ""
+        },
+        {
+          "label": "Built into Rock",
+          "type": "gold"
+        },
+        {
+          "label": "Contemporary",
+          "type": ""
+        }
+      ],
+      "trip_impact": "Das Mooser is <strong>St. Anton's modern face</strong>: for travelers who want contemporary comforts and aesthetics. It's slightly removed from the village center, offering a quieter retreat while remaining walkable."
+    },
+    {
+      "authentic_experience": "A member of the Relais & Châteaux collection, Tannenhof brings refined luxury to St. Anton's otherwise casual scene. The restaurant holds a Michelin star, the spa is extensive, and the interiors balance Alpine tradition with contemporary elegance. The location is a short walk from the lifts.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.hoteltannenhof.net/en/",
+      "description": "The most exclusive address in St. Anton. Only 7 suites with flawless service and panoramic valley views. Exquisite spa and fine dining. Pure discretion and indulgence.",
+      "highlights": "7 suites only · Relais & Châteaux · Panoramic views · Exquisite spa",
+      "id": "tannenhof",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Hotel%20Tannenhof%20St.%20Anton",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Hotel%20Tannenhof%20St.%20Anton",
+      "name": "Hotel Tannenhof",
+      "price": "$600–$1,000",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★★",
+      "tags": [
+        {
+          "label": "Relais & Châteaux",
+          "type": "gold"
+        },
+        {
+          "label": "Only 7 Suites",
+          "type": ""
+        },
+        {
+          "label": "Panoramic Views",
+          "type": "gold"
+        },
+        {
+          "label": "Intimate",
+          "type": ""
+        }
+      ],
+      "trip_impact": "Tannenhof is <strong>the upscale option</strong>: for travelers who want St. Anton's terrain with five-star service. The star restaurant means you can dine exceptionally without leaving the property."
+    }
+  ],
+  "hotels_intro": {
+    "body": "St. Anton is where Alpine skiing was born — literally. The first organized ski school opened here in 1901, and the resort has been drawing adventurous skiers ever since. The hotels reflect this heritage: family-run properties with generations of hospitality experience, contemporary boutiques that understand what après-ski demands, and a few upscale retreats for travelers who want to recover in style. <strong>The village pulses with energy</strong> in a way that quieter resorts can't match. <strong>One thing to watch for when booking:</strong> Golm and Ischgl are both separate ski areas, not connected to the Arlberg lift network St. Anton sits on — double-check any hotel is actually inside the Arlberg circuit (St. Anton, St. Christoph, Stuben, Lech, Zürs) before locking it in.",
+    "title": "The Soul of the Arlberg"
+  },
+  "id": "stanton-2027",
+  "intro": {
+    "cinematic": {
+      "photo": "https://images.unsplash.com/photo-1551524559-8af4e6624178?w=1400&q=85&fit=crop",
+      "subtitle": "March 14–21, 2027 · A Group Adventure 20–30 Strong",
+      "title": "Welcome to <em style='color:#C9A84C;font-style:italic'>St. Anton</em>,<br/>Austria."
+    },
+    "highlights": [
+      {
+        "icon": "🏆",
+        "text": "First ski club in the Alps (1901). Home of the Arlberg technique that revolutionized the sport.",
+        "title": "Birthplace of Skiing"
+      },
+      {
+        "icon": "⛷",
+        "text": "Austria’s largest linked ski area — connected to Lech, Zürs, Stuben, and Warth.",
+        "title": "305km Ski Arlberg"
+      },
+      {
+        "icon": "🍺",
+        "text": "MooserWirt, Krazy Kanguruh, TAPS — the party starts on the slopes and never stops.",
+        "title": "Legendary Après-Ski"
+      },
+      {
+        "icon": "🚂",
+        "text": "Direct trains from Innsbruck and Zurich — no car or shuttle needed.",
+        "title": "Train Station in Resort"
+      },
+      {
+        "icon": "💰",
+        "text": "Euro pricing makes this significantly cheaper than Swiss franc destinations.",
+        "title": "Best Value"
+      },
+      {
+        "icon": "🎿",
+        "text": "Famous for off-piste, freeride, and challenging runs that draw serious skiers.",
+        "title": "Expert Terrain"
+      }
+    ],
+    "photos": [
+      {
+        "caption": "Arlberg Skiing",
+        "src": "https://images.unsplash.com/photo-1551524559-8af4e6624178?w=1200&q=85&fit=crop"
+      },
+      {
+        "caption": "Powder Runs",
+        "src": "https://images.unsplash.com/photo-1520763185298-1b434c919102?w=1200&q=85&fit=crop"
+      },
+      {
+        "caption": "Tyrolean Alps",
+        "src": "https://images.unsplash.com/photo-1491555103944-7c647fd857e6?w=1400&q=85&fit=crop"
+      },
+      {
+        "caption": "Cable Cars",
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Piste_de_ski_descendant_%C3%A0_Courchevel_1850_%28d%C3%A9cembre_2019%29.JPG/1920px-Piste_de_ski_descendant_%C3%A0_Courchevel_1850_%28d%C3%A9cembre_2019%29.JPG"
+      },
+      {
+        "caption": "Alpine Views",
+        "src": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&q=85&fit=crop"
+      },
+      {
+        "caption": "Après-Ski",
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/First_Class_Ski_Resort_Arlberg_%28201246045%29.jpeg/1920px-First_Class_Ski_Resort_Arlberg_%28201246045%29.jpeg"
+      }
+    ],
+    "welcome": {
+      "body": "This March, we’re heading to where alpine skiing was born — and <strong>St. Anton still does it better than anywhere</strong>. The Arlberg region offers <strong>305km of linked pistes</strong> with some of the most challenging terrain in the Alps, plus legendary off-piste that draws experts from around the world. But St. Anton isn’t just about the skiing — it’s about the <strong>culture</strong>. This is the après-ski capital of the world, where the party starts at 3 PM in ski boots and doesn’t stop until dawn. Austrian hospitality, hearty Tyrolean food, and a village that buzzes with energy. And the best part? <strong>It’s significantly more affordable than the Swiss and French options</strong> — with the Euro working in our favor. Get ready.",
+      "label": "✦ A Message to the Group",
+      "title": "Where It All Began"
+    }
+  },
+  "name": "St. Anton",
+  "notes": "Best value option. EUR pricing is a major advantage. Flight logistics differ — fly to Zurich or via Vienna to Innsbruck instead of Geneva. Train station in resort is a huge plus. Après-ski scene may not suit everyone — it’s intense. Linked to Lech via Ski Arlberg pass.",
+  "packing_categories": [
+    {
+      "icon": "⛷",
+      "id": "ski",
+      "items": [
+        "Ski jacket",
+        "Ski pants",
+        "Base layer top",
+        "Base layer bottoms",
+        "Ski socks (x5)",
+        "Ski gloves",
+        "Ski goggles",
+        "Ski helmet",
+        "Neck gaiter",
+        "Hand warmers"
+      ],
+      "title": "Ski Gear"
+    },
+    {
+      "icon": "👕",
+      "id": "cloth",
+      "items": [
+        "Fleece / mid-layer",
+        "Après-ski outfit (you’ll need it!)",
+        "Dinner clothes",
+        "Casual sweaters",
+        "Underwear (x7)",
+        "Warm hat",
+        "Jeans / casual pants",
+        "Dancing shoes (seriously)"
+      ],
+      "title": "Clothing"
+    },
+    {
+      "icon": "🕶",
+      "id": "access",
+      "items": [
+        "Sunscreen SPF 50+",
+        "Lip balm SPF",
+        "Sunglasses",
+        "Passport",
+        "Travel insurance docs",
+        "EU adapter",
+        "Power bank",
+        "Headphones"
+      ],
+      "title": "Accessories"
+    },
+    {
+      "icon": "💊",
+      "id": "health",
+      "items": [
+        "Prescription meds",
+        "Ibuprofen / Advil",
+        "Altitude meds",
+        "Blister plasters",
+        "Hand sanitizer",
+        "First aid kit",
+        "Hangover supplies"
+      ],
+      "title": "Health & Safety"
+    },
+    {
+      "icon": "🧒",
+      "id": "kids",
+      "items": [
+        "Children's ski helmet",
+        "Kids ski gloves",
+        "Warm underlayers",
+        "Kids' snow boots",
+        "Snacks for slopes",
+        "Tablet/games",
+        "Swim gear for pool"
+      ],
+      "title": "Kids' Essentials"
+    },
+    {
+      "icon": "📄",
+      "id": "docs",
+      "items": [
+        "Passport (valid 6mo+)",
+        "Ski pass confirmation",
+        "Hotel booking",
+        "Flight e-tickets",
+        "Travel insurance",
+        "€ cash",
+        "Credit card",
+        "Train tickets (if applicable)",
+        "Emergency contacts"
+      ],
+      "title": "Documents"
+    }
+  ],
+  "restaurants": [
+    {
+      "address": "Arlberg Hospiz Hotel, St. Christoph am Arlberg",
+      "authentic_experience": "At 2,000 meters above St. Christoph, the Hospiz Alm sits beside the legendary Hospiz Hotel. The wine cellar — built into the mountain and stocked with over 30,000 bottles — is accessed via a slide, and the dining ranges from casual terrace fare to the formal Stube. The history here dates to 1386; the hospitality feels no less timeless.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.arlberghospiz-alm.at/en/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "Book well ahead. Famous wine cellar.",
+        "time": ""
+      },
+      "description": "At the Arlberg Hospiz Hotel in nearby St. Christoph. One of Europe’s finest wine cellars. Legendary alpine gourmet cuisine. The must-visit restaurant of the Arlberg.",
+      "id": 1,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Hospiz%20Alm%20%28Arlberg%20Hospiz%29%20St.%20Anton",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Hospiz%20Alm%20%28Arlberg%20Hospiz%29%20St.%20Anton",
+      "name": "Hospiz Alm (Arlberg Hospiz)",
+      "rating": "Legendary Alpine",
+      "stars_display": "🏅",
+      "tier": "bib",
+      "trip_impact": "Hospiz Alm is <strong>the iconic Arlberg experience</strong>: essential for lunch, worth the journey for dinner. The wine cellar alone justifies a visit, and the setting captures what makes the Arlberg legendary."
+    },
+    {
+      "address": "Raffl’s St. Antoner Hof, St. Anton am Arlberg",
+      "authentic_experience": "The in-house restaurant at St. Antoner Hof has held Gault Millau recognition for decades. The cooking is elevated Austrian: venison with chanterelles, käsespätzle with local Alpine cheese, and desserts that honor tradition while showing technique. The room is warm and traditional.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.raffl.com/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "",
+        "time": ""
+      },
+      "description": "At Raffl’s St. Antoner Hof. Austrian and international gourmet cuisine, 15 GaultMillau points. Half-board includes varied breakfast, afternoon snack, and multi-course dinner.",
+      "id": 2,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Raffl%20Stube%20St.%20Anton",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Raffl%20Stube%20St.%20Anton",
+      "name": "Raffl Stube",
+      "rating": "GaultMillau 15pts",
+      "stars_display": "🏅",
+      "tier": "bib",
+      "trip_impact": "Raffl Stube is <strong>the hotel restaurant that overdelivers</strong>: serious cooking in a convenient location. For guests at St. Antoner Hof, it's an obvious choice; for others, it's worth a special trip."
+    },
+    {
+      "address": "Galzig, St. Anton am Arlberg",
+      "authentic_experience": "Perched at the top of the Galzigbahn, Verwallstube offers on-mountain dining with panoramic views across the Arlberg. The kitchen focuses on regional specialties — rösti, beef tartare, hearty soups — executed with care. The terrace fills on sunny days.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.verwallstube.at/en/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "Lunch only. Popular — arrive early.",
+        "time": ""
+      },
+      "description": "Renowned mountain restaurant at the Galzig mid-station. Traditional Tyrolean cuisine with panoramic views. A St. Anton institution for on-mountain dining.",
+      "id": 3,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Verwallstube%20St.%20Anton",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Verwallstube%20St.%20Anton",
+      "name": "Verwallstube",
+      "rating": "Mountain Restaurant",
+      "stars_display": "🏔",
+      "tier": "bib",
+      "trip_impact": "Verwallstube is <strong>the scenic lunch stop</strong>: accessible, reliable, and perfectly positioned for midday fueling. The views justify lingering over coffee."
+    },
+    {
+      "address": "Das Mooser Hotel, St. Anton am Arlberg",
+      "authentic_experience": "The restaurant at Das Mooser Hotel has developed its own following, serving contemporary Austrian cuisine in the hotel's minimalist dining room. The menu emphasizes local ingredients prepared with precision, and the wine list focuses on Austrian producers.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.mooserhotel.at/en/restaurant/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "",
+        "time": ""
+      },
+      "description": "Top-floor restaurant with massive windows and reclaimed wood interiors. Contemporary alpine cuisine with views from 2,000m. Artistic and modern.",
+      "id": 4,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Mooser%20Hotel%20Restaurant%20St.%20Anton",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Mooser%20Hotel%20Restaurant%20St.%20Anton",
+      "name": "Mooser Hotel Restaurant",
+      "rating": "Contemporary Alpine",
+      "stars_display": "🏅",
+      "tier": "bib",
+      "trip_impact": "A <strong>hidden gem</strong> for travelers not staying at the hotel. The cooking is sophisticated without formality, making it ideal for a dinner that prioritizes food over scene."
+    },
+    {
+      "address": "Slopes above St. Anton",
+      "authentic_experience": "MooserWirt is the après-ski institution that defines St. Anton's legendary party culture. From 3 PM, the terrace fills with skiers in boots, the DJs start, and the energy builds toward something between celebration and chaos. The drinks are strong, the music is loud, and the experience is unforgettable.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.mooserwirt.at/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "No reservation needed. Just show up in ski boots.",
+        "time": ""
+      },
+      "description": "The most famous après-ski bar in the world. Party starts at 3 PM in ski boots on the terrace. Live DJs, dancing on tables, pure chaos. An essential St. Anton experience.",
+      "id": 5,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=MooserWirt%20%28Apr%C3%A8s-Ski%29%20St.%20Anton",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=MooserWirt%20%28Apr%C3%A8s-Ski%29%20St.%20Anton",
+      "name": "MooserWirt (Après-Ski)",
+      "rating": "Legendary Bar",
+      "stars_display": "🍺",
+      "tier": "bib",
+      "trip_impact": "MooserWirt is <strong>non-negotiable St. Anton</strong>: at least once, you'll find yourself dancing in ski boots as the sun sets. Not for quiet travelers, but essential for understanding what makes this resort tick."
+    }
+  ],
+  "restaurants_intro": {
+    "body": "St. Anton's restaurant scene delivers across the spectrum: from legendary on-mountain huts where schnapps flows freely, to hotel restaurants that hold Gault Millau toques. The Austrian commitment to hospitality means service is warm and efficient, and the kitchens understand that skiers arrive hungry. Local specialties — venison, dumplings, Tyrolean bacon, and endless variations on cheese — dominate menus, but contemporary influences have pushed standards higher than the classic resort-town formula.",
+    "title": "Where Mountain Food Gets Serious"
+  },
+  "status": "published",
+  "tagline": "Birthplace of Alpine Skiing 2027",
+  "transportation": {
+    "flights": {
+      "options": [
+        {
+          "aircraft": "A340-300",
+          "airline": "SWISS International Air Lines · Non-Stop to Zurich",
+          "arrives": "7:20 AM +1",
+          "booking_label": "SWISS International Air Lines · Non-Stop to Zurich",
+          "booking_url": "https://www.swiss.com/",
+          "departs": "5:30 PM",
+          "destination": "ZRH",
+          "duration": "7h 50m",
+          "flight_number": "LX 17",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20ZRH%20on%202027-03-14%20through%202027-03-21",
+          "note": "Zurich is ~3hrs drive to St. Anton. Train option available (scenic Arlberg railway).",
+          "origin": "JFK",
+          "terminal": "T1",
+          "theme": "dark"
+        },
+        {
+          "aircraft": "B777-200",
+          "airline": "Austrian via Vienna · One Stop to Innsbruck",
+          "arrives": "11:40 AM +1",
+          "booking_label": "Austrian via Vienna · One Stop to Innsbruck",
+          "booking_url": "https://www.austrian.com/",
+          "departs": "6:15 PM",
+          "destination": "INN",
+          "duration": "~12h total",
+          "flight_number": "OS 88 + OS 907",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20INN%20on%202027-03-14%20through%202027-03-21",
+          "note": "Via Vienna. Innsbruck is only 1.5hrs from St. Anton. More convenient but longer travel day.",
+          "origin": "JFK",
+          "terminal": "T1",
+          "theme": "blue"
+        }
+      ]
+    }
+  },
+  "updated_at": "2026-03-26T00:00:00Z"
+}

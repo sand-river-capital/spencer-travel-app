@@ -1,0 +1,591 @@
+{
+  "apres_ski": [
+    {
+      "booking_label": "Website",
+      "booking_url": "https://www.vonston.com/mangeoire",
+      "hours": "Late afternoon into evening",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=La%20Mangeoire%20Courchevel%201850",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=La%20Mangeoire%20Courchevel%201850",
+      "name": "La Mangeoire",
+      "type": "Lounge Bar",
+      "vibe": "Polished, glamorous après scene matching Courchevel 1850's ultra-luxury reputation."
+    },
+    {
+      "hours": "Evening into night",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Le%20Kud%C3%A9ta%20Courchevel%201850",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Le%20Kud%C3%A9ta%20Courchevel%201850",
+      "name": "Le Kudéta",
+      "type": "Bar/Club",
+      "vibe": "Stylish crowd, champagne over beer — the higher-end end of the Courchevel scene."
+    },
+    {
+      "booking_label": "Website",
+      "booking_url": "https://lagrangeapizza-courchevel.com/",
+      "hours": "From last lift into evening",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=La%20Grange%20Courchevel%201850",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=La%20Grange%20Courchevel%201850",
+      "name": "La Grange",
+      "type": "Bar",
+      "vibe": "Rustic-chic slopeside bar with a slightly more relaxed, sociable energy."
+    }
+  ],
+  "booking_reminder": {
+    "icon": "⚠",
+    "text": "Le 1947 (3★) books 2–3 months ahead and is extremely exclusive. Le Chabichou is closed Mon & Tue. Baumanière 1850 was just promoted to 2 stars — demand will be high."
+  },
+  "conditions_intro": {
+    "body": "Courchevel sits at the heart of the <strong>Trois Vallées</strong>, the largest connected ski area in the world: 600 km of pistes linking Courchevel, Méribel, and Val Thorens. From Courchevel 1850, you can ski for days without repeating a run. March typically brings excellent snow (the resort's north-facing slopes hold powder well), sunny days, and fewer crowds than February. The grooming is immaculate — Courchevel's piste maintenance is legendary.",
+    "title": "The Trois Vallées Playground"
+  },
+  "countdown": {
+    "label": "Departure Countdown",
+    "subtitle": "Sun, March 14, 2027 · JFK & EWR → Geneva",
+    "target_datetime": "2027-03-14T19:25:00"
+  },
+  "country": "France",
+  "created_at": "2026-03-26T00:00:00Z",
+  "created_by": "Trip Organizer",
+  "dates_end": "2027-03-21",
+  "dates_start": "2027-03-14",
+  "flights": {
+    "options": [
+      {
+        "aircraft": "A330-300",
+        "airline": "SWISS International Air Lines · Non-Stop",
+        "arrives": "9:15 AM +1",
+        "booking_label": "SWISS International Air Lines · Non-Stop",
+        "booking_url": "https://www.swiss.com/",
+        "departs": "7:25 PM",
+        "destination": "GVA",
+        "duration": "7h 50m",
+        "flight_number": "LX 23",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20GVA%20on%202027-03-14%20through%202027-03-21",
+        "note": "Also sold as United UA 9719 (codeshare). Meet at T1 check-in by 4:30 PM.",
+        "origin": "JFK",
+        "terminal": "T1",
+        "theme": "dark"
+      },
+      {
+        "aircraft": "B767-300",
+        "airline": "United Airlines · Non-Stop",
+        "arrives": "6:25 AM +1",
+        "departs": "5:35 PM*",
+        "destination": "GVA",
+        "duration": "7h 50m",
+        "flight_number": "UA 956",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20EWR%20to%20GVA%20on%202027-03-14%20through%202027-03-21",
+        "note": "*Departs slightly before 6:30 PM. Meet at Terminal C food court by 3:30 PM.",
+        "origin": "EWR",
+        "terminal": "T-C",
+        "theme": "blue"
+      }
+    ]
+  },
+  "hero": {
+    "badge": "⛷ Ultra-Luxury Ski Trip 2027",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Courchevel_vue_de_l%27est_en_hiver_%28d%C3%A9cembre_2019%29.JPG/1920px-Courchevel_vue_de_l%27est_en_hiver_%28d%C3%A9cembre_2019%29.JPG",
+    "stats": [
+      {
+        "label": "Guests",
+        "value": "20–30"
+      },
+      {
+        "label": "Pistes",
+        "value": "600km"
+      },
+      {
+        "label": "Restaurants",
+        "value": "7"
+      },
+      {
+        "label": "Hotels",
+        "value": "3"
+      },
+      {
+        "label": "GVA Transfer",
+        "value": "∼2.5 hrs"
+      }
+    ],
+    "subtitle": "March 14, 2027 · JFK & EWR → Geneva · Les 3 Vallées",
+    "title_line1": "Courchevel,",
+    "title_line2": "France"
+  },
+  "hotels": [
+    {
+      "authentic_experience": "L'Apogée opened in 2013 as Courchevel's most design-forward hotel: minimalist interiors, vast windows, and a rooftop pool with views that draw gasps. Joseph Dirand's architecture strips away the rustic Alpine clichés in favor of clean lines and natural materials. The ski room is impeccably organized, and the spa features Joël Robuchon's protégé in the kitchen downstairs.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.oetkerhotels.com/hotels/lapogee-courchevel/",
+      "description": "Oetker Collection palace on the Bellecôte piste. 53 rooms with ski-in/ski-out, La Prairie Spa with 5 treatment rooms, the largest kids’ club in Courchevel, and a cinema.",
+      "highlights": "53 rooms · Palace distinction · La Prairie Spa · Ski-in/ski-out",
+      "id": "lapogee",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=L%E2%80%99Apog%C3%A9e%20%28Oetker%20Collection%29%20Courchevel%201850",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=L%E2%80%99Apog%C3%A9e%20%28Oetker%20Collection%29%20Courchevel%201850",
+      "name": "L’Apogée (Oetker Collection)",
+      "price": "$1,200–$2,000+",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★★ Palace",
+      "tags": [
+        {
+          "label": "Palace Hotel",
+          "type": "gold"
+        },
+        {
+          "label": "Ski-in/Ski-out",
+          "type": ""
+        },
+        {
+          "label": "La Prairie Spa",
+          "type": "gold"
+        },
+        {
+          "label": "Kids' Club",
+          "type": ""
+        }
+      ],
+      "trip_impact": "L'Apogée is the <strong>contemporary choice</strong>: modern luxury for travelers who find traditional chalets claustrophobic. The ski-in/ski-out access and central 1850 location make logistics effortless."
+    },
+    {
+      "authentic_experience": "Le K2 Palace is Courchevel's new maximalist: a collection of seven interconnected chalets with interiors by Sybille de Margerie that mix fur, leather, and contemporary art. The spa sprawls across 3,000 square meters, and the kids' club is elaborate enough to keep children happily occupied for hours. Two restaurants — one Asian, one French — mean you never have to leave.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.lek2palace.com/en/",
+      "description": "Nine chalets on the Pralong slope with ski-in/ski-out. Circular pool overlooking the valley, waterfall spa, two kids’ worlds with bobsleigh track. Private chalets available.",
+      "highlights": "33 rooms + private chalets · Circular valley-view pool · Spa waterfall",
+      "id": "k2-palace",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Le%20K2%20Palace%20Courchevel%201850",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Le%20K2%20Palace%20Courchevel%201850",
+      "name": "Le K2 Palace",
+      "price": "$1,000–$1,800",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★★ Palace",
+      "tags": [
+        {
+          "label": "Ski-in/Ski-out",
+          "type": "gold"
+        },
+        {
+          "label": "Circular Pool",
+          "type": ""
+        },
+        {
+          "label": "Kids' Worlds",
+          "type": "gold"
+        },
+        {
+          "label": "Pralong Slope",
+          "type": ""
+        }
+      ],
+      "trip_impact": "For families or groups seeking <strong>all-inclusive palace luxury</strong>, Le K2 delivers on every front. The combination of extensive facilities, ski-in access, and quality dining makes it a self-contained destination."
+    },
+    {
+      "authentic_experience": "Part of the Barrière group, Les Neiges brings casino-honed hospitality to the slopes. The interiors lean warm and traditional — think paneled libraries and fireplaces — while the service is precise and polished. The Fouquet's Brasserie outpost brings Parisian flair, and the spa features treatments by Biologique Recherche.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.hotelsbarriere.com/en/courchevel/les-neiges.html",
+      "description": "Elegant contemporary lodge on the Bellecôte piste. Fouquet’s Brasserie for French classics, BFire for Italian-Argentinian, 1,000m² spa, 20m pool, and outdoor jacuzzi with slope views.",
+      "highlights": "42 rooms · 2 restaurants · 20m pool · 1,000m² spa",
+      "id": "barriere-les-neiges",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=H%C3%B4tel%20Barri%C3%A8re%20Les%20Neiges%20Courchevel%201850",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=H%C3%B4tel%20Barri%C3%A8re%20Les%20Neiges%20Courchevel%201850",
+      "name": "Hôtel Barrière Les Neiges",
+      "price": "$800–$1,500",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★★",
+      "tags": [
+        {
+          "label": "Fouquet's Brasserie",
+          "type": "gold"
+        },
+        {
+          "label": "20m Pool",
+          "type": ""
+        },
+        {
+          "label": "Ski-in/Ski-out",
+          "type": "gold"
+        },
+        {
+          "label": "Bellecôte Piste",
+          "type": ""
+        }
+      ],
+      "trip_impact": "Les Neiges is <strong>classic Courchevel</strong> without the scene: slightly quieter than the newest palaces, with the service standards and location to match. A good choice for travelers who want excellence without flash."
+    }
+  ],
+  "hotels_intro": {
+    "body": "Courchevel 1850 is where ski resorts go to feel inadequate. The concentration of <strong>palace hotels, Michelin stars, and private jets</strong> parked on the altiport makes it feel like a billionaire's fantasy — because often it is. But beyond the excess, Courchevel delivers: perfectly groomed slopes, ski-in/ski-out access from nearly every hotel, and service standards that rival anywhere in the world. The hotels here aren't just luxurious; they're competitive, each trying to outdo the others with spas, pools, and restaurants that would stand alone in any city.",
+    "title": "The Ultimate Ski Resort"
+  },
+  "id": "courchevel-2027",
+  "intro": {
+    "cinematic": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Courchevel_vue_de_l%27est_en_hiver_%28d%C3%A9cembre_2019%29.JPG/1920px-Courchevel_vue_de_l%27est_en_hiver_%28d%C3%A9cembre_2019%29.JPG",
+      "subtitle": "March 14–21, 2027 · A Group Adventure 20–30 Strong",
+      "title": "Welcome to <em style='color:#C9A84C;font-style:italic'>Courchevel</em>,<br/>France."
+    },
+    "highlights": [
+      {
+        "icon": "⛷",
+        "text": "600km of linked pistes across Les 3 Vallées — Courchevel, Méribel, and Val Thorens.",
+        "title": "World’s Largest Ski Area"
+      },
+      {
+        "icon": "⭐",
+        "text": "The highest concentration of Michelin stars per km² of any ski resort on Earth.",
+        "title": "13 Michelin Stars"
+      },
+      {
+        "icon": "💎",
+        "text": "Cheval Blanc, L’Apogée, Le K2 Palace — France’s Palace distinction is the ultimate in luxury.",
+        "title": "Palace Hotels"
+      },
+      {
+        "icon": "🛫",
+        "text": "Courchevel has its own mountain airstrip for private planes and helicopter arrivals.",
+        "title": "Altiport Access"
+      },
+      {
+        "icon": "👜",
+        "text": "Chanel, Dior, Louis Vuitton, and Fendi all have boutiques right on the slopes.",
+        "title": "Luxury Shopping"
+      },
+      {
+        "icon": "🏊",
+        "text": "Surfing wave pool, climbing wall, and skating rink — beyond just skiing.",
+        "title": "Aquamotion Center"
+      }
+    ],
+    "photos": [
+      {
+        "caption": "Courchevel 1850",
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Courchevel_vue_de_l%27est_en_hiver_%28d%C3%A9cembre_2019%29.JPG/1920px-Courchevel_vue_de_l%27est_en_hiver_%28d%C3%A9cembre_2019%29.JPG"
+      },
+      {
+        "caption": "On the Slopes",
+        "src": "https://images.unsplash.com/photo-1551524559-8af4e6624178?w=1200&q=85&fit=crop"
+      },
+      {
+        "caption": "Alpine Panorama",
+        "src": "https://images.unsplash.com/photo-1491555103944-7c647fd857e6?w=1400&q=85&fit=crop"
+      },
+      {
+        "caption": "Powder Days",
+        "src": "https://images.unsplash.com/photo-1520763185298-1b434c919102?w=1200&q=85&fit=crop"
+      },
+      {
+        "caption": "The French Alps",
+        "src": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&q=85&fit=crop"
+      },
+      {
+        "caption": "Après-Ski",
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/First_Class_Ski_Resort_Arlberg_%28201246045%29.jpeg/1920px-First_Class_Ski_Resort_Arlberg_%28201246045%29.jpeg"
+      }
+    ],
+    "welcome": {
+      "body": "This March, we’re heading to the most glamorous ski resort on Earth — and <strong>Courchevel 1850 is ready to dazzle</strong>. Imagine skiing the world’s largest linked ski area — <strong>600km of pistes across Les 3 Vallées</strong> — then stepping off the slopes into a village where Chanel, Louis Vuitton, and Dior line the streets. Evenings bring the kind of dining that redefines what’s possible on a mountain: <strong>13 Michelin stars across 7 restaurants</strong>, including a legendary 3-star temple of cuisine. And when the boots come off, there are <strong>palace-grade spas, heated pools with valley views, and the most electric après-ski scene in the French Alps</strong>. This isn’t just a ski trip — it’s an experience.",
+      "label": "✦ A Message to the Group",
+      "title": "Where Skiing Meets Haute Couture"
+    }
+  },
+  "name": "Courchevel 1850",
+  "notes": "Most expensive option by far. Palace hotels start at $1,200/night. But the dining is unmatched anywhere in the ski world. Altiport is a unique flex for arrival. 3 Vallées pass gives enormous ski variety.",
+  "packing_categories": [
+    {
+      "icon": "⛷",
+      "id": "ski",
+      "items": [
+        "Ski jacket",
+        "Ski pants",
+        "Base layer top",
+        "Base layer bottoms",
+        "Ski socks (x5)",
+        "Ski gloves",
+        "Ski goggles",
+        "Ski helmet",
+        "Neck gaiter",
+        "Hand warmers"
+      ],
+      "title": "Ski Gear"
+    },
+    {
+      "icon": "👕",
+      "id": "cloth",
+      "items": [
+        "Fleece / mid-layer",
+        "Après-ski outfit",
+        "Fine dining attire (3★ dress code)",
+        "Casual sweaters",
+        "Underwear (x7)",
+        "Warm hat",
+        "Jeans / casual pants",
+        "Slippers"
+      ],
+      "title": "Clothing"
+    },
+    {
+      "icon": "🕶",
+      "id": "access",
+      "items": [
+        "Sunscreen SPF 50+",
+        "Lip balm SPF",
+        "Sunglasses",
+        "Passport",
+        "Travel insurance docs",
+        "EU adapter",
+        "Power bank",
+        "Headphones"
+      ],
+      "title": "Accessories"
+    },
+    {
+      "icon": "💊",
+      "id": "health",
+      "items": [
+        "Prescription meds",
+        "Ibuprofen / Advil",
+        "Altitude meds",
+        "Blister plasters",
+        "Hand sanitizer",
+        "First aid kit"
+      ],
+      "title": "Health & Safety"
+    },
+    {
+      "icon": "🧒",
+      "id": "kids",
+      "items": [
+        "Children's ski helmet",
+        "Kids ski gloves",
+        "Warm underlayers",
+        "Kids' snow boots",
+        "Snacks for slopes",
+        "Tablet/games",
+        "Swim gear for pool"
+      ],
+      "title": "Kids' Essentials"
+    },
+    {
+      "icon": "📄",
+      "id": "docs",
+      "items": [
+        "Passport (valid 6mo+)",
+        "Ski pass confirmation",
+        "Hotel booking",
+        "Flight e-tickets",
+        "Travel insurance",
+        "€ cash",
+        "Credit card",
+        "Emergency contacts"
+      ],
+      "title": "Documents"
+    }
+  ],
+  "restaurants": [
+    {
+      "address": "Le Jardin Alpin, Courchevel 1850",
+      "authentic_experience": "Yannick Alléno holds three Michelin stars here for cooking that pushes boundaries while honoring French tradition. The 14-seat dining room feels intimate despite its grandeur, and the kitchen's focus on sauces — extracted, reduced, and concentrated — creates flavors of startling intensity. Dishes like venison with fermented blackcurrant or Bresse pigeon with smoked jus are technical marvels.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.chevalblanc.com/en/maison/courchevel/restaurants-and-bars/le-1947-cheval-blanc/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "Book 2–3 months ahead. Extremely exclusive.",
+        "time": ""
+      },
+      "description": "Chef Yannick Alléno’s temple of contemporary French cuisine inside the LVMH-owned Cheval Blanc. Intimate setting, innovative techniques, named after a legendary wine vintage.",
+      "id": 1,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Le%201947%20%28Cheval%20Blanc%29%20Courchevel%201850",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Le%201947%20%28Cheval%20Blanc%29%20Courchevel%201850",
+      "name": "Le 1947 (Cheval Blanc)",
+      "rating": "3 Michelin ⭐⭐⭐",
+      "stars_display": "⭐⭐⭐",
+      "tier": "star3",
+      "trip_impact": "Le 1947 is <strong>the three-star experience</strong>: a multi-hour journey that justifies its price with every course. Reservations require significant lead time, and the dress code reflects the formality. This is where Courchevel's culinary reputation reaches its peak."
+    },
+    {
+      "address": "Rue des Chenus, Courchevel 1850",
+      "authentic_experience": "The Rochedy family has run Le Chabichou for over 50 years, earning two Michelin stars and an institution's status. The cooking is rooted in the Savoie — local cheeses, mountain herbs, game from the forests — elevated with French precision. The wine list is comprehensive, and the service balances professionalism with warmth.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.chabichou-courchevel.com/en/restaurants/le-chabichou.html",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "Closed Mon & Tue. Book 4–6 weeks ahead.",
+        "time": ""
+      },
+      "description": "Chef Stéphane Buron’s alpine institution since 1987. 5, 7, or 9-course experience menus. Classic French elevated with mountain produce. Cooking classes available.",
+      "id": 2,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Le%20Chabichou%20Courchevel%201850",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Le%20Chabichou%20Courchevel%201850",
+      "name": "Le Chabichou",
+      "rating": "2 Michelin ⭐⭐",
+      "stars_display": "⭐⭐",
+      "tier": "star2",
+      "trip_impact": "Le Chabichou offers <strong>two-star quality with local soul</strong>. It's more accessible than Le 1947 and deeply connected to the region. An excellent choice for a celebratory dinner that prioritizes substance over scene."
+    },
+    {
+      "address": "Hôtel Le Strato, Rue de Bellecôte, Courchevel 1850",
+      "authentic_experience": "An outpost of the legendary Baumanière in Les Baux-de-Provence, this restaurant brings Provençal elegance to the mountains. The menu features dishes from the mothership — including the famous truffle-flecked preparations — adapted for winter appetites. The terrace catches afternoon sun, making it a prime lunch destination.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.hotelstrato.com/en/restaurants/baumani%C3%A8re-1850/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "Newly 2-starred — will book up fast.",
+        "time": ""
+      },
+      "description": "Chef Thomas Prod’homme at Le Strato. Promoted to 2 stars in 2025. Provençal-Alpine cuisine, childhood-inspired dishes. Signature: homemade farfalle with chicken oyster.",
+      "id": 3,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Baumani%C3%A8re%201850%20Courchevel%201850",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Baumani%C3%A8re%201850%20Courchevel%201850",
+      "name": "Baumanière 1850",
+      "rating": "2 Michelin ⭐⭐",
+      "stars_display": "⭐⭐",
+      "tier": "star2",
+      "trip_impact": "Baumanière is a <strong>taste of the Mediterranean</strong> in the Alps: lighter dishes, olive oil, and the kind of refined cooking that proves Courchevel's culinary range extends beyond mountain fare."
+    },
+    {
+      "address": "Le K2 Palace, Rue de l’Altiport, Courchevel 1850",
+      "authentic_experience": "Set in the K2 Palace, Le Sarkara holds two stars for chef Jean-Rémi Caillon's inventive French cuisine. The dining room combines contemporary design with mountain views, and the kitchen balances playfulness with precision — expect creative presentations and unexpected flavor combinations.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.lek2palace.com/en/restaurants/le-sarkara/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "Unique dessert-focused fine dining.",
+        "time": ""
+      },
+      "description": "Chef Sébastien Vauxion at Le K2 Palace. World’s first Michelin-starred dessert restaurant. Plant-based focus with pastry-inspired touches.",
+      "id": 4,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Le%20Sarkara%20Courchevel%201850",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Le%20Sarkara%20Courchevel%201850",
+      "name": "Le Sarkara",
+      "rating": "2 Michelin ⭐⭐",
+      "stars_display": "⭐⭐",
+      "tier": "star2",
+      "trip_impact": "Le Sarkara is <strong>the hotel restaurant that delivers</strong>: genuinely excellent cooking in a beautiful setting, with the convenience of never leaving Le K2's grounds. A strong alternative to the standalone starred restaurants."
+    },
+    {
+      "address": "Le K2 Palace, Courchevel 1850",
+      "authentic_experience": "At the K2 Altitude hotel, Kintessence offers two-star contemporary French cuisine in a serene, wood-paneled dining room. Chef Benoit Carcenat emphasizes precision and purity — clean flavors, immaculate presentations — with a tasting menu format that guides the experience.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.lek2palace.com/en/restaurants/kintessence/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "",
+        "time": ""
+      },
+      "description": "Chef Jean-Rémi Caillon at Le K2 Palace. Seasonal mountain cuisine with umami philosophy. Cosy intimate setting, locally foraged ingredients.",
+      "id": 5,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Kintessence%20Courchevel%201850",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Kintessence%20Courchevel%201850",
+      "name": "Kintessence",
+      "rating": "2 Michelin ⭐⭐",
+      "stars_display": "⭐⭐",
+      "tier": "star2",
+      "trip_impact": "Kintessence is <strong>the quieter two-star option</strong>: refined without the social scene of Courchevel's more prominent addresses. Ideal for travelers who prioritize the food over the atmosphere."
+    },
+    {
+      "address": "Les Grandes Alpes, Rue de l’Église, Courchevel 1850",
+      "authentic_experience": "Sylvestre Wahid earned his stars at the Carlton in Cannes before bringing his talents to Courchevel. The cooking is French Mediterranean with Asian influences — bright, flavorful, and less heavy than traditional mountain fare. The room in Les Airelles is palatial, with service to match.",
+      "booking_label": "Reserve",
+      "booking_url": "https://restaurantsylvestre.com/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "",
+        "time": ""
+      },
+      "description": "Himalayan-born Chef Sylvestre Wahid at Les Grandes Alpes. Intimate, customized culinary experience. Masterful fusion of mountain traditions.",
+      "id": 6,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Sylvestre%20Wahid%20Courchevel%201850",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Sylvestre%20Wahid%20Courchevel%201850",
+      "name": "Sylvestre Wahid",
+      "rating": "1 Michelin ⭐",
+      "stars_display": "⭐",
+      "tier": "star1",
+      "trip_impact": "Wahid's restaurant is <strong>the crossover choice</strong>: serious gastronomy with a lighter touch. It's particularly appealing for lunch, when the flavors suit the sunny terrace."
+    },
+    {
+      "address": "Hôtel La Sivolière, Rue des Chenus, Courchevel 1850",
+      "authentic_experience": "One Michelin star at the intimate La Sivolière hotel. The kitchen focuses on seasonal, product-driven cooking with mountain influences. The room seats only 30, creating an atmosphere that feels more private than public.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.hotel-la-sivoliere.com/en/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "",
+        "time": ""
+      },
+      "description": "At Hôtel La Sivolière. Contemporary French alpine cuisine. Elegant yet welcoming atmosphere with outdoor terrace.",
+      "id": 7,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Le%201920%20%28La%20Sivoli%C3%A8re%29%20Courchevel%201850",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Le%201920%20%28La%20Sivoli%C3%A8re%29%20Courchevel%201850",
+      "name": "Le 1920 (La Sivolière)",
+      "rating": "1 Michelin ⭐",
+      "stars_display": "⭐",
+      "tier": "star1",
+      "trip_impact": "Le 1920 is <strong>the quiet star</strong>: excellent cooking in a subdued setting, away from the palace circuit. It's where you go when you want the food to do all the talking."
+    }
+  ],
+  "restaurants_intro": {
+    "body": "Courchevel claims more Michelin stars per square meter than any other ski resort — and it's not close. The dining scene here includes <strong>three-star temples</strong> like Le 1947 at Cheval Blanc, plus a supporting cast of two- and one-star restaurants that would be the best in most towns. But Courchevel also delivers at the casual end: pizza joints, après-ski champagne bars, and on-mountain restaurants where the views match the prices. The challenge isn't finding quality; it's choosing between masterpieces.",
+    "title": "More Michelin Stars Than Anywhere"
+  },
+  "status": "published",
+  "tagline": "Les 3 Vallées · Ultra-Luxury 2027",
+  "transportation": {
+    "flights": {
+      "options": [
+        {
+          "aircraft": "A330-300",
+          "airline": "SWISS International Air Lines · Non-Stop",
+          "arrives": "9:15 AM +1",
+          "booking_label": "SWISS International Air Lines · Non-Stop",
+          "booking_url": "https://www.swiss.com/",
+          "departs": "7:25 PM",
+          "destination": "GVA",
+          "duration": "7h 50m",
+          "flight_number": "LX 23",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20GVA%20on%202027-03-14%20through%202027-03-21",
+          "note": "Also sold as United UA 9719 (codeshare). Meet at T1 check-in by 4:30 PM.",
+          "origin": "JFK",
+          "terminal": "T1",
+          "theme": "dark"
+        },
+        {
+          "aircraft": "B767-300",
+          "airline": "United Airlines · Non-Stop",
+          "arrives": "6:25 AM +1",
+          "departs": "5:35 PM*",
+          "destination": "GVA",
+          "duration": "7h 50m",
+          "flight_number": "UA 956",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20EWR%20to%20GVA%20on%202027-03-14%20through%202027-03-21",
+          "note": "*Departs slightly before 6:30 PM. Meet at Terminal C food court by 3:30 PM.",
+          "origin": "EWR",
+          "terminal": "T-C",
+          "theme": "blue"
+        }
+      ]
+    }
+  },
+  "updated_at": "2026-03-26T00:00:00Z"
+}

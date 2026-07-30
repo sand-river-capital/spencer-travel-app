@@ -1,0 +1,543 @@
+{
+  "apres_ski": [
+    {
+      "booking_label": "Website",
+      "booking_url": "https://www.lafoliedouce.com/en/val-isere.html",
+      "hours": "Early-mid afternoon",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=La%20Folie%20Douce%20Val%20d%27Is%C3%A8re",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=La%20Folie%20Douce%20Val%20d%27Is%C3%A8re",
+      "name": "La Folie Douce",
+      "type": "Bar/Club",
+      "vibe": "The original — a mountaintop après institution with live performers, DJs, and an unmatched party terrace."
+    },
+    {
+      "booking_label": "Website",
+      "booking_url": "https://www.doudouneclub.com/",
+      "hours": "Late evening into night",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Doudoune%20Club%20Val%20d%27Is%C3%A8re",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Doudoune%20Club%20Val%20d%27Is%C3%A8re",
+      "name": "Doudoune Club",
+      "type": "Nightclub",
+      "vibe": "Val d'Isère's after-dinner club scene, where the night carries on late."
+    },
+    {
+      "hours": "Afternoon into evening",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Bananas%20Val%20d%27Is%C3%A8re",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Bananas%20Val%20d%27Is%C3%A8re",
+      "name": "Bananas",
+      "type": "Bar",
+      "vibe": "Long-running, cheerfully rowdy bar in the village center, popular with seasonaires and guests alike."
+    }
+  ],
+  "booking_reminder": {
+    "icon": "⚠",
+    "text": "L’Atelier d’Edmond (2★) is in Le Fornet, 10 min from center — book 4–6 weeks ahead. La Folie Douce starts at ~2:30 PM — no reservation needed. Le Refuge de Solaise has only 15 rooms!"
+  },
+  "conditions_intro": {
+    "body": "Val d'Isère and Tignes share the <strong>Espace Killy</strong> — 300 km of linked terrain that includes glaciers, steep faces, and some of the best lift-served off-piste in the Alps. The resort's high altitude (village at 1,850m, skiing to 3,456m on the Grande Motte glacier) means reliable snow well into spring. March typically brings transformation conditions: firm morning corduroy softening to perfect corn by afternoon. The terrain suits intermediates and experts alike, with enough variety for a week of exploration.",
+    "title": "Espace Killy's Big Terrain"
+  },
+  "countdown": {
+    "label": "Departure Countdown",
+    "subtitle": "Sun, March 14, 2027 · JFK & EWR → Geneva",
+    "target_datetime": "2027-03-14T19:25:00"
+  },
+  "country": "France",
+  "created_at": "2026-03-26T00:00:00Z",
+  "created_by": "Trip Organizer",
+  "dates_end": "2027-03-21",
+  "dates_start": "2027-03-14",
+  "flights": {
+    "options": [
+      {
+        "aircraft": "A330-300",
+        "airline": "SWISS International Air Lines · Non-Stop",
+        "arrives": "9:15 AM +1",
+        "booking_label": "SWISS International Air Lines · Non-Stop",
+        "booking_url": "https://www.swiss.com/",
+        "departs": "7:25 PM",
+        "destination": "GVA",
+        "duration": "7h 50m",
+        "flight_number": "LX 23",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20GVA%20on%202027-03-14%20through%202027-03-21",
+        "note": "Geneva is ~3hrs drive to Val d’Isère via Albertville.",
+        "origin": "JFK",
+        "terminal": "T1",
+        "theme": "dark"
+      },
+      {
+        "aircraft": "B767-300",
+        "airline": "United Airlines · Non-Stop",
+        "arrives": "6:25 AM +1",
+        "departs": "5:35 PM*",
+        "destination": "GVA",
+        "duration": "7h 50m",
+        "flight_number": "UA 956",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20EWR%20to%20GVA%20on%202027-03-14%20through%202027-03-21",
+        "note": "*Departs slightly before 6:30 PM. Geneva → Val d’Isère ~3hrs.",
+        "origin": "EWR",
+        "terminal": "T-C",
+        "theme": "blue"
+      }
+    ]
+  },
+  "hero": {
+    "badge": "⛷ Olympic Ski Trip 2027",
+    "photo": "https://images.unsplash.com/photo-1520763185298-1b434c919102?w=1400&q=85&fit=crop",
+    "stats": [
+      {
+        "label": "Guests",
+        "value": "20–30"
+      },
+      {
+        "label": "Pistes",
+        "value": "300km"
+      },
+      {
+        "label": "Restaurants",
+        "value": "5"
+      },
+      {
+        "label": "Hotels",
+        "value": "3"
+      },
+      {
+        "label": "GVA Transfer",
+        "value": "∼3 hrs"
+      }
+    ],
+    "subtitle": "March 14, 2027 · JFK & EWR → Geneva · Espace Killy",
+    "title_line1": "Val d'Isère,",
+    "title_line2": "France"
+  },
+  "hotels": [
+    {
+      "authentic_experience": "The undisputed five-star leader in Val d'Isère, Les Barmes de l'Ours delivers on every metric: the Cinq Mondes spa, the wine cellar, the ski-in position, and La Table de l'Ours restaurant that holds a Michelin star. The design blends traditional Savoyard architecture with contemporary luxury — think massive timber beams alongside modern art.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.hotellesbarmes.com/en/",
+      "description": "Val d’Isère’s flagship 5-star. 76 rooms, home to La Table de l’Ours (1 Michelin star), plus two other restaurants. Full spa with pool, kids’ club, and central village location.",
+      "highlights": "76 rooms · 1 Michelin star · Spa & pool · 3 restaurants",
+      "id": "barmes-ours",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=H%C3%B4tel%20Les%20Barmes%20de%20l%27Ours%20Val%20d%27Is%C3%A8re",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=H%C3%B4tel%20Les%20Barmes%20de%20l%27Ours%20Val%20d%27Is%C3%A8re",
+      "name": "Hôtel Les Barmes de l'Ours",
+      "price": "$600–$1,000",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★★",
+      "tags": [
+        {
+          "label": "1★ Restaurant",
+          "type": "gold"
+        },
+        {
+          "label": "Spa & Pool",
+          "type": ""
+        },
+        {
+          "label": "3 Restaurants",
+          "type": "gold"
+        },
+        {
+          "label": "Kids' Club",
+          "type": ""
+        }
+      ],
+      "trip_impact": "Les Barmes is <strong>Val d'Isère's palace</strong>: for travelers who want the best of everything under one roof. The ski-in access, starred dining, and spa facilities make it possible to never leave the property — though the village beckons."
+    },
+    {
+      "authentic_experience": "Perched at 2,550 meters with access only via gondola, Le Refuge de Solaise is Europe's highest five-star hotel. The position delivers extraordinary privacy and views that scan the entire Espace Killy. The design is minimalist-modern, all glass and timber, and the restaurant serves refined mountain cuisine with the drama the altitude deserves.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.lerefuge-valdisere.com/",
+      "description": "Boutique hotel at 2,551m — one of the highest hotels in the Alps. Only 15 rooms, accessed exclusively by the Solaise gondola. Breathtaking isolation and panoramic views. True mountain immersion.",
+      "highlights": "15 rooms · 2,551m altitude · Gondola access only · Panoramic views",
+      "id": "refuge-solaise",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Le%20Refuge%20de%20Solaise%20Val%20d%27Is%C3%A8re",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Le%20Refuge%20de%20Solaise%20Val%20d%27Is%C3%A8re",
+      "name": "Le Refuge de Solaise",
+      "price": "$500–$800",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★★",
+      "tags": [
+        {
+          "label": "At 2,551m Altitude",
+          "type": "gold"
+        },
+        {
+          "label": "Accessed by Gondola",
+          "type": ""
+        },
+        {
+          "label": "Only 15 Rooms",
+          "type": "gold"
+        },
+        {
+          "label": "Highest Hotel in Alps",
+          "type": ""
+        }
+      ],
+      "trip_impact": "Le Refuge is <strong>the elevated choice</strong> — literally. It's for travelers who want isolation, exclusivity, and the bragging rights of sleeping at altitude. The commitment is significant (you're accessing by gondola), but the reward is proportional."
+    },
+    {
+      "authentic_experience": "A four-star property in the heart of the village, Le Blizzard offers boutique luxury with a family feel. The restaurant is excellent, the spa features an indoor-outdoor pool, and the location puts you steps from lifts and pedestrian shopping. The décor balances traditional warmth with contemporary touches.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.hotelblizzard.com/en/",
+      "description": "Elegant 5-star in the heart of the village. 73 rooms with mountain views, pool, spa, 3 restaurants, and an excellent kids’ club. Walking distance to everything.",
+      "highlights": "73 rooms · Central · Pool & spa · Kids’ club",
+      "id": "le-blizzard",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=H%C3%B4tel%20Le%20Blizzard%20Val%20d%27Is%C3%A8re",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=H%C3%B4tel%20Le%20Blizzard%20Val%20d%27Is%C3%A8re",
+      "name": "Hôtel Le Blizzard",
+      "price": "$500–$900",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★★",
+      "tags": [
+        {
+          "label": "Central Village",
+          "type": "gold"
+        },
+        {
+          "label": "Pool",
+          "type": ""
+        },
+        {
+          "label": "3 Restaurants",
+          "type": ""
+        },
+        {
+          "label": "Kids' Club",
+          "type": "gold"
+        }
+      ],
+      "trip_impact": "Le Blizzard is <strong>the village heart choice</strong>: central, comfortable, and connected to Val d'Isère's social scene. It's ideal for travelers who want to engage with the town rather than retreat from it."
+    }
+  ],
+  "hotels_intro": {
+    "body": "Val d'Isère combines <strong>French refinement with Alpine ruggedness</strong> in a way that feels uniquely compelling. The village itself is compact and walkable, with hotels ranging from cozy pension-style inns to full-scale five-stars. What unites them is a commitment to comfort after demanding days on the mountain — Val d'Isère's terrain is serious, and the hotels understand that recovery is part of the experience. Spas are extensive, restaurants are ambitious, and the service reflects French hospitality at its best. <strong>Worth knowing:</strong> Val d'Isère is lift-linked with Tignes, but they're very different places to stay — Tignes is more of a budget-oriented, purpose-built holiday base, while Val d'Isère itself has the village atmosphere and dining worth basing yourselves in.",
+    "title": "French Mountain Luxury"
+  },
+  "id": "valdisere-2027",
+  "intro": {
+    "cinematic": {
+      "photo": "https://images.unsplash.com/photo-1520763185298-1b434c919102?w=1400&q=85&fit=crop",
+      "subtitle": "March 14–21, 2027 · A Group Adventure 20–30 Strong",
+      "title": "Welcome to <em style='color:#C9A84C;font-style:italic'>Val d'Isère</em>,<br/>France."
+    },
+    "highlights": [
+      {
+        "icon": "🏅",
+        "text": "Host of the 1992 Winter Olympics men’s downhill on the legendary Face de Bellevarde.",
+        "title": "Olympic Pedigree"
+      },
+      {
+        "icon": "⛷",
+        "text": "Linked with Tignes, offering everything from gentle cruisers to glacier skiing at 3,456m.",
+        "title": "300km Espace Killy"
+      },
+      {
+        "icon": "🌨",
+        "text": "Village at 1,850m with skiing to 3,456m — glacier access means late-season reliability.",
+        "title": "Snow-Sure at Altitude"
+      },
+      {
+        "icon": "🍽",
+        "text": "L’Atelier d’Edmond (2★) hides in the tiny hamlet of Le Fornet — worth the journey.",
+        "title": "Hidden Michelin Gems"
+      },
+      {
+        "icon": "🏘",
+        "text": "Less pretentious than Courchevel, more polished than Chamonix — genuine French mountain charm.",
+        "title": "Authentic Village"
+      },
+      {
+        "icon": "🍺",
+        "text": "La Folie Douce at altitude, Cocorico in the village — fun without St. Anton’s intensity.",
+        "title": "Vibrant Après-Ski"
+      }
+    ],
+    "photos": [
+      {
+        "caption": "Olympic Slopes",
+        "src": "https://images.unsplash.com/photo-1520763185298-1b434c919102?w=1200&q=85&fit=crop"
+      },
+      {
+        "caption": "Powder Days",
+        "src": "https://images.unsplash.com/photo-1551524559-8af4e6624178?w=1200&q=85&fit=crop"
+      },
+      {
+        "caption": "Alpine Panorama",
+        "src": "https://images.unsplash.com/photo-1491555103944-7c647fd857e6?w=1400&q=85&fit=crop"
+      },
+      {
+        "caption": "Gondola Views",
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Piste_de_ski_descendant_%C3%A0_Courchevel_1850_%28d%C3%A9cembre_2019%29.JPG/1920px-Piste_de_ski_descendant_%C3%A0_Courchevel_1850_%28d%C3%A9cembre_2019%29.JPG"
+      },
+      {
+        "caption": "French Alps",
+        "src": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&q=85&fit=crop"
+      },
+      {
+        "caption": "Village Life",
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/First_Class_Ski_Resort_Arlberg_%28201246045%29.jpeg/1920px-First_Class_Ski_Resort_Arlberg_%28201246045%29.jpeg"
+      }
+    ],
+    "welcome": {
+      "body": "This March, we’re heading to the resort that hosted the 1992 Winter Olympics downhill — and <strong>Val d’Isère still delivers world-class skiing</strong>. With a base at 1,850m and skiing up to 3,456m on the Pissaillas Glacier, <strong>snow reliability is legendary</strong>. The Espace Killy area (shared with Tignes) offers <strong>300km of varied terrain</strong> from gentle cruisers to the infamous Face de Bellevarde. But Val d’Isère isn’t just about athletic skiing — the village has <strong>genuine French charm</strong>, excellent restaurants including a 2-Michelin-star gem hidden in a tiny hamlet, and a vibrant après-ski scene that’s lively without being overwhelming. It’s the sweet spot between Courchevel’s glitz and Chamonix’s ruggedness.",
+      "label": "✦ A Message to the Group",
+      "title": "Olympic Snow, French Soul"
+    }
+  },
+  "name": "Val d'Isère",
+  "notes": "Great middle-ground option. Olympic history, serious skiing, but more accessible and less pretentious than Courchevel. Le Refuge de Solaise (2,551m hotel) is a unique selling point. La Folie Douce après-ski is famous. Good for athletic groups.",
+  "packing_categories": [
+    {
+      "icon": "⛷",
+      "id": "ski",
+      "items": [
+        "Ski jacket",
+        "Ski pants",
+        "Base layer top",
+        "Base layer bottoms",
+        "Ski socks (x5)",
+        "Ski gloves",
+        "Ski goggles",
+        "Ski helmet",
+        "Neck gaiter",
+        "Hand warmers"
+      ],
+      "title": "Ski Gear"
+    },
+    {
+      "icon": "👕",
+      "id": "cloth",
+      "items": [
+        "Fleece / mid-layer",
+        "Après-ski outfit",
+        "Dinner clothes",
+        "Casual sweaters",
+        "Underwear (x7)",
+        "Warm hat",
+        "Jeans / casual pants",
+        "Slippers"
+      ],
+      "title": "Clothing"
+    },
+    {
+      "icon": "🕶",
+      "id": "access",
+      "items": [
+        "Sunscreen SPF 50+",
+        "Lip balm SPF",
+        "Sunglasses",
+        "Passport",
+        "Travel insurance docs",
+        "EU adapter",
+        "Power bank",
+        "Headphones"
+      ],
+      "title": "Accessories"
+    },
+    {
+      "icon": "💊",
+      "id": "health",
+      "items": [
+        "Prescription meds",
+        "Ibuprofen / Advil",
+        "Altitude meds",
+        "Blister plasters",
+        "Hand sanitizer",
+        "First aid kit"
+      ],
+      "title": "Health & Safety"
+    },
+    {
+      "icon": "🧒",
+      "id": "kids",
+      "items": [
+        "Children's ski helmet",
+        "Kids ski gloves",
+        "Warm underlayers",
+        "Kids' snow boots",
+        "Snacks for slopes",
+        "Tablet/games",
+        "Swim gear for pool"
+      ],
+      "title": "Kids' Essentials"
+    },
+    {
+      "icon": "📄",
+      "id": "docs",
+      "items": [
+        "Passport (valid 6mo+)",
+        "Ski pass confirmation",
+        "Hotel booking",
+        "Flight e-tickets",
+        "Travel insurance",
+        "€ cash",
+        "Credit card",
+        "Emergency contacts"
+      ],
+      "title": "Documents"
+    }
+  ],
+  "restaurants": [
+    {
+      "address": "Le Fornet, Val d’Isère",
+      "authentic_experience": "Tucked into the hamlet of Le Fornet, L'Atelier d'Edmond is Val d'Isère's culinary temple — two Michelin stars for chef Benoît Vidal's contemporary French cuisine. The setting is a renovated farmhouse, intimate and warm, and the tasting menus explore local ingredients with precision and creativity. The wine list is exceptional.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.latelierdedmond.fr/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "In Le Fornet hamlet, 10 min from center. Book 4–6 weeks ahead.",
+        "time": ""
+      },
+      "description": "Chef Benoît Vidal in the tiny hamlet of Le Fornet, 10 min from Val d’Isère center. Alpine-French gastronomy in a charming old building. Worth the journey.",
+      "id": 1,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=L%E2%80%99Atelier%20d%E2%80%99Edmond%20Val%20d%27Is%C3%A8re",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=L%E2%80%99Atelier%20d%E2%80%99Edmond%20Val%20d%27Is%C3%A8re",
+      "name": "L’Atelier d’Edmond",
+      "rating": "2 Michelin ⭐⭐",
+      "stars_display": "⭐⭐",
+      "tier": "star2",
+      "trip_impact": "L'Atelier d'Edmond is <strong>the special occasion table</strong>: a multi-hour experience that justifies the drive to Le Fornet. Reservations require advance planning, and the experience rewards it completely."
+    },
+    {
+      "address": "Hôtel Les Barmes de l’Ours, Val d’Isère",
+      "authentic_experience": "The starred restaurant at Les Barmes de l'Ours delivers refined Savoyard cuisine in an elegant wood-paneled dining room. The kitchen balances regional traditions with contemporary technique — expect local cheeses, game, and mountain fish prepared with precision. The wine cellar, visible through glass, is one of the best in the valley.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.hotellesbarmes.com/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "",
+        "time": ""
+      },
+      "description": "Inside Hôtel Les Barmes de l’Ours. Chef Thomas Bourgeois creates seasonal alpine-French menus with locally sourced mountain ingredients.",
+      "id": 2,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=La%20Table%20de%20l%E2%80%99Ours%20Val%20d%27Is%C3%A8re",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=La%20Table%20de%20l%E2%80%99Ours%20Val%20d%27Is%C3%A8re",
+      "name": "La Table de l’Ours",
+      "rating": "1 Michelin ⭐",
+      "stars_display": "⭐",
+      "tier": "star1",
+      "trip_impact": "La Table de l'Ours offers <strong>Michelin-level dining without leaving the hotel</strong>. For guests at Les Barmes, it's a natural choice; for others, it's worth a special trip to see the property."
+    },
+    {
+      "address": "Rue du Parc des Sports, Val d’Isère",
+      "authentic_experience": "A landmark on-mountain restaurant at the base of the Solaise, La Fruitière is built into a renovated cheese dairy (fruitière). The cooking is elevated mountain fare — côte de boeuf, raclette, tartiflette — served on a sun-soaked terrace with views across the valley. The atmosphere is convivial and extended.",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "Great group option. Book for groups of 20+.",
+        "time": ""
+      },
+      "description": "Famous fondue and raclette in a converted cheese dairy. Rustic, authentic, and perfect for groups. A Val d’Isère institution.",
+      "id": 3,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=La%20Fruiti%C3%A8re%20Val%20d%27Is%C3%A8re",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=La%20Fruiti%C3%A8re%20Val%20d%27Is%C3%A8re",
+      "name": "La Fruitière",
+      "rating": "Traditional Savoyard",
+      "stars_display": "🧀",
+      "tier": "bib",
+      "trip_impact": "La Fruitière is <strong>the essential lunch</strong>: a place to settle in, order too much wine, and let the afternoon unspool. The quality exceeds typical on-mountain fare, and the setting is iconic."
+    },
+    {
+      "address": "La Daille sector, Val d’Isère (altitude)",
+      "authentic_experience": "Part restaurant, part open-air nightclub, La Folie Douce is Val d'Isère's après-ski institution. From 2 PM, live performers and DJs drive an atmosphere that grows increasingly celebratory as the afternoon progresses. The food is secondary to the scene, but it's available.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.lafoliedouce.com/en/val-isere.html",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "No reservation needed. Starts ~2:30 PM.",
+        "time": ""
+      },
+      "description": "The legendary altitude après-ski experience. Restaurant, cabaret, and DJ sets at 2,600m. Live music and dancing in ski boots with panoramic views.",
+      "id": 4,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=La%20Folie%20Douce%20Val%20d%27Is%C3%A8re",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=La%20Folie%20Douce%20Val%20d%27Is%C3%A8re",
+      "name": "La Folie Douce",
+      "rating": "Altitude Bar & Restaurant",
+      "stars_display": "🎉",
+      "tier": "bib",
+      "trip_impact": "La Folie Douce is <strong>mandatory Val d'Isère</strong>: at least once, you'll find yourself on that terrace as the music builds. It's not for everyone every day, but it captures the resort's spirit in a way nothing else does."
+    },
+    {
+      "address": "Centre Village, Val d’Isère",
+      "authentic_experience": "A cozy wine bar and restaurant in the village center, Le Coin des Amis specializes in cheese-forward dishes — fondue, tartiflette, raclette — alongside charcuterie and an impressive wine selection. The atmosphere is intimate and local, with regulars mixing with visitors.",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "",
+        "time": ""
+      },
+      "description": "Beloved local restaurant with a relaxed atmosphere. French bistro cooking with mountain influence. Great wine list and warm service.",
+      "id": 5,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Le%20Coin%20des%20Amis%20Val%20d%27Is%C3%A8re",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Le%20Coin%20des%20Amis%20Val%20d%27Is%C3%A8re",
+      "name": "Le Coin des Amis",
+      "rating": "Local Favorite",
+      "stars_display": "🏅",
+      "tier": "bib",
+      "trip_impact": "Le Coin des Amis is <strong>the low-key choice</strong>: no fuss, excellent cheese, and the kind of warmth that makes you want to linger. Perfect for casual dinners and late-evening wine."
+    }
+  ],
+  "restaurants_intro": {
+    "body": "Val d'Isère's restaurant culture balances extremes: <strong>Michelin-starred dining</strong> for special occasions, legendary on-mountain terraces for extended lunches, and après-ski institutions where the party starts early. The cooking here draws from Savoyard traditions — tartiflette, fondue, raclette — while incorporating French technique that elevates mountain fare. The best restaurants book up quickly during peak weeks, but the depth of options means excellent eating is always available.",
+    "title": "The Tignes-Val d'Isère Culinary Scene"
+  },
+  "status": "published",
+  "tagline": "Olympic Skiing 2027",
+  "transportation": {
+    "flights": {
+      "options": [
+        {
+          "aircraft": "A330-300",
+          "airline": "SWISS International Air Lines · Non-Stop",
+          "arrives": "9:15 AM +1",
+          "booking_label": "SWISS International Air Lines · Non-Stop",
+          "booking_url": "https://www.swiss.com/",
+          "departs": "7:25 PM",
+          "destination": "GVA",
+          "duration": "7h 50m",
+          "flight_number": "LX 23",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20GVA%20on%202027-03-14%20through%202027-03-21",
+          "note": "Geneva is ~3hrs drive to Val d’Isère via Albertville.",
+          "origin": "JFK",
+          "terminal": "T1",
+          "theme": "dark"
+        },
+        {
+          "aircraft": "B767-300",
+          "airline": "United Airlines · Non-Stop",
+          "arrives": "6:25 AM +1",
+          "departs": "5:35 PM*",
+          "destination": "GVA",
+          "duration": "7h 50m",
+          "flight_number": "UA 956",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20EWR%20to%20GVA%20on%202027-03-14%20through%202027-03-21",
+          "note": "*Departs slightly before 6:30 PM. Geneva → Val d’Isère ~3hrs.",
+          "origin": "EWR",
+          "terminal": "T-C",
+          "theme": "blue"
+        }
+      ]
+    }
+  },
+  "updated_at": "2026-03-26T00:00:00Z"
+}

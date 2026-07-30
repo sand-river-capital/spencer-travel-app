@@ -1,0 +1,549 @@
+{
+  "apres_ski": [
+    {
+      "hours": "Evening",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Pfefferkorns%27%20Bar%20Lech%20am%20Arlberg",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Pfefferkorns%27%20Bar%20Lech%20am%20Arlberg",
+      "name": "Pfefferkorns' Bar",
+      "type": "Hotel Bar",
+      "vibe": "Elegant, understated Arlberg style — a refined nightcap spot rather than a party scene."
+    },
+    {
+      "hours": "Late evening into night",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=s%27Pfefferk%C3%B6rndl%20Lech%20am%20Arlberg",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=s%27Pfefferk%C3%B6rndl%20Lech%20am%20Arlberg",
+      "name": "s'Pfefferkörndl",
+      "type": "Bar/Club",
+      "vibe": "Lech's liveliest late-night option, tucked below the Pfefferkorn hotel — dancing and DJ sets."
+    },
+    {
+      "booking_label": "Website",
+      "booking_url": "https://www.fux-mi.net/",
+      "hours": "Evening",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Fux%20Bar%20Lech%20am%20Arlberg",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Fux%20Bar%20Lech%20am%20Arlberg",
+      "name": "Fux Bar",
+      "type": "Bar",
+      "vibe": "Cozy, design-forward bar with a sociable, low-key crowd."
+    }
+  ],
+  "booking_reminder": {
+    "icon": "⚠",
+    "text": "Rote Wand Chef’s Table (2★) serves 16–19 courses — book 4–6 weeks ahead. Griggeler Stuba (2★) pairs best with their legendary wine cellar. Gasthof Post has been open since 1597!"
+  },
+  "conditions_intro": {
+    "body": "Lech and Zürs share the <strong>Ski Arlberg</strong> network with St. Anton — 305 km of connected terrain that includes everything from gentle cruisers to serious off-piste. Lech's north-facing slopes hold snow exceptionally well, and the resort's position attracts consistent weather systems off the Alps. March typically brings soft spring snow, extended daylight, and the kind of conditions that reward long, lazy days on the mountain.",
+    "title": "The Arlberg's Snowsure Corner"
+  },
+  "countdown": {
+    "label": "Departure Countdown",
+    "subtitle": "Sun, March 14, 2027 · JFK → Zurich or Innsbruck",
+    "target_datetime": "2027-03-14T17:00:00"
+  },
+  "country": "Austria",
+  "created_at": "2026-03-26T00:00:00Z",
+  "created_by": "Trip Organizer",
+  "dates_end": "2027-03-21",
+  "dates_start": "2027-03-14",
+  "flights": {
+    "options": [
+      {
+        "aircraft": "A340-300",
+        "airline": "SWISS International Air Lines · Non-Stop to Zurich",
+        "arrives": "7:20 AM +1",
+        "booking_label": "SWISS International Air Lines · Non-Stop to Zurich",
+        "booking_url": "https://www.swiss.com/",
+        "departs": "5:30 PM",
+        "destination": "ZRH",
+        "duration": "7h 50m",
+        "flight_number": "LX 17",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20ZRH%20on%202027-03-14%20through%202027-03-21",
+        "note": "Zurich is ~3hrs drive to Lech. Scenic drive through Arlberg region.",
+        "origin": "JFK",
+        "terminal": "T1",
+        "theme": "dark"
+      },
+      {
+        "aircraft": "B777-200",
+        "airline": "Austrian via Vienna to Innsbruck",
+        "arrives": "11:40 AM +1",
+        "booking_label": "Austrian via Vienna to Innsbruck",
+        "booking_url": "https://www.austrian.com/",
+        "departs": "6:15 PM",
+        "destination": "INN",
+        "duration": "~12h total",
+        "flight_number": "OS 88 + OS 907",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20INN%20on%202027-03-14%20through%202027-03-21",
+        "note": "Via Vienna. Innsbruck is ~1.5hrs to Lech. Closer but longer travel day.",
+        "origin": "JFK",
+        "terminal": "T1",
+        "theme": "blue"
+      }
+    ]
+  },
+  "hero": {
+    "badge": "🏔 Alpine Elegance 2027",
+    "photo": "https://images.unsplash.com/photo-1491555103944-7c647fd857e6?w=1400&q=85&fit=crop",
+    "stats": [
+      {
+        "label": "Guests",
+        "value": "20–30"
+      },
+      {
+        "label": "Pistes",
+        "value": "305km"
+      },
+      {
+        "label": "Restaurants",
+        "value": "5"
+      },
+      {
+        "label": "Hotels",
+        "value": "3"
+      },
+      {
+        "label": "ZRH Transfer",
+        "value": "∼3 hrs"
+      }
+    ],
+    "subtitle": "March 14, 2027 · JFK → Zurich/Innsbruck · Ski Arlberg",
+    "title_line1": "Lech,",
+    "title_line2": "Austria"
+  },
+  "hotels": [
+    {
+      "authentic_experience": "Perched in car-free Oberlech, Burg Vital occupies a dramatic position above the valley with panoramic views that sweep from the village to the peaks. The hotel blends contemporary wellness (an extensive spa, Ayurvedic treatments) with Austrian warmth. Guests arrive by cable car, and the ski-in/ski-out access is as pure as it gets — you click in at the door.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.burgvitalresort.com/en/",
+      "description": "Seven connected chalets in car-free Oberlech. Home to Griggeler Stuba (2 Michelin stars) plus 3 other restaurants. 4,000+ wine cellar rated in world’s top 100. Indoor pool, luxury spa, ski-in/ski-out.",
+      "highlights": "59 rooms · 2 Michelin-star restaurant · Top 100 wine cellar · Car-free Oberlech",
+      "id": "burg-vital",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Burg%20Vital%20Resort%20%28Oberlech%29%20Lech%20am%20Arlberg",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Burg%20Vital%20Resort%20%28Oberlech%29%20Lech%20am%20Arlberg",
+      "name": "Burg Vital Resort (Oberlech)",
+      "price": "$600–$1,200",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★★ Superior",
+      "tags": [
+        {
+          "label": "2★ Griggeler Stuba",
+          "type": "gold"
+        },
+        {
+          "label": "Ski-in/Ski-out",
+          "type": ""
+        },
+        {
+          "label": "4,000+ Wine Cellar",
+          "type": "gold"
+        },
+        {
+          "label": "Car-Free Oberlech",
+          "type": ""
+        }
+      ],
+      "trip_impact": "Burg Vital is the <strong>tranquil choice</strong>: ideal for travelers who want to escape car noise and village bustle. The Oberlech setting creates a contained environment where skiing and relaxation are the only agenda."
+    },
+    {
+      "authentic_experience": "The Moosbrugger family has run Gasthof Post since 1937, and its guest book reads like European social history. The hotel combines traditional Stuben (wood-paneled parlors) with sophisticated updates, and the wine cellar is legendary. The location in Lech village keeps restaurants and shopping close.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.postlech.com/en/",
+      "description": "Historic 5-star since 1597 — Lech’s oldest and most beloved hotel. Post Stuben (1 Michelin star), new Badehaus spa with outdoor heated panoramic pool. Antiques, hunting trophies, and genuine Austrian soul.",
+      "highlights": "Since 1597 · 1 Michelin star · Outdoor pool · Badehaus spa",
+      "id": "gasthof-post",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Gasthof%20Post%20Lech%20am%20Arlberg",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Gasthof%20Post%20Lech%20am%20Arlberg",
+      "name": "Gasthof Post",
+      "price": "$500–$1,000",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★★",
+      "tags": [
+        {
+          "label": "Since 1597",
+          "type": "gold"
+        },
+        {
+          "label": "Michelin Star",
+          "type": "gold"
+        },
+        {
+          "label": "Outdoor Pool",
+          "type": ""
+        },
+        {
+          "label": "Village Center",
+          "type": ""
+        }
+      ],
+      "trip_impact": "Gasthof Post is <strong>the heritage choice</strong>: classic Arlberg hospitality for travelers who appreciate history and impeccable service. The Post Stuben restaurant is excellent, and the social atmosphere attracts a regular clientele who return year after year."
+    },
+    {
+      "authentic_experience": "Hotel Aurelio is an ultra-luxury chalet-hotel with just 19 suites, each featuring its own balcony or terrace. The design blends reclaimed timber with contemporary comforts, and the spa includes private treatments and a rooftop pool. The attached restaurant holds a Michelin star.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.aureliolech.com/en/",
+      "description": "5-star Superior directly on the Schlegelkopf slope. Floor-to-ceiling windows with mountain panoramas. World-class spa and chalet also available for exclusive booking.",
+      "highlights": "On-slope · Panoramic windows · Exclusive chalet available · Spa",
+      "id": "aurelio",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Hotel%20Aurelio%20Lech%20am%20Arlberg",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Hotel%20Aurelio%20Lech%20am%20Arlberg",
+      "name": "Hotel Aurelio",
+      "price": "$700–$1,200",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★★ Superior",
+      "tags": [
+        {
+          "label": "On the Slopes",
+          "type": "gold"
+        },
+        {
+          "label": "Floor-to-Ceiling Views",
+          "type": ""
+        },
+        {
+          "label": "World-Class Spa",
+          "type": "gold"
+        },
+        {
+          "label": "Exclusive",
+          "type": ""
+        }
+      ],
+      "trip_impact": "Aurelio is <strong>Lech's most exclusive address</strong>: for travelers who want palace-level luxury in an intimate setting. The small scale means personalized attention and an atmosphere that feels more private residence than hotel."
+    }
+  ],
+  "hotels_intro": {
+    "body": "Lech and its car-free satellite Oberlech represent the <strong>refined face of Austrian skiing</strong>. Where St. Anton parties, Lech polishes silver and recorks wine for tomorrow. The hotels here are often family-run for generations, combining genuine Tyrolean hospitality with standards that attract royalty (literally — Dutch and Jordanian royal families vacation here). Ski-in/ski-out access is effortless, and the village maintains a quiet elegance that feels increasingly rare in the modern Alps.",
+    "title": "Austrian Elegance in the Arlberg"
+  },
+  "id": "lech-2027",
+  "intro": {
+    "cinematic": {
+      "photo": "https://images.unsplash.com/photo-1491555103944-7c647fd857e6?w=1400&q=85&fit=crop",
+      "subtitle": "March 14–21, 2027 · A Group Adventure 20–30 Strong",
+      "title": "Welcome to <em style='color:#C9A84C;font-style:italic'>Lech</em>,<br/>Austria."
+    },
+    "highlights": [
+      {
+        "icon": "❄",
+        "text": "One of the snowiest resorts in the Alps — reliable conditions all season long.",
+        "title": "8m Average Snowfall"
+      },
+      {
+        "icon": "🏘",
+        "text": "A magical car-free hamlet above the village, accessible only by cable car. Pure fairy-tale atmosphere.",
+        "title": "Oberlech — Car-Free"
+      },
+      {
+        "icon": "⭐",
+        "text": "Rote Wand Chef’s Table (2★) and Griggeler Stuba (2★) — highest in any Austrian ski resort.",
+        "title": "4 Michelin Stars"
+      },
+      {
+        "icon": "👑",
+        "text": "Where the Dutch royal family holidays. Discreet, elegant, understated luxury.",
+        "title": "Royal Destination"
+      },
+      {
+        "icon": "⛷",
+        "text": "Legendary 22km ski circuit connecting Lech, Zürs, and Warth — one of the Alps’ great ski experiences.",
+        "title": "The White Ring"
+      },
+      {
+        "icon": "👨‍👩‍👧‍👦",
+        "text": "Gentle groomed runs, ski schools, heated pools, and a welcoming village — ideal for kids and families.",
+        "title": "Family Perfect"
+      }
+    ],
+    "photos": [
+      {
+        "caption": "Lech Valley",
+        "src": "https://images.unsplash.com/photo-1491555103944-7c647fd857e6?w=1400&q=85&fit=crop"
+      },
+      {
+        "caption": "On the Slopes",
+        "src": "https://images.unsplash.com/photo-1551524559-8af4e6624178?w=1200&q=85&fit=crop"
+      },
+      {
+        "caption": "Village Charm",
+        "src": "https://images.unsplash.com/photo-1548802673-380ab8ebc7b7?w=1200&q=85&fit=crop"
+      },
+      {
+        "caption": "Fresh Powder",
+        "src": "https://images.unsplash.com/photo-1520763185298-1b434c919102?w=1200&q=85&fit=crop"
+      },
+      {
+        "caption": "Alpine Panorama",
+        "src": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&q=85&fit=crop"
+      },
+      {
+        "caption": "Cosy Evenings",
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/First_Class_Ski_Resort_Arlberg_%28201246045%29.jpeg/1920px-First_Class_Ski_Resort_Arlberg_%28201246045%29.jpeg"
+      }
+    ],
+    "welcome": {
+      "body": "This March, we’re heading to the most refined ski village in Austria — and <strong>Lech am Arlberg is pure alpine elegance</strong>. Where St. Anton is the party, Lech is the quiet luxury. A chocolate-box village beside a meandering river, with <strong>8 meters of average annual snowfall</strong> making it one of the most snow-sure resorts in the Alps. The car-free hamlet of <strong>Oberlech</strong> floats above the village, accessible only by cable car, offering a magical atmosphere. Two restaurants hold <strong>2 Michelin stars each</strong>, and the historic Gasthof Post has welcomed guests since 1597. This is where the Dutch royal family skis. <strong>Same Ski Arlberg pass as St. Anton</strong> — 305km of linked pistes — but with a completely different energy.",
+      "label": "✦ A Message to the Group",
+      "title": "The Elegant Side of the Arlberg"
+    }
+  },
+  "name": "Lech am Arlberg",
+  "notes": "Best option for families wanting luxury + great food without the party scene. Linked to St. Anton via Ski Arlberg pass. No train station in Lech — taxi from Langen. Oberlech’s car-free atmosphere is a major draw. 8m average snowfall = most snow-sure option.",
+  "packing_categories": [
+    {
+      "icon": "⛷",
+      "id": "ski",
+      "items": [
+        "Ski jacket",
+        "Ski pants",
+        "Base layer top",
+        "Base layer bottoms",
+        "Ski socks (x5)",
+        "Ski gloves",
+        "Ski goggles",
+        "Ski helmet",
+        "Neck gaiter",
+        "Hand warmers"
+      ],
+      "title": "Ski Gear"
+    },
+    {
+      "icon": "👕",
+      "id": "cloth",
+      "items": [
+        "Fleece / mid-layer",
+        "Après-ski outfit",
+        "Dinner clothes (2★ nights)",
+        "Casual sweaters",
+        "Underwear (x7)",
+        "Warm hat",
+        "Jeans / casual pants",
+        "Slippers"
+      ],
+      "title": "Clothing"
+    },
+    {
+      "icon": "🕶",
+      "id": "access",
+      "items": [
+        "Sunscreen SPF 50+",
+        "Lip balm SPF",
+        "Sunglasses",
+        "Passport",
+        "Travel insurance docs",
+        "EU adapter",
+        "Power bank",
+        "Headphones"
+      ],
+      "title": "Accessories"
+    },
+    {
+      "icon": "💊",
+      "id": "health",
+      "items": [
+        "Prescription meds",
+        "Ibuprofen / Advil",
+        "Altitude meds",
+        "Blister plasters",
+        "Hand sanitizer",
+        "First aid kit"
+      ],
+      "title": "Health & Safety"
+    },
+    {
+      "icon": "🧒",
+      "id": "kids",
+      "items": [
+        "Children's ski helmet",
+        "Kids ski gloves",
+        "Warm underlayers",
+        "Kids' snow boots",
+        "Snacks for slopes",
+        "Tablet/games",
+        "Swim gear for pool"
+      ],
+      "title": "Kids' Essentials"
+    },
+    {
+      "icon": "📄",
+      "id": "docs",
+      "items": [
+        "Passport (valid 6mo+)",
+        "Ski pass confirmation",
+        "Hotel booking",
+        "Flight e-tickets",
+        "Travel insurance",
+        "€ cash",
+        "Credit card",
+        "Emergency contacts"
+      ],
+      "title": "Documents"
+    }
+  ],
+  "restaurants": [
+    {
+      "address": "Rote Wand Gourmet Hotel, Zug bei Lech",
+      "authentic_experience": "In a converted barn beside the hotel, Chef Joschi Walch operates one of Austria's most celebrated kitchens. The Chef's Table format — just 10 seats around an open kitchen — creates an intimate, theatrical experience. The menu changes constantly, driven by whatever arrives from foragers, farmers, and fishermen, cooked with technique that has earned two Gault Millau toques.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.rotewand.com/en/chefs-table/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "16–19 courses. Book 4–6 weeks ahead.",
+        "time": ""
+      },
+      "description": "Chef Julian Stieger (ex-NYC, Vienna, Copenhagen) in the old schoolhouse in Zug. 16–19 course alpine tasting menu. Design Hotels property. Hand-hewn sycamore and spruce interiors.",
+      "id": 1,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Rote%20Wand%20Chef%E2%80%99s%20Table%20Lech%20am%20Arlberg",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Rote%20Wand%20Chef%E2%80%99s%20Table%20Lech%20am%20Arlberg",
+      "name": "Rote Wand Chef’s Table",
+      "rating": "2 Michelin ⭐⭐",
+      "stars_display": "⭐⭐",
+      "tier": "star2",
+      "trip_impact": "The Chef's Table is <strong>Lech's ultimate dining experience</strong>: a multi-hour journey that feels personal and spontaneous despite the precision. Reservations are essential and require significant advance planning."
+    },
+    {
+      "address": "Burg Vital Resort, Oberlech",
+      "authentic_experience": "Set in the Burgvital Resort, Griggeler Stuba holds a Michelin star for cooking that balances tradition with innovation. The room is intimate and warm, and the kitchen emphasizes Austrian ingredients — Tyrolean beef, Alpine dairy, foraged herbs — prepared with contemporary finesse.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.burgvitalresort.com/en/restaurants/griggeler-stuba/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "Reserve with hotel. Wine pairing essential.",
+        "time": ""
+      },
+      "description": "At Burg Vital Resort in Oberlech. Austrian and international haute cuisine with seasonal focus. Part of a 4-restaurant offering backed by a world-class wine cellar.",
+      "id": 2,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Griggeler%20Stuba%20Lech%20am%20Arlberg",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Griggeler%20Stuba%20Lech%20am%20Arlberg",
+      "name": "Griggeler Stuba",
+      "rating": "2 Michelin ⭐⭐",
+      "stars_display": "⭐⭐",
+      "tier": "star2",
+      "trip_impact": "Griggeler Stuba is <strong>Michelin dining without the scene</strong>: serious food in a serene setting. Perfect for a celebratory dinner in Oberlech without descending to the village."
+    },
+    {
+      "address": "Gasthof Post, Dorf 11, Lech",
+      "authentic_experience": "The restaurant at Gasthof Post has been serving guests since the hotel opened in 1937. The cooking is classic Austrian — Wiener Schnitzel, Tafelspitz, Kaiserschmarrn — executed with standards that have remained consistent for decades. The wine cellar is exceptional.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.postlech.com/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "",
+        "time": ""
+      },
+      "description": "Chef Michael Spirk at the historic Gasthof Post. Traditional Austrian cuisine elevated with precision and quality ingredients. Warm, wood-panelled dining room.",
+      "id": 3,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Post%20Stuben%20Lech%20am%20Arlberg",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Post%20Stuben%20Lech%20am%20Arlberg",
+      "name": "Post Stuben",
+      "rating": "1 Michelin ⭐",
+      "stars_display": "⭐",
+      "tier": "star1",
+      "trip_impact": "Post Stuben is <strong>the tradition keeper</strong>: Austrian comfort food at its best, in a room that feels unchanged since the golden age of Arlberg skiing. Essential for at least one dinner."
+    },
+    {
+      "address": "Above Lech, accessible by ski",
+      "authentic_experience": "An on-mountain restaurant at 1,800 meters, Rüfialp offers both self-service and sit-down options. The terrace catches afternoon sun, and the kitchen turns out competent mountain fare alongside more refined dishes. It's a favorite stop on the ski-home route from Oberlech.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.ruefikopf.at/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "Lunch only. Arrive early for terrace.",
+        "time": ""
+      },
+      "description": "Charming mountain restaurant above Lech with beautiful sun terrace. Traditional alpine cuisine, home-baked bread, stunning valley views.",
+      "id": 4,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=R%C3%BCfialp%20Lech%20am%20Arlberg",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=R%C3%BCfialp%20Lech%20am%20Arlberg",
+      "name": "Rüfialp",
+      "rating": "Mountain Restaurant",
+      "stars_display": "🏔",
+      "tier": "bib",
+      "trip_impact": "Rüfialp is <strong>the sunny lunch choice</strong>: a place to linger with a bottle of wine and watch the afternoon light shift across the peaks. Less refined than the valley restaurants, but the location justifies everything."
+    },
+    {
+      "address": "Rote Wand Gourmet Hotel, Zug bei Lech",
+      "authentic_experience": "The casual restaurant at the Rote Wand complex specializes in fondue, raclette, and traditional cheese dishes. The atmosphere is warm and convivial, and the quality of ingredients — especially the cheeses — elevates what could be simple into something special.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.rotewand.com/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "Great group option. More relaxed.",
+        "time": ""
+      },
+      "description": "The Rote Wand’s legendary fondue restaurant in Zug. Traditional Vorarlberg cooking in a contemporary setting. Less formal than the Chef’s Table but equally delicious.",
+      "id": 5,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Rote%20Wand%20Living%20%28Fondue%29%20Lech%20am%20Arlberg",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Rote%20Wand%20Living%20%28Fondue%29%20Lech%20am%20Arlberg",
+      "name": "Rote Wand Living (Fondue)",
+      "rating": "Traditional Alpine",
+      "stars_display": "🧀",
+      "tier": "bib",
+      "trip_impact": "Rote Wand Fondue is <strong>the group dinner choice</strong>: perfect for a shared meal around bubbling pots. It captures the social essence of Alpine dining without the formality of the Chef's Table upstairs."
+    }
+  ],
+  "restaurants_intro": {
+    "body": "Lech has transformed into one of Austria's most compelling culinary destinations. The <strong>Rote Wand</strong> complex alone holds two restaurants of extraordinary quality, and the valley's hotels compete to deliver memorable meals. What sets Lech apart is the seamless integration of fine dining with Alpine traditions — you might eat a three-course lunch at 2,000 meters, then ski to fondue at sunset. The cooking here honors Austrian classics while embracing contemporary technique.",
+    "title": "Mountain Fine Dining"
+  },
+  "status": "published",
+  "tagline": "Alpine Elegance 2027",
+  "transportation": {
+    "flights": {
+      "options": [
+        {
+          "aircraft": "A340-300",
+          "airline": "SWISS International Air Lines · Non-Stop to Zurich",
+          "arrives": "7:20 AM +1",
+          "booking_label": "SWISS International Air Lines · Non-Stop to Zurich",
+          "booking_url": "https://www.swiss.com/",
+          "departs": "5:30 PM",
+          "destination": "ZRH",
+          "duration": "7h 50m",
+          "flight_number": "LX 17",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20ZRH%20on%202027-03-14%20through%202027-03-21",
+          "note": "Zurich is ~3hrs drive to Lech. Scenic drive through Arlberg region.",
+          "origin": "JFK",
+          "terminal": "T1",
+          "theme": "dark"
+        },
+        {
+          "aircraft": "B777-200",
+          "airline": "Austrian via Vienna to Innsbruck",
+          "arrives": "11:40 AM +1",
+          "booking_label": "Austrian via Vienna to Innsbruck",
+          "booking_url": "https://www.austrian.com/",
+          "departs": "6:15 PM",
+          "destination": "INN",
+          "duration": "~12h total",
+          "flight_number": "OS 88 + OS 907",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20INN%20on%202027-03-14%20through%202027-03-21",
+          "note": "Via Vienna. Innsbruck is ~1.5hrs to Lech. Closer but longer travel day.",
+          "origin": "JFK",
+          "terminal": "T1",
+          "theme": "blue"
+        }
+      ]
+    }
+  },
+  "updated_at": "2026-03-26T00:00:00Z"
+}

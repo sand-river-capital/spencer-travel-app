@@ -1,0 +1,288 @@
+{
+  "conditions": {
+    "packing": {
+      "items": [
+        {
+          "item": "Reef-safe sunscreen SPF 50+",
+          "note": "Strong equatorial sun"
+        },
+        {
+          "item": "Modest cover-ups",
+          "note": "Respectful dress for Stone Town (Islamic culture)"
+        },
+        {
+          "item": "Water shoes",
+          "note": "Essential for low-tide reef walking"
+        },
+        {
+          "item": "Snorkel gear",
+          "note": "Amazing marine life"
+        },
+        {
+          "item": "Lightweight long sleeves",
+          "note": "Sun protection + modest dress"
+        },
+        {
+          "item": "Insect repellent",
+          "note": "Mosquitos at dusk (malaria region)"
+        },
+        {
+          "item": "Antimalarial medication",
+          "note": "Consult your doctor before travel"
+        },
+        {
+          "item": "Wide-brim hat",
+          "note": "Strong equatorial sun"
+        },
+        {
+          "item": "Sarong / kikoi",
+          "note": "Traditional East African cover-up"
+        },
+        {
+          "item": "Headlamp / flashlight",
+          "note": "Stone Town's atmospheric evening streets"
+        },
+        {
+          "item": "Reef-safe bug spray",
+          "note": "For beach evenings"
+        },
+        {
+          "item": "Waterproof camera",
+          "note": "Capture the dhow sunsets"
+        }
+      ],
+      "title": "🎒 Beach Packing Essentials"
+    },
+    "section_title": "🌤️ Paradise Conditions",
+    "weather_essay": "<p>March in Zanzibar offers <strong>ideal tropical weather</strong> for a spring break adventure, sitting in the sweet spot between the short rains (November-December) and the long rains (April-May). Temperatures are consistently warm at 28-32°C (82-90°F), with the Indian Ocean providing refreshing sea breezes that make even the warmest afternoons pleasant. The water temperature hovers around a perfect 29°C (84°F) — warm enough for hours of swimming without ever feeling cold, yet refreshing enough to cool you down after time in the sun.</p>\n\n<p>Zanzibar's beaches feature some of the most <strong>distinctive sand in East Africa</strong>, characterized by its brilliant white color and remarkably fine, soft texture. This sand is primarily composed of <strong>coral fragments, foraminifera shells, and the calcium carbonate skeletons of marine organisms</strong> that have been ground down over thousands of years by wave action and biological processes. What makes Zanzibar's east coast beaches particularly special is the presence of <strong>extensive seagrass meadows</strong> just offshore, which act as natural sand factories — the marine organisms living in these seagrasses contribute continuously to sand production, keeping the beaches pristine and constantly renewed.</p>\n\n<p>The science behind Zanzibar's famous <strong>tidal phenomenon</strong> adds another layer of fascination to these beaches. The east coast experiences dramatic tidal swings of up to 4 meters (13 feet), which means the beach literally transforms throughout the day. At low tide, you can walk hundreds of meters out onto exposed sandbars and coral formations, watching local women harvest seaweed in the shallows. At high tide, the same beaches become perfect for swimming and snorkeling. This tidal cycle, driven by the moon's gravitational pull on the Indian Ocean, constantly reworks the sand, preventing stagnation and keeping the beaches in a state of dynamic equilibrium. The result is sand that's always fresh, always shifting, and always spectacularly white — a living geological process you can watch unfold twice daily.</p>"
+  },
+  "countdown": {
+    "label": "Spring Break Countdown",
+    "subtitle": "Thu, March 18, 2027 · JFK → Singapore → Zanzibar",
+    "target_datetime": "2027-03-18T20:00:00"
+  },
+  "country": "Tanzania",
+  "created_at": "2026-03-28T20:24:36.763103+00:00",
+  "created_by": "Spencer",
+  "dates_end": "2027-03-26",
+  "dates_start": "2027-03-18",
+  "flights": {
+    "options": [
+      {
+        "airline": "Singapore Airlines via Singapore",
+        "arrives": "Evening +1 (Zanzibar)",
+        "booking_label": "Singapore Airlines via Singapore",
+        "booking_url": "https://www.singaporeair.com/",
+        "departs": "10:25 AM",
+        "destination": "ZNZ",
+        "duration": "~24h total",
+        "flight_number": "SQ 25 + connection via NBO",
+        "id": "1",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20ZNZ%20on%202027-03-18%20through%202027-03-26",
+        "note": "Singapore Changi layover. Connect through Nairobi or Dar es Salaam to Zanzibar.",
+        "origin": "JFK",
+        "theme": "blue"
+      },
+      {
+        "airline": "Thai Airways via Bangkok",
+        "arrives": "Evening +1 (Zanzibar)",
+        "booking_label": "Thai Airways via Bangkok",
+        "booking_url": "https://www.thaiairways.com/",
+        "departs": "12:30 AM",
+        "destination": "ZNZ",
+        "duration": "~26h total",
+        "flight_number": "TG 501 + connections",
+        "id": "2",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20ZNZ%20on%202027-03-18%20through%202027-03-26",
+        "note": "Bangkok layover option. Connect via Nairobi or Dar es Salaam.",
+        "origin": "JFK",
+        "theme": "dark"
+      }
+    ]
+  },
+  "hero": {
+    "badge": "🌶️ Spring Break 2027",
+    "photo": "https://images.unsplash.com/photo-1586861203927-800a5acdcc4d?w=1400&q=85&fit=crop",
+    "stats": [
+      {
+        "label": "Guests",
+        "value": "15-20"
+      },
+      {
+        "label": "Years History",
+        "value": "1000+"
+      },
+      {
+        "label": "Spices",
+        "value": "🌶️"
+      },
+      {
+        "label": "Water Temp",
+        "value": "30°C"
+      }
+    ],
+    "subtitle": "March 18-26, 2027 · Stone Town · Pristine Beaches",
+    "title_line1": "Zanzibar,",
+    "title_line2": "Tanzania"
+  },
+  "hotels": {
+    "featured": {
+      "description": "<p><strong>Baraza Resort & Spa</strong> is a masterpiece of Swahili architecture, drawing inspiration from the legendary palaces of Zanzibar's sultans while delivering modern luxury at every turn. Set on the pristine Bwejuu Beach on Zanzibar's east coast, this boutique resort features just 30 villas — each one a private palace with hand-carved furniture, antique Zanzibari doors, and a private plunge pool overlooking the Indian Ocean.</p>\n\n<p>Every detail at Baraza tells a story of the Swahili Coast's rich heritage. The architecture features traditional <strong>baraza</strong> (the covered porches where Zanzibari families gather), intricate brass lanterns, and flowing Arabic calligraphy carved into coral stone walls. Yet this historical ambiance is seamlessly paired with contemporary comfort — air conditioning, rainfall showers, and beds so luxurious you might never want to leave. Step outside your villa and you're directly on one of the finest beaches in East Africa, with soft white sand stretching endlessly in both directions.</p>\n\n<p>Beyond the accommodations, Baraza offers <strong>experiences that immerse you in Zanzibari culture</strong>. The resort's Frangipani Spa is one of the largest in East Africa, featuring treatments using local spices and oils from the island's famous plantations. The infinity pool appears to merge with the ocean horizon. And the culinary program — from beachside grills to fine dining — showcases the extraordinary fusion of African, Arab, Indian, and Persian flavors that define Zanzibari cuisine. This is a place where you don't just witness history and culture — you live it, in absolute luxury.</p>",
+      "name": "Baraza Resort & Spa",
+      "photo": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1200&q=85&fit=crop"
+    },
+    "gallery": [
+      {
+        "caption": "Swahili Villa Architecture",
+        "photo": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=85&fit=crop"
+      },
+      {
+        "caption": "Private Pool Villa",
+        "photo": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=85&fit=crop"
+      },
+      {
+        "caption": "Bwejuu Beach",
+        "photo": "https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&q=85&fit=crop"
+      }
+    ],
+    "section_intro": "We've selected one of Zanzibar's most magnificent beachfront resorts — where Swahili architecture meets world-class luxury on the pristine east coast.",
+    "section_title": "🏨 Where We're Staying"
+  },
+  "id": "zanzibar-2027",
+  "intro": {
+    "cinematic": {
+      "photo": "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1400&q=85&fit=crop",
+      "subtitle": "March 18-26, 2027 · Spring Break Adventure",
+      "title": "Welcome to <em style='color:#DAA520;font-style:italic'>Zanzibar</em>"
+    },
+    "gallery": [
+      {
+        "caption": "Stone Town Architecture",
+        "photo": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=85&fit=crop"
+      },
+      {
+        "caption": "East Coast Beaches",
+        "photo": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=85&fit=crop"
+      },
+      {
+        "caption": "Spice Market Colors",
+        "photo": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=85&fit=crop"
+      },
+      {
+        "caption": "Sunset Dhow Cruise",
+        "photo": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=85&fit=crop"
+      }
+    ],
+    "welcome": {
+      "body": "Zanzibar is an <strong>intoxicating blend of cultures</strong> — African, Arab, Indian, and European influences woven together over a thousand years of trade. The island was once the world's <strong>spice capital</strong>, and the scent of cloves, nutmeg, and cinnamon still perfumes the air. We'll wander the labyrinthine streets of <strong>Stone Town</strong>, a UNESCO World Heritage site with carved wooden doors and crumbling Arabian palaces. Then we escape to the <strong>east coast beaches</strong> — powder white sand, dhow sailboats on turquoise water, and some of the best kitesurfing in Africa. This is where <strong>Freddie Mercury</strong> was born, where sultans built palaces, and where paradise still exists.",
+      "label": "✦ A Message to the Group",
+      "title": "Where Africa Meets Arabia"
+    }
+  },
+  "name": "Zanzibar",
+  "restaurants": {
+    "note": "<p><strong>📍 Group Dining:</strong> We'll be eating all meals together at the hotel each night. The resort's culinary team creates dishes that celebrate Zanzibar's position as the historic crossroads of African, Arab, Indian, and Persian trade routes. Expect fresh seafood cooked with local spices, traditional Swahili stews, and the famous Zanzibari pizza from the beachside grill. Special themed dinners — including a traditional Swahili feast and a spice-infused tasting menu — will be arranged exclusively for our group!</p>",
+    "section_intro": "All meals will be enjoyed together as a group at our resort. Baraza offers extraordinary Swahili-fusion cuisine that tells the story of Zanzibar's spice trade heritage.",
+    "section_title": "🍽️ Dining"
+  },
+  "status": "draft",
+  "tagline": "The Spice Island",
+  "theme": {
+    "accent_color": "#FF6347",
+    "gradient_end": "#DAA520",
+    "gradient_start": "#8B4513",
+    "primary_color": "#DAA520"
+  },
+  "transportation": {
+    "flights": {
+      "options": [
+        {
+          "airline": "Singapore Airlines via Singapore",
+          "arrives": "Evening +1 (Zanzibar)",
+          "booking_label": "Singapore Airlines via Singapore",
+          "booking_url": "https://www.singaporeair.com/",
+          "departs": "10:25 AM",
+          "destination": "ZNZ",
+          "duration": "~24h total",
+          "flight_number": "SQ 25 + connection via NBO",
+          "id": "1",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20ZNZ%20on%202027-03-18%20through%202027-03-26",
+          "note": "Singapore Changi layover. Connect through Nairobi or Dar es Salaam to Zanzibar.",
+          "origin": "JFK",
+          "theme": "blue"
+        },
+        {
+          "airline": "Thai Airways via Bangkok",
+          "arrives": "Evening +1 (Zanzibar)",
+          "booking_label": "Thai Airways via Bangkok",
+          "booking_url": "https://www.thaiairways.com/",
+          "departs": "12:30 AM",
+          "destination": "ZNZ",
+          "duration": "~26h total",
+          "flight_number": "TG 501 + connections",
+          "id": "2",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20ZNZ%20on%202027-03-18%20through%202027-03-26",
+          "note": "Bangkok layover option. Connect via Nairobi or Dar es Salaam.",
+          "origin": "JFK",
+          "theme": "dark"
+        }
+      ]
+    },
+    "ground_transport": {
+      "airport_to_hotel": {
+        "options": [
+          {
+            "cons": [],
+            "description": "Private vehicle to your accommodation. Air conditioned with English-speaking driver.",
+            "duration": "15 min to Stone Town, 60 min to east coast",
+            "id": "1",
+            "map_label": "Location",
+            "map_url": "https://www.google.com/search?q=Hotel%20Transfer",
+            "mode": "private_transfer",
+            "price_currency": "USD",
+            "price_estimate": "30-60",
+            "pros": [
+              "Affordable",
+              "Direct service",
+              "Local knowledge"
+            ],
+            "provider": "Hotel Transfer"
+          }
+        ],
+        "subtitle": "Arrival transfers",
+        "title": "✈️ Zanzibar Airport → 🏨 Hotel"
+      },
+      "hotel_to_airport": {
+        "options": [
+          {
+            "cons": [],
+            "description": "Most hotels arrange pickup. Book through reception.",
+            "duration": "15-60 minutes",
+            "id": "1",
+            "map_label": "Location",
+            "map_url": "https://www.google.com/search?q=Hotel%20Transfer",
+            "mode": "private_transfer",
+            "price_currency": "USD",
+            "price_estimate": "30-60",
+            "pros": [
+              "Reliable timing",
+              "Comfortable"
+            ],
+            "provider": "Hotel Transfer"
+          }
+        ],
+        "subtitle": "Departure transfers",
+        "title": "🏨 Hotel → ✈️ Zanzibar Airport"
+      },
+      "section_intro": "Zanzibar is compact but varied — Stone Town, beach resorts, and spice farms are all within reach by car or traditional dhow boat."
+    },
+    "section_subtitle": "Journey to the Spice Islands",
+    "section_title": "🌶️ Transportation"
+  },
+  "trip_type": "beach",
+  "updated_at": "2026-03-28T20:24:36.763116+00:00"
+}

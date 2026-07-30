@@ -1,0 +1,764 @@
+{
+  "apres_ski": [
+    {
+      "booking_label": "Website",
+      "booking_url": "https://thelondoner.at/",
+      "hours": "Afternoon through late night",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=The%20Londoner%20Kitzb%C3%BChel",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=The%20Londoner%20Kitzb%C3%BChel",
+      "name": "The Londoner",
+      "type": "Pub",
+      "vibe": "Kitzbühel's famous rowdy pub — long a fixture of the Hahnenkamm race-week scene, always packed."
+    },
+    {
+      "hours": "Evening",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Take%20Five%20Kitzb%C3%BChel",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Take%20Five%20Kitzb%C3%BChel",
+      "name": "Take Five",
+      "type": "Bar",
+      "vibe": "Central, lively bar popular with the international ski crowd — good mid-evening energy."
+    },
+    {
+      "hours": "Afternoon",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Praxmair%20Kitzb%C3%BChel",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Praxmair%20Kitzb%C3%BChel",
+      "name": "Praxmair",
+      "type": "Café/Bar",
+      "vibe": "Classic Austrian café-bar in the old town for a mellower start to the evening."
+    },
+    {
+      "hours": "From last lift into early evening",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Ki%20West%20Kitzb%C3%BChel",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Ki%20West%20Kitzb%C3%BChel",
+      "name": "Ki West",
+      "type": "Bar/Club",
+      "vibe": "Slopeside bar right at the base of the Hahnenkamm run — a lively first stop when the lifts close."
+    },
+    {
+      "hours": "Afternoon",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Streif%20Alm%20Kitzb%C3%BChel",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Streif%20Alm%20Kitzb%C3%BChel",
+      "name": "Streif Alm",
+      "type": "Bar",
+      "vibe": "Right on the famous Streif downhill course — big terrace, big crowds, big energy on sunny afternoons."
+    },
+    {
+      "hours": "Evening",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Half%20Pipe%20Bar%20Kitzb%C3%BChel",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Half%20Pipe%20Bar%20Kitzb%C3%BChel",
+      "name": "Half Pipe Bar",
+      "type": "Bar",
+      "vibe": "Central, easygoing spot in the old town for a relaxed nightcap after dinner."
+    }
+  ],
+  "booking_reminder": {
+    "icon": "⚠",
+    "text": "Zuma books up fast — reserve early. Tennerhof has only 39 rooms. The Londoner gets packed after 4 PM — no reservation needed."
+  },
+  "conditions": {
+    "days_open": "200+",
+    "lifts": "57",
+    "march": {
+      "base_snow": "60-100cm",
+      "summit_snow": "150-250cm",
+      "sunny_days": "~15-18",
+      "temp_range": "-5°C to 8°C"
+    },
+    "pistes": "233km",
+    "summit": "2,000m"
+  },
+  "conditions_intro": {
+    "body": "Kitzbühel sits at a relatively low altitude (800m base), which sometimes worries skiers. Don't overthink it. The resort invests heavily in snowmaking, March brings reliable coverage, and skiing extends up to 2,000m.",
+    "title": "Snow Confidence"
+  },
+  "countdown": {
+    "label": "Departure Countdown",
+    "subtitle": "Sun, March 14, 2027 · JFK → Innsbruck or Salzburg",
+    "target_datetime": "2027-03-14T17:00:00"
+  },
+  "country": "Austria",
+  "created_at": "2026-03-26T00:00:00Z",
+  "created_by": "Trip Organizer",
+  "dates_end": "2027-03-21",
+  "dates_start": "2027-03-14",
+  "flights": {
+    "options": [
+      {
+        "aircraft": "A340",
+        "airline": "Lufthansa via Munich",
+        "arrives": "10:00 AM +1 (Salzburg)",
+        "booking_label": "Lufthansa via Munich",
+        "booking_url": "https://www.lufthansa.com/",
+        "departs": "5:00 PM",
+        "destination": "MUC",
+        "duration": "~11h total",
+        "flight_number": "LH 401 + connection",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20MUC%20on%202027-03-14%20through%202027-03-21",
+        "note": "Munich → Salzburg by train (1.5hrs) or short flight. Salzburg is 1.5hrs from Kitzbühel.",
+        "origin": "JFK",
+        "terminal": "T1",
+        "theme": "dark"
+      },
+      {
+        "aircraft": "B777",
+        "airline": "Austrian via Vienna to Innsbruck",
+        "arrives": "~12:00 PM +1 (Innsbruck)",
+        "booking_label": "Austrian via Vienna to Innsbruck",
+        "booking_url": "https://www.austrian.com/",
+        "departs": "6:15 PM",
+        "destination": "INN",
+        "duration": "~12h total",
+        "flight_number": "OS 88 + OS connection",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20INN%20on%202027-03-14%20through%202027-03-21",
+        "note": "Via Vienna. Innsbruck is ~1.5hrs from Kitzbühel by car or train.",
+        "origin": "JFK",
+        "terminal": "T1",
+        "theme": "blue"
+      }
+    ]
+  },
+  "hero": {
+    "badge": "🏆 Hahnenkamm Ski Trip 2027",
+    "photo": "https://images.unsplash.com/photo-1551524559-8af4e6624178?w=1400&q=85&fit=crop",
+    "stats": [
+      {
+        "label": "Guests",
+        "value": "20–30"
+      },
+      {
+        "label": "Pistes",
+        "value": "233km"
+      },
+      {
+        "label": "Restaurants",
+        "value": "6"
+      },
+      {
+        "label": "Hotels",
+        "value": "8"
+      },
+      {
+        "label": "SZG Transfer",
+        "value": "∼1.5 hrs"
+      }
+    ],
+    "subtitle": "March 14, 2027 · JFK → Innsbruck/Salzburg · Kitzbüheler Alpen",
+    "title_line1": "Kitzbühel,",
+    "title_line2": "Austria"
+  },
+  "hotels": [
+    {
+      "authentic_experience": "Walking into the Tennerhof isn't like checking into a hotel — it's like being welcomed into a centuries-old family estate. The Haas family has operated this property since 1679, and you'll feel it in every detail: antique furniture passed down through generations, staff who greet you by name by your second morning.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.tennerhof.com/",
+      "description": "The most charming 5-star in Kitzbühel. Only 39 rooms in a 1679 estate with family antiques. Indoor and outdoor heated pools, panoramic views of the Hahnenkamm, and an award-winning gourmet restaurant (30+ years of accolades).",
+      "highlights": "39 rooms · Since 1679 · 2 pools · Award-winning restaurant · Hahnenkamm views",
+      "id": "tennerhof",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Hotel%20Tennerhof%20%28Relais%20%26%20Ch%C3%A2teaux%29%20Kitzb%C3%BChel",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Hotel%20Tennerhof%20%28Relais%20%26%20Ch%C3%A2teaux%29%20Kitzb%C3%BChel",
+      "name": "Hotel Tennerhof (Relais & Châteaux)",
+      "price": "$500–$900",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★★",
+      "tags": [
+        {
+          "label": "Relais & Châteaux",
+          "type": "gold"
+        },
+        {
+          "label": "Indoor + Outdoor Pool",
+          "type": ""
+        },
+        {
+          "label": "Award-Winning Dining",
+          "type": "gold"
+        },
+        {
+          "label": "Since 1679",
+          "type": ""
+        }
+      ],
+      "trip_impact": "Staying here sets a different tone for the week. The half-board option means at least one gourmet meal daily, the spa becomes your evening ritual. The tradeoff: it's a 10-minute walk or quick taxi to the village center."
+    },
+    {
+      "authentic_experience": "The White Horse sits dead-center in Kitzbühel's medieval pedestrian zone, which means stepping outside your door puts you immediately into cobblestone streets, shop windows, and café life. Rooms blend contemporary design with historic bones.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.roesslkitz.at/en/",
+      "description": "Leading Hotels of the World member in the heart of Kitzbühel. 45 rooms blending modern design with historic structure. Home to the famous Zuma Restaurant (Japanese robata grill, sushi bar). Walking distance to Hahnenkamm cable car.",
+      "highlights": "45 rooms · Zuma Restaurant · Central location · Design + heritage",
+      "id": "weisses-roessl",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Hotel%20Weisses%20R%C3%B6ssl%20Kitzb%C3%BChel",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Hotel%20Weisses%20R%C3%B6ssl%20Kitzb%C3%BChel",
+      "name": "Hotel Weisses Rössl",
+      "price": "$400–$700",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★★",
+      "tags": [
+        {
+          "label": "Leading Hotels of the World",
+          "type": "gold"
+        },
+        {
+          "label": "Zuma Restaurant",
+          "type": "gold"
+        },
+        {
+          "label": "Central Village",
+          "type": ""
+        },
+        {
+          "label": "Design Hotel",
+          "type": ""
+        }
+      ],
+      "trip_impact": "This is the social choice. You'll bump into people constantly, the après-ski starts as soon as you're back in town. The Hahnenkamm cable car is a 5-minute walk."
+    },
+    {
+      "authentic_experience": "Set on its own championship golf course with the Alps as a backdrop, the Grand Tirolia is the space-and-serenity option. This isn't in the village — it's above it, with sweeping views and room to breathe. The 6-sauna wellness complex is resort-scale.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.hommage-hotels.com/en/grand-tirolia-kitzbuehel/our-hotel",
+      "description": "Set on an 18-hole championship golf course with panoramic Alpine views. Indoor and outdoor pools, 6 saunas, massage rooms, and an Austrian restaurant. Slightly outside town — peaceful and spacious.",
+      "highlights": "18-hole golf course · 2 pools · 6 saunas · Alpine panorama",
+      "id": "grand-tirolia",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Grand%20Tirolia%20Kitzb%C3%BChel",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Grand%20Tirolia%20Kitzb%C3%BChel",
+      "name": "Grand Tirolia",
+      "price": "$400–$650",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★★",
+      "tags": [
+        {
+          "label": "Golf Course",
+          "type": "gold"
+        },
+        {
+          "label": "Indoor + Outdoor Pool",
+          "type": ""
+        },
+        {
+          "label": "6 Saunas",
+          "type": ""
+        },
+        {
+          "label": "Mountain Views",
+          "type": "gold"
+        }
+      ],
+      "trip_impact": "Staying here means you'll drive or shuttle into town (15 minutes), but you'll also have the quietest evenings and most relaxed mornings. The tradeoff: you're not walking to après-ski."
+    },
+    {
+      "authentic_experience": "A modern counterpoint to Kitzbühel's more traditional chalet-style hotels — clean design, a genuinely good spa, and a relaxed, sporty crowd in the lobby.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.hotel-kitzhof.com/",
+      "description": "A 4-star-superior design hotel about a 5-minute walk from the center of town, with an indoor pool, sauna, and steam bath. The hotel runs its own shuttle to the lifts, so the short walk to town isn't a real tradeoff.",
+      "highlights": "~160 rooms · Design-forward · Spa + indoor pool · Free ski shuttle",
+      "id": "kitzhof",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Hotel%20Kitzhof%20Mountain%20Design%20Resort%20Kitzb%C3%BChel",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Hotel%20Kitzhof%20Mountain%20Design%20Resort%20Kitzb%C3%BChel",
+      "name": "Hotel Kitzhof Mountain Design Resort",
+      "price": "Inquire",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★S",
+      "tags": [
+        {
+          "label": "Design Hotel",
+          "type": "gold"
+        },
+        {
+          "label": "Indoor Pool + Spa",
+          "type": ""
+        },
+        {
+          "label": "5-min walk to center",
+          "type": ""
+        },
+        {
+          "label": "Ski shuttle included",
+          "type": ""
+        }
+      ],
+      "trip_impact": "Worth a look for the group: a friend of Jason's works here, so it may be possible to get some extra help sorting out rooms or logistics for us — worth asking about before booking elsewhere."
+    },
+    {
+      "authentic_experience": "Traditional Tyrolean elegance right where the Streif ends — you can watch the gondolas glide overhead from the garden and terrace.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.hotel-kaiserhof.at/en/kitzbuehel/",
+      "description": "Sits directly next to the Hahnenkamm cable car and the legendary Streif downhill run, with a full spa and indoor pool. A quiet, central location — five minutes on foot from the old town.",
+      "highlights": "4-star superior · Ski-lift adjacent · Indoor pool + spa",
+      "id": "kaiserhof",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Hotel%20Kaiserhof%20Kitzb%C3%BChel%20Kitzb%C3%BChel",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Hotel%20Kaiserhof%20Kitzb%C3%BChel%20Kitzb%C3%BChel",
+      "name": "Hotel Kaiserhof Kitzbühel",
+      "price": "Inquire",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★S",
+      "tags": [
+        {
+          "label": "Right at Hahnenkamm lift",
+          "type": "gold"
+        },
+        {
+          "label": "Indoor Pool + Spa",
+          "type": ""
+        },
+        {
+          "label": "5-min walk to center",
+          "type": ""
+        }
+      ],
+      "trip_impact": "One of the closest options to the lifts themselves — minimal transfer time each morning."
+    },
+    {
+      "authentic_experience": "Old-world charm with genuinely good wellness facilities — a cozy, characterful alternative to the bigger resort hotels.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.tiefenbrunner1810.at/en/",
+      "description": "A 200-year-old family-run townhouse hotel right in the heart of Kitzbühel, with a panoramic indoor pool, sauna, private garden, and two on-site restaurants (Rosshimmel and Goldene Gams).",
+      "highlights": "76 rooms · Historic + modern · 5-min walk to lifts",
+      "id": "tiefenbrunner",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Hotel%20Tiefenbrunner%201810%20Kitzb%C3%BChel",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Hotel%20Tiefenbrunner%201810%20Kitzb%C3%BChel",
+      "name": "Hotel Tiefenbrunner 1810",
+      "price": "Inquire",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★",
+      "tags": [
+        {
+          "label": "Family-run since 1810",
+          "type": "gold"
+        },
+        {
+          "label": "Indoor Pool + Spa",
+          "type": ""
+        },
+        {
+          "label": "2 restaurants",
+          "type": ""
+        }
+      ],
+      "trip_impact": "Central enough to walk everywhere in town, with two solid restaurants on-site for a low-key dinner night."
+    },
+    {
+      "authentic_experience": "About as central and historic as it gets in Kitzbühel — individually furnished rooms, an open fireplace at the bar, and centuries of history in the walls.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.greifkitz.at/en/",
+      "description": "A traditional family-run hotel in a building first documented in 1270, right in Kitzbühel's old town (Vorderstadt). Kitzbühel's casino is in the same building, and it's a five-minute walk to the Hahnenkamm cable car.",
+      "highlights": "~37 rooms · Old-town location · 5-min walk to lifts",
+      "id": "goldener-greif",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Hotel%20Goldener%20Greif%20Kitzb%C3%BChel",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Hotel%20Goldener%20Greif%20Kitzb%C3%BChel",
+      "name": "Hotel Goldener Greif",
+      "price": "Inquire",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★",
+      "tags": [
+        {
+          "label": "Historic (since 1270)",
+          "type": "gold"
+        },
+        {
+          "label": "Family-run since 1897",
+          "type": ""
+        },
+        {
+          "label": "Casino on-site",
+          "type": ""
+        }
+      ],
+      "trip_impact": "Great option for anyone who wants to be right in the middle of the old town, steps from restaurants and shops."
+    },
+    {
+      "authentic_experience": "Named for a genuine piece of Kitzbühel skiing history, with a warm, personal feel that comes from generations of the same family running it.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.dasreisch.com/en",
+      "description": "A 4-star hotel in the heart of Kitzbühel, founded by Franz Reisch — ski pioneer and former mayor of the town. Individually designed rooms, an à la carte restaurant, and the Body & Soul wellness area with sauna and steam bath.",
+      "highlights": "~38 rooms · Central · 5-min walk to lifts",
+      "id": "das-reisch",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Das%20Reisch%20Kitzb%C3%BChel",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Das%20Reisch%20Kitzb%C3%BChel",
+      "name": "Das Reisch",
+      "price": "Inquire",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★",
+      "tags": [
+        {
+          "label": "Since 1912",
+          "type": "gold"
+        },
+        {
+          "label": "Body & Soul spa",
+          "type": ""
+        },
+        {
+          "label": "Spencer stayed here (Mar 2026)",
+          "type": "gold"
+        }
+      ],
+      "trip_impact": "Jason stayed here in March 2026 and can speak to it directly — worth asking him before booking elsewhere."
+    }
+  ],
+  "hotels_intro": {
+    "body": "Kitzbühel offers something rare: a genuine medieval village surrounded by world-class skiing. Where you stay shapes your experience — whether that's waking up in a centuries-old estate, stepping directly onto cobblestone streets, or retreating to your own Alpine resort.",
+    "title": "Finding the Right Fit"
+  },
+  "id": "kitz-2027",
+  "intro": {
+    "cinematic": {
+      "photo": "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=1400&q=85&fit=crop",
+      "subtitle": "March 14–21, 2027 · A Group Adventure 20–30 Strong",
+      "title": "Welcome to <em style='color:#C9A84C;font-style:italic'>Kitzbühel</em>,<br/>Austria."
+    },
+    "highlights": [
+      {
+        "icon": "🏆",
+        "text": "Home of the Streif — the most famous and feared downhill in World Cup skiing. 860m drop, 85% gradient.",
+        "title": "The Hahnenkamm"
+      },
+      {
+        "icon": "🏰",
+        "text": "Medieval cobblestone streets, painted facades, and a year-round community — not just a resort.",
+        "title": "800-Year-Old Town"
+      },
+      {
+        "icon": "⛷",
+        "text": "Two linked ski areas: Hahnenkamm and Kitzbüheler Horn. 200+ days of skiing per year.",
+        "title": "233km of Pistes"
+      },
+      {
+        "icon": "🍣",
+        "text": "The global Japanese restaurant brand has an outpost at Hotel Weisses Rössl — sushi, robata grill, and cocktails.",
+        "title": "Zuma Restaurant"
+      },
+      {
+        "icon": "💰",
+        "text": "5-star hotels from $400–500/night. Euro pricing keeps this well below Swiss equivalents.",
+        "title": "Austrian Value"
+      },
+      {
+        "icon": "⛳",
+        "text": "Championship golf course, lake swimming, 1,200km of hiking trails — not just a winter town.",
+        "title": "Year-Round Destination"
+      }
+    ],
+    "photos": [
+      {
+        "caption": "Alpine Panorama",
+        "src": "https://images.unsplash.com/photo-1520443240718-fce21901db79?w=1200&q=85&fit=crop"
+      },
+      {
+        "caption": "Mountain Majesty",
+        "src": "https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?w=1200&q=85&fit=crop"
+      },
+      {
+        "caption": "Powder Skiing",
+        "src": "https://images.unsplash.com/photo-1551524559-8af4e6624178?w=1200&q=85&fit=crop"
+      },
+      {
+        "caption": "Tyrolean Alps",
+        "src": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&q=85&fit=crop"
+      },
+      {
+        "caption": "Luxury Lodge",
+        "src": "https://images.unsplash.com/photo-1476842634003-7dcca8f832de?w=1400&q=85&fit=crop"
+      },
+      {
+        "caption": "Alpine Village",
+        "src": "https://images.unsplash.com/photo-1418985991508-e47386d96a71?w=1200&q=85&fit=crop"
+      }
+    ],
+    "welcome": {
+      "body": "This March, we’re heading to one of the most storied ski towns in the world — and <strong>Kitzbühel delivers like nowhere else</strong>. This 800-year-old medieval town is a living postcard of cobblestone streets, painted facades, and Austrian charm — but don’t let the fairy-tale looks fool you. This is home to the <strong>Hahnenkamm — the most legendary downhill race in World Cup skiing</strong>. The Streif run drops 860m over 3.3km with gradients up to 85%. Beyond the famous race course, <strong>233km of varied pistes</strong> serve every level, and the town itself is a year-round destination with <strong>designer boutiques, Zuma Restaurant, and a vibrant social scene</strong>. All at Austrian prices.",
+      "label": "✦ A Message to the Group",
+      "title": "Medieval Charm Meets World-Class Racing"
+    }
+  },
+  "name": "Kitzbühel",
+  "notes": "Great all-rounder. Medieval town charm + Zuma Restaurant is a unique combination. No Michelin stars on-slope but strong GaultMillau scene. Nearest airports are Salzburg (1.5hrs) and Innsbruck (1.5hrs) — no direct flights from JFK to either. Train station in town. More affordable than Swiss options.",
+  "packing_categories": [
+    {
+      "icon": "⛷",
+      "id": "ski",
+      "items": [
+        "Ski jacket",
+        "Ski pants",
+        "Base layer top",
+        "Base layer bottoms",
+        "Ski socks (x5)",
+        "Ski gloves",
+        "Ski goggles",
+        "Ski helmet",
+        "Neck gaiter",
+        "Hand warmers"
+      ],
+      "title": "Ski Gear"
+    },
+    {
+      "icon": "👕",
+      "id": "cloth",
+      "items": [
+        "Fleece / mid-layer",
+        "Après-ski outfit",
+        "Dinner clothes",
+        "Casual sweaters",
+        "Underwear (x7)",
+        "Warm hat",
+        "Jeans / casual pants",
+        "Nice shoes (medieval town walks)"
+      ],
+      "title": "Clothing"
+    },
+    {
+      "icon": "🕶",
+      "id": "access",
+      "items": [
+        "Sunscreen SPF 50+",
+        "Lip balm SPF",
+        "Sunglasses",
+        "Passport",
+        "Travel insurance docs",
+        "EU adapter",
+        "Power bank",
+        "Headphones"
+      ],
+      "title": "Accessories"
+    },
+    {
+      "icon": "💊",
+      "id": "health",
+      "items": [
+        "Prescription meds",
+        "Ibuprofen / Advil",
+        "Altitude meds",
+        "Blister plasters",
+        "Hand sanitizer",
+        "First aid kit"
+      ],
+      "title": "Health & Safety"
+    },
+    {
+      "icon": "🧒",
+      "id": "kids",
+      "items": [
+        "Children's ski helmet",
+        "Kids ski gloves",
+        "Warm underlayers",
+        "Kids' snow boots",
+        "Snacks for slopes",
+        "Tablet/games",
+        "Swim gear for pool"
+      ],
+      "title": "Kids' Essentials"
+    },
+    {
+      "icon": "📄",
+      "id": "docs",
+      "items": [
+        "Passport (valid 6mo+)",
+        "Ski pass confirmation",
+        "Hotel booking",
+        "Flight e-tickets",
+        "Travel insurance",
+        "€ cash",
+        "Credit card",
+        "Emergency contacts"
+      ],
+      "title": "Documents"
+    }
+  ],
+  "restaurants": [
+    {
+      "address": "Hotel Tennerhof, Griesenauweg 26, Kitzbühel",
+      "authentic_experience": "Thirty years of culinary awards don't happen by accident. The Tennerhof's restaurant is where Austrian technique meets mountain-sourced ingredients, and the result is food that feels rooted in place.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.tennerhof.com/en/culinary.html",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "Half-board available for hotel guests.",
+        "time": ""
+      },
+      "description": "At Relais & Châteaux Hotel Tennerhof. Over 30 years of GaultMillau and culinary awards. Austrian and international fine dining with mountain-sourced ingredients.",
+      "id": 1,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Tennerhof%20Gourmet%20Restaurant%20Kitzb%C3%BChel",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Tennerhof%20Gourmet%20Restaurant%20Kitzb%C3%BChel",
+      "name": "Tennerhof Gourmet Restaurant",
+      "rating": "Award-Winning",
+      "stars_display": "🏅",
+      "tier": "bib",
+      "trip_impact": "This is your special-occasion dinner — the one where the whole group dresses up and takes their time. Book for a night when nobody has early-morning ambitions."
+    },
+    {
+      "address": "Hotel Weisses Rössl, Hinterstadt 2, Kitzbühel",
+      "authentic_experience": "Yes, it's the same Zuma from London, Dubai, Miami — but that's precisely the point. In a ski town dominated by schnitzel and fondue, Zuma is a shock of contemporary sophistication: robata-grilled wagyu, sashimi platters, Japanese whisky flights.",
+      "booking_label": "Reserve",
+      "booking_url": "https://zumarestaurant.com/locations/kitzbuhel/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "Opens 6 PM. Reserve well ahead — very popular.",
+        "time": ""
+      },
+      "description": "The legendary global Japanese brand at Hotel Weisses Rössl. Sushi bar, robata grill, and contemporary Japanese dishes. Open from 6 PM. One of the hottest tables in town.",
+      "id": 2,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Zuma%20Kitzb%C3%BChel%20Kitzb%C3%BChel",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Zuma%20Kitzb%C3%BChel%20Kitzb%C3%BChel",
+      "name": "Zuma Kitzbühel",
+      "rating": "Global Japanese",
+      "stars_display": "🍣",
+      "tier": "bib",
+      "trip_impact": "Zuma is your 'we're not in Austria anymore' night. Book at least a week ahead; this is the hardest table in town."
+    },
+    {
+      "address": "Schwarzer Adler, Florianigasse 15, Kitzbühel",
+      "authentic_experience": "If you want to eat like a well-off Tyrolean family in the 1900s, Neuwirt is the experience. Three traditional wood-paneled dining rooms serve refined Austrian cuisine — venison with lingonberries, käsespätzle with crispy onions.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.neuwirtkitz.com/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "",
+        "time": ""
+      },
+      "description": "Award-winning restaurant at Schwarzer Adler hotel. Three traditional wooden dining rooms serving refined Austrian cuisine in the heart of the medieval center.",
+      "id": 3,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Neuwirt%20Kitzb%C3%BChel",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Neuwirt%20Kitzb%C3%BChel",
+      "name": "Neuwirt",
+      "rating": "Award-Winning Austrian",
+      "stars_display": "🏅",
+      "tier": "bib",
+      "trip_impact": "Neuwirt grounds the trip in place. After a few days, you'll appreciate a meal that isn't trying to be international — just excellent Austrian cooking."
+    },
+    {
+      "address": "Bichlhof, Kitzbühel outskirts",
+      "authentic_experience": "Slightly outside town, Bichlhof is where Austrian chefs show off without shouting about it. The menu leans on Tyrolean producers, some ingredients are made in-house.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.bichlhof.at/en/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "Slightly outside town. Half-board option.",
+        "time": ""
+      },
+      "description": "At Sport-Wellnesshotel Bichlhof. Gourmet Austrian and international cuisine, extensive wine list. Mostly Tyrolean producers, some ingredients homemade. Beautiful mountain setting.",
+      "id": 4,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Bichlhof%20Gourmet%20Restaurant%20Kitzb%C3%BChel",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Bichlhof%20Gourmet%20Restaurant%20Kitzb%C3%BChel",
+      "name": "Bichlhof Gourmet Restaurant",
+      "rating": "GaultMillau",
+      "stars_display": "🏅",
+      "tier": "bib",
+      "trip_impact": "A lower-key alternative to the Tennerhof if you want gourmet without the formality. Good midweek option."
+    },
+    {
+      "address": "Franz-Reisch-Straße 4, Kitzbühel",
+      "authentic_experience": "Every ski town has its legendary après-ski bar. In Kitzbühel, it's The Londoner — a British-pub-meets-nightclub hybrid that's been the epicenter of ski-town nightlife for decades.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.thelondoner.at/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "No reservation needed. Gets busy after 4 PM.",
+        "time": ""
+      },
+      "description": "Kitzbühel’s most famous après-ski bar and nightclub. Live DJs, dancing, and cocktails in the heart of the medieval town. The social epicenter of Kitzbühel nightlife.",
+      "id": 5,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=The%20Londoner%20%28Apr%C3%A8s-Ski%29%20Kitzb%C3%BChel",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=The%20Londoner%20%28Apr%C3%A8s-Ski%29%20Kitzb%C3%BChel",
+      "name": "The Londoner (Après-Ski)",
+      "rating": "Legendary Bar",
+      "stars_display": "🍺",
+      "tier": "bib",
+      "trip_impact": "Mandatory for at least one big group night out. Don't overthink it — just show up after skiing and see what happens."
+    },
+    {
+      "address": "Schlosshotel Kitzbühel, Ried Kaps 7, 6370 Kitzbühel",
+      "authentic_experience": "An unexpected but well-executed pairing — Japanese fine dining inside a genuine Tyrolean castle hotel.",
+      "booking_label": "Reserve",
+      "booking_url": "https://offers.schlosshotel-kitzbuehel.com/en/rozusushi",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "",
+        "time": ""
+      },
+      "description": "Kitzbühel's only Alpine sushi restaurant, inside the 5-star Schlosshotel Kitzbühel — Japanese precision paired with an elegant Alpine-lodge setting. A distinctive change of pace from the traditional Austrian dinners elsewhere on this list.",
+      "id": 6,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Rozu%20Sushi%20Lounge%20%28Schlosshotel%20Kitzb%C3%BChel%29%20Kitzb%C3%BChel",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Rozu%20Sushi%20Lounge%20%28Schlosshotel%20Kitzb%C3%BChel%29%20Kitzb%C3%BChel",
+      "name": "Rozu Sushi Lounge (Schlosshotel Kitzbühel)",
+      "rating": "Recommended",
+      "stars_display": "🍣",
+      "tier": "bib",
+      "trip_impact": "A good option for a night the group wants something different from heavy Austrian fare — book ahead, it's a small, in-demand room."
+    }
+  ],
+  "restaurants_intro": {
+    "body": "Kitzbühel punches well above its weight class for food. The dining scene mixes traditional Tyrolean cuisine with unexpected sophistication — including a Zuma outpost for when you've had enough schnitzel.",
+    "title": "Eating Well in the Alps"
+  },
+  "status": "published",
+  "tagline": "Hahnenkamm & Alpine Glamour 2027",
+  "transportation": {
+    "flights": {
+      "options": [
+        {
+          "aircraft": "A340",
+          "airline": "Lufthansa via Munich",
+          "arrives": "10:00 AM +1 (Salzburg)",
+          "booking_label": "Lufthansa via Munich",
+          "booking_url": "https://www.lufthansa.com/",
+          "departs": "5:00 PM",
+          "destination": "MUC",
+          "duration": "~11h total",
+          "flight_number": "LH 401 + connection",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20MUC%20on%202027-03-14%20through%202027-03-21",
+          "note": "Munich → Salzburg by train (1.5hrs) or short flight. Salzburg is 1.5hrs from Kitzbühel.",
+          "origin": "JFK",
+          "terminal": "T1",
+          "theme": "dark"
+        },
+        {
+          "aircraft": "B777",
+          "airline": "Austrian via Vienna to Innsbruck",
+          "arrives": "~12:00 PM +1 (Innsbruck)",
+          "booking_label": "Austrian via Vienna to Innsbruck",
+          "booking_url": "https://www.austrian.com/",
+          "departs": "6:15 PM",
+          "destination": "INN",
+          "duration": "~12h total",
+          "flight_number": "OS 88 + OS connection",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20INN%20on%202027-03-14%20through%202027-03-21",
+          "note": "Via Vienna. Innsbruck is ~1.5hrs from Kitzbühel by car or train.",
+          "origin": "JFK",
+          "terminal": "T1",
+          "theme": "blue"
+        }
+      ]
+    }
+  },
+  "updated_at": "2026-03-26T00:00:00Z"
+}

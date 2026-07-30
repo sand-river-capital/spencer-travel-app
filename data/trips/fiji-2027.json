@@ -1,0 +1,314 @@
+{
+  "conditions": {
+    "packing": {
+      "items": [
+        {
+          "item": "Reef-safe sunscreen SPF 50+",
+          "note": "Protect the coral — reef-safe required"
+        },
+        {
+          "item": "Snorkel gear",
+          "note": "Essential for Fiji's famous reefs"
+        },
+        {
+          "item": "Underwater camera / GoPro",
+          "note": "Capture the soft coral colors"
+        },
+        {
+          "item": "Sulu / sarong",
+          "note": "Traditional Fijian wrap — respectful village visits"
+        },
+        {
+          "item": "Light rain jacket",
+          "note": "For occasional tropical showers"
+        },
+        {
+          "item": "Water shoes",
+          "note": "For coral and reef walking"
+        },
+        {
+          "item": "Dry bag",
+          "note": "Island-hopping boat excursions"
+        },
+        {
+          "item": "Insect repellent",
+          "note": "For evening mosquitos"
+        },
+        {
+          "item": "Polarized sunglasses",
+          "note": "See through the crystal water"
+        },
+        {
+          "item": "Modest clothing",
+          "note": "For village visits — shoulders covered"
+        },
+        {
+          "item": "Motion sickness remedy",
+          "note": "For island-hopping boats"
+        },
+        {
+          "item": "Reusable water bottle",
+          "note": "Stay hydrated — Fiji water optional 😉"
+        }
+      ],
+      "title": "🎒 Beach Packing Essentials"
+    },
+    "section_title": "🌤️ Paradise Conditions",
+    "weather_essay": "<p>Late March in Fiji marks the <strong>tail end of the wet season</strong>, offering a sweet spot where the islands remain lush and green while rainfall becomes increasingly rare. Temperatures are ideal at 26-30°C (79-86°F), with humidity that feels tropical but not oppressive. The water temperature hovers around a perfect 28°C (82°F), warm enough for unlimited snorkeling without ever feeling cold. The trade winds provide natural cooling, and any brief showers that do occur typically arrive in short afternoon bursts that clear quickly, leaving behind spectacular rainbows arching over the lagoons.</p>\n\n<p>Fiji's beaches display a fascinating <strong>variety of sand colors and compositions</strong> that tell the geological story of these volcanic islands. The primary white sand beaches are composed of <strong>coral fragments, foraminifera shells, and the calcareous remains of coralline algae</strong> — the same biogenic sand-making processes found across the tropical Pacific. However, Fiji's volcanic origins add another dimension: on some islands, you'll find beaches with <strong>subtle golden or even dark volcanic mineral streaks</strong>, where olivine, magnetite, and other volcanic minerals mix with the coral sand, creating unique two-tone beaches that shift color depending on the tide.</p>\n\n<p>What makes Fiji's sand production particularly prolific is the extraordinary health of its <strong>soft coral reef systems</strong>. Unlike hard corals that build solid calcium carbonate structures, Fiji's legendary soft corals are constantly shedding calcium carbonate spicules — tiny needle-like structures that eventually break down into incredibly fine, flour-soft sand. These soft corals come in every color imaginable — purple, pink, orange, yellow — and their continuous growth and shedding creates sand that's not just white but subtly iridescent when the sunlight catches the microscopic spicule fragments. Combine this with Fiji's tradition of marine conservation (the Fijians have protected these reefs for generations through traditional <em>tabu</em> fishing bans), and you have beaches that are literally healthier and more beautiful because of the vibrant coral life just offshore. Walk on a Fijian beach at sunset, and you're walking on the accumulated remains of one of Earth's most spectacular marine ecosystems.</p>"
+  },
+  "countdown": {
+    "label": "Spring Break Countdown",
+    "subtitle": "Thu, March 25, 2027 · LAX → Singapore → Nadi",
+    "target_datetime": "2027-03-25T22:00:00"
+  },
+  "country": "Fiji",
+  "created_at": "2026-03-28T20:25:58.859894+00:00",
+  "created_by": "Spencer",
+  "dates_end": "2027-04-02",
+  "dates_start": "2027-03-25",
+  "flights": {
+    "options": [
+      {
+        "airline": "Singapore Airlines via Singapore",
+        "arrives": "Next evening (Nadi, Fiji)",
+        "booking_label": "Singapore Airlines via Singapore",
+        "booking_url": "https://www.singaporeair.com/",
+        "departs": "11:00 PM",
+        "destination": "NAN",
+        "duration": "~20h total",
+        "flight_number": "SQ 11 + SQ 289",
+        "id": "1",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20LAX%20to%20NAN%20on%202027-03-25%20through%202027-04-02",
+        "note": "Singapore Changi layover. Cross the dateline — lose a day going, gain it back returning!",
+        "origin": "LAX",
+        "theme": "blue"
+      },
+      {
+        "airline": "Thai Airways via Bangkok + Fiji Airways",
+        "arrives": "Next day (Nadi, Fiji)",
+        "booking_label": "Thai Airways via Bangkok + Fiji Airways",
+        "booking_url": "https://www.thaiairways.com/",
+        "departs": "Evening",
+        "destination": "NAN",
+        "duration": "~24h total",
+        "flight_number": "TG via BKK + FJ",
+        "id": "2",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20LAX%20to%20NAN%20on%202027-03-25%20through%202027-04-02",
+        "note": "Bangkok stopover possible. Connect to Fiji Airways for final leg.",
+        "origin": "LAX",
+        "theme": "dark"
+      }
+    ]
+  },
+  "hero": {
+    "badge": "🌊 Spring Break 2027",
+    "photo": "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?w=1400&q=85&fit=crop",
+    "stats": [
+      {
+        "label": "Guests",
+        "value": "15-20"
+      },
+      {
+        "label": "Islands",
+        "value": "333"
+      },
+      {
+        "label": "Water Temp",
+        "value": "28°C"
+      },
+      {
+        "label": "Spirit",
+        "value": "Bula!"
+      }
+    ],
+    "subtitle": "March 25 - April 2, 2027 · 333 Islands · Pure Paradise",
+    "title_line1": "Fiji",
+    "title_line2": ""
+  },
+  "hotels": {
+    "featured": {
+      "description": "<p><strong>Likuliku Lagoon Resort</strong> holds a unique distinction: it's Fiji's first and only <strong>overwater bure</strong> (traditional Fijian bungalow) resort. Set on the private Malolo Island in the Mamanuca archipelago, just 25 kilometers from the main island, Likuliku delivers an experience that's both authentically Fijian and luxuriously contemporary. The overwater bures feature traditional thatched roofs, hand-woven pandanus walls, and private decks with direct lagoon access — step off your deck and into some of the clearest water in the Pacific.</p>\n\n<p>What sets Likuliku apart is its <strong>commitment to authentic Fijian design and culture</strong>. Every element has been crafted by local artisans using traditional techniques passed down through generations. The carved <em>tanoa</em> (kava bowls) in each bure, the woven <em>masi</em> cloth artworks, the volcanic stone bathtubs — everything tells a story of Fijian heritage. Yet modern comforts are seamlessly integrated: air conditioning, luxury linens, and bathrooms that open to private outdoor showers surrounded by tropical gardens.</p>\n\n<p>Being adults-only, Likuliku offers a <strong>tranquil, intimate atmosphere</strong> perfect for our spring break group. The resort's location means the snorkeling is exceptional — the house reef teems with tropical fish, and excursions to nearby dive sites reveal why Fiji is called the soft coral capital of the world. Traditional <em>lovo</em> feasts (food cooked in an underground oven), kava ceremonies with the resort's Fijian staff, and sunset sailing on traditional <em>drua</em> canoes will give you experiences you'll find nowhere else on Earth. By the end of your stay, the staff will feel like family — and you'll understand why Fijians are considered the friendliest people in the Pacific.</p>",
+      "name": "Likuliku Lagoon Resort",
+      "photo": "https://images.unsplash.com/photo-1540541338287-41700207dee6?w=1200&q=85&fit=crop"
+    },
+    "gallery": [
+      {
+        "caption": "Overwater Bure",
+        "photo": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=85&fit=crop"
+      },
+      {
+        "caption": "Lagoon Deck",
+        "photo": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=85&fit=crop"
+      },
+      {
+        "caption": "Traditional Architecture",
+        "photo": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=85&fit=crop"
+      }
+    ],
+    "section_intro": "We've selected one of Fiji's most exclusive private island resorts — where authentic Fijian hospitality meets world-class luxury.",
+    "section_title": "🏨 Where We're Staying"
+  },
+  "id": "fiji-2027",
+  "intro": {
+    "cinematic": {
+      "photo": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1400&q=85&fit=crop",
+      "subtitle": "March 25 - April 2, 2027 · Spring Break Adventure",
+      "title": "Welcome to <em style='color:#20B2AA;font-style:italic'>Fiji</em>"
+    },
+    "gallery": [
+      {
+        "caption": "Private Island Paradise",
+        "photo": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=85&fit=crop"
+      },
+      {
+        "caption": "Blue Lagoon Waters",
+        "photo": "https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=85&fit=crop"
+      },
+      {
+        "caption": "Traditional Bure Living",
+        "photo": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=85&fit=crop"
+      },
+      {
+        "caption": "Coral Reef Paradise",
+        "photo": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=85&fit=crop"
+      }
+    ],
+    "welcome": {
+      "body": "Fiji is <strong>333 islands of pure paradise</strong> — from private island resorts to traditional Fijian villages, there's a Fiji for everyone. But what truly sets this place apart is the <strong>Fijian people</strong>. Their warmth is legendary; the greeting 'Bula!' (meaning hello, welcome, and more) will follow you everywhere with genuine smiles. The diving here is <strong>world-class</strong> — Fiji is known as the 'soft coral capital of the world,' and the underwater colors are extraordinary. We'll island-hop between some of the <strong>Mamanuca and Yasawa islands</strong>, swimming in blue lagoons (yes, THE Blue Lagoon was filmed here), experiencing traditional kava ceremonies, and watching sunsets that will make you question everything about your life back home.",
+      "label": "✦ A Message to the Group",
+      "title": "The Soft Coral Capital of the World"
+    }
+  },
+  "name": "Fiji",
+  "restaurants": {
+    "note": "<p><strong>📍 Group Dining:</strong> We'll be eating all meals together at the hotel each night. The resort's culinary team creates dishes that showcase the bounty of Fiji's waters and fertile volcanic soil — fresh-caught fish prepared simply with local citrus, traditional Fijian kokoda (ceviche), and tropical fruits you've never tasted before. Highlights will include a traditional <em>lovo</em> feast (food cooked in an underground earth oven) accompanied by kava ceremony, and beachside dinners under the stars with Fijian musicians. Vinaka (thank you) will become your favorite word!</p>",
+    "section_intro": "All meals will be enjoyed together as a group at our resort. Likuliku offers exceptional cuisine that celebrates fresh Pacific ingredients and traditional Fijian cooking methods.",
+    "section_title": "🍽️ Dining"
+  },
+  "status": "draft",
+  "tagline": "Where Happiness Finds You",
+  "theme": {
+    "accent_color": "#FFD700",
+    "gradient_end": "#20B2AA",
+    "gradient_start": "#006994",
+    "primary_color": "#20B2AA"
+  },
+  "transportation": {
+    "flights": {
+      "options": [
+        {
+          "airline": "Singapore Airlines via Singapore",
+          "arrives": "Next evening (Nadi, Fiji)",
+          "booking_label": "Singapore Airlines via Singapore",
+          "booking_url": "https://www.singaporeair.com/",
+          "departs": "11:00 PM",
+          "destination": "NAN",
+          "duration": "~20h total",
+          "flight_number": "SQ 11 + SQ 289",
+          "id": "1",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20LAX%20to%20NAN%20on%202027-03-25%20through%202027-04-02",
+          "note": "Singapore Changi layover. Cross the dateline — lose a day going, gain it back returning!",
+          "origin": "LAX",
+          "theme": "blue"
+        },
+        {
+          "airline": "Thai Airways via Bangkok + Fiji Airways",
+          "arrives": "Next day (Nadi, Fiji)",
+          "booking_label": "Thai Airways via Bangkok + Fiji Airways",
+          "booking_url": "https://www.thaiairways.com/",
+          "departs": "Evening",
+          "destination": "NAN",
+          "duration": "~24h total",
+          "flight_number": "TG via BKK + FJ",
+          "id": "2",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20LAX%20to%20NAN%20on%202027-03-25%20through%202027-04-02",
+          "note": "Bangkok stopover possible. Connect to Fiji Airways for final leg.",
+          "origin": "LAX",
+          "theme": "dark"
+        }
+      ]
+    },
+    "ground_transport": {
+      "airport_to_hotel": {
+        "options": [
+          {
+            "cons": [
+              "Schedule dependent"
+            ],
+            "description": "Fast catamaran from Port Denarau to Mamanuca/Yasawa islands. Stunning island-hopping route with bar service.",
+            "duration": "1-3 hours",
+            "id": "1",
+            "map_label": "Location",
+            "map_url": "https://www.google.com/search?q=South%20Sea%20Cruises%20Catamaran",
+            "mode": "private_transfer",
+            "price_currency": "FJD",
+            "price_estimate": "150-250",
+            "pros": [
+              "Scenic journey",
+              "Multiple island stops",
+              "Bar onboard"
+            ],
+            "provider": "South Sea Cruises Catamaran"
+          },
+          {
+            "booking_label": "Book here",
+            "booking_url": "https://www.pacificislandair.com/",
+            "cons": [
+              "Premium price",
+              "Weather dependent"
+            ],
+            "description": "Seaplane directly to your resort. Land on the water next to your private island.",
+            "duration": "15-30 minutes",
+            "id": "2",
+            "map_label": "Location",
+            "map_url": "https://www.google.com/search?q=Pacific%20Island%20Air%20%2F%20Turtle%20Airways",
+            "mode": "helicopter",
+            "price_currency": "FJD",
+            "price_estimate": "400-800",
+            "pros": [
+              "Incredible aerial views",
+              "Fast",
+              "VIP experience"
+            ],
+            "provider": "Pacific Island Air / Turtle Airways"
+          }
+        ],
+        "subtitle": "Island transfers",
+        "title": "✈️ Nadi Airport → 🏝️ Island Resort"
+      },
+      "hotel_to_airport": {
+        "options": [
+          {
+            "cons": [
+              "Allow 4+ hours before flight"
+            ],
+            "description": "Return catamaran to Port Denarau with shuttle to airport. Allow plenty of time.",
+            "duration": "1-3 hours",
+            "id": "1",
+            "map_label": "Location",
+            "map_url": "https://www.google.com/search?q=South%20Sea%20Cruises",
+            "mode": "private_transfer",
+            "price_currency": "FJD",
+            "price_estimate": "150-250",
+            "pros": [
+              "Reliable service",
+              "Multiple daily departures"
+            ],
+            "provider": "South Sea Cruises"
+          }
+        ],
+        "subtitle": "Departure transfers",
+        "title": "🏝️ Island Resort → ✈️ Nadi Airport"
+      },
+      "section_intro": "Nadi (main island) is your gateway. Island-hopping is done by scenic boat, seaplane, or helicopter — each more beautiful than the last."
+    },
+    "section_subtitle": "Journey to Paradise",
+    "section_title": "🌊 Transportation"
+  },
+  "trip_type": "beach",
+  "updated_at": "2026-03-28T20:25:58.859905+00:00"
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "altabadia-2026",
+    "name": "Alta Badia",
+    "status": "published",
+    "country": "Italy",
+    "dates_start": "2026-03-08",
+    "dates_end": "2026-03-15",
+    "tagline": "Dolomites · Last Year’s Trip"
+  },
+  {
+    "id": "chamonix-2027",
+    "name": "Chamonix",
+    "status": "published",
+    "country": "France",
+    "dates_start": "2027-03-14",
+    "dates_end": "2027-03-21",
+    "tagline": "Mont Blanc Adventure 2027"
+  },
+  {
+    "id": "courchevel-2027",
+    "name": "Courchevel 1850",
+    "status": "published",
+    "country": "France",
+    "dates_start": "2027-03-14",
+    "dates_end": "2027-03-21",
+    "tagline": "Les 3 Vallées · Ultra-Luxury 2027"
+  },
+  {
+    "id": "kitz-2027",
+    "name": "Kitzbühel",
+    "status": "published",
+    "country": "Austria",
+    "dates_start": "2027-03-14",
+    "dates_end": "2027-03-21",
+    "tagline": "Hahnenkamm & Alpine Glamour 2027"
+  },
+  {
+    "id": "lech-2027",
+    "name": "Lech am Arlberg",
+    "status": "published",
+    "country": "Austria",
+    "dates_start": "2027-03-14",
+    "dates_end": "2027-03-21",
+    "tagline": "Alpine Elegance 2027"
+  },
+  {
+    "id": "stanton-2027",
+    "name": "St. Anton",
+    "status": "published",
+    "country": "Austria",
+    "dates_start": "2027-03-14",
+    "dates_end": "2027-03-21",
+    "tagline": "Birthplace of Alpine Skiing 2027"
+  },
+  {
+    "id": "valdisere-2027",
+    "name": "Val d'Isère",
+    "status": "published",
+    "country": "France",
+    "dates_start": "2027-03-14",
+    "dates_end": "2027-03-21",
+    "tagline": "Olympic Skiing 2027"
+  },
+  {
+    "id": "verbier-2027",
+    "name": "Verbier",
+    "status": "published",
+    "country": "Switzerland",
+    "dates_start": "2027-03-12",
+    "dates_end": "2027-03-19",
+    "tagline": "Group Ski Trip 2027"
+  },
+  {
+    "id": "zermatt-2027",
+    "name": "Zermatt",
+    "status": "published",
+    "country": "Switzerland",
+    "dates_start": "2027-03-14",
+    "dates_end": "2027-03-21",
+    "tagline": "Matterhorn & Beyond 2027"
+  },
+  {
+    "id": "borabora-2027",
+    "name": "Bora Bora",
+    "status": "draft",
+    "country": "French Polynesia",
+    "dates_start": "2027-03-15",
+    "dates_end": "2027-03-23",
+    "tagline": "The Pearl of the Pacific"
+  },
+  {
+    "id": "fiji-2027",
+    "name": "Fiji",
+    "status": "draft",
+    "country": "Fiji",
+    "dates_start": "2027-03-25",
+    "dates_end": "2027-04-02",
+    "tagline": "Where Happiness Finds You"
+  },
+  {
+    "id": "maldives-2027",
+    "name": "Maldives",
+    "status": "draft",
+    "country": "Maldives",
+    "dates_start": "2027-03-20",
+    "dates_end": "2027-03-28",
+    "tagline": "Ultimate Overwater Paradise"
+  },
+  {
+    "id": "seychelles-2027",
+    "name": "Seychelles",
+    "status": "draft",
+    "country": "Seychelles",
+    "dates_start": "2027-03-22",
+    "dates_end": "2027-03-30",
+    "tagline": "Granite Paradise in the Indian Ocean"
+  },
+  {
+    "id": "zanzibar-2027",
+    "name": "Zanzibar",
+    "status": "draft",
+    "country": "Tanzania",
+    "dates_start": "2027-03-18",
+    "dates_end": "2027-03-26",
+    "tagline": "The Spice Island"
+  }
+]

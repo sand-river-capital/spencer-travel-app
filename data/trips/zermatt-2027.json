@@ -1,0 +1,579 @@
+{
+  "apres_ski": [
+    {
+      "booking_label": "Website",
+      "booking_url": "https://www.papperla-pub.ch/",
+      "hours": "Afternoon into evening",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Papperla%20Pub%20Zermatt",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Papperla%20Pub%20Zermatt",
+      "name": "Papperla Pub",
+      "type": "Pub",
+      "vibe": "Zermatt's high-energy après staple — packed terrace, good music, Matterhorn views."
+    },
+    {
+      "booking_label": "Website",
+      "booking_url": "https://www.elsiesbar.ch/",
+      "hours": "Evening",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Elsie%27s%20Bar%20Zermatt",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Elsie%27s%20Bar%20Zermatt",
+      "name": "Elsie's Bar",
+      "type": "Bar",
+      "vibe": "Cozy, characterful old-town bar — a quieter, more intimate nightcap option."
+    },
+    {
+      "booking_label": "Website",
+      "booking_url": "https://www.hennustall.ch/",
+      "hours": "Early-mid afternoon",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Hennu%20Stall%20Zermatt",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Hennu%20Stall%20Zermatt",
+      "name": "Hennu Stall",
+      "type": "Bar",
+      "vibe": "Iconic slopeside party barn on the mountain — legendary among the higher-altitude après crowd."
+    }
+  ],
+  "booking_reminder": {
+    "icon": "⚠",
+    "text": "After Seven (2★) is seasonal and books fast — 4–6 weeks ahead. Brasserie Uno is tiny — reserve early. Findlerhof and Chez Vrony are lunch-only mountain restaurants — arrive by 11:30 for terrace seats."
+  },
+  "conditions_intro": {
+    "body": "Zermatt offers the highest lift-served skiing in the Alps: the <strong>Matterhorn Glacier Paradise</strong> reaches 3,883 meters. The result is a season that extends deep into spring, often beyond Easter. The terrain spans glaciers, groomed cruisers, and serious off-piste; the views from every lift are postcard-perfect. March brings stable conditions, warm sunshine, and the possibility of skiing in T-shirts while the Matterhorn towers above.",
+    "title": "Europe's Highest Skiing"
+  },
+  "countdown": {
+    "label": "Departure Countdown",
+    "subtitle": "Sun, March 14, 2027 · JFK → Geneva",
+    "target_datetime": "2027-03-14T19:25:00"
+  },
+  "country": "Switzerland",
+  "created_at": "2026-03-26T00:00:00Z",
+  "created_by": "Trip Organizer",
+  "dates_end": "2027-03-21",
+  "dates_start": "2027-03-14",
+  "flights": {
+    "options": [
+      {
+        "aircraft": "A330-300",
+        "airline": "SWISS International Air Lines · Non-Stop",
+        "arrives": "9:15 AM +1",
+        "booking_label": "SWISS International Air Lines · Non-Stop",
+        "booking_url": "https://www.swiss.com/",
+        "departs": "7:25 PM",
+        "destination": "GVA",
+        "duration": "7h 50m",
+        "flight_number": "LX 23",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20GVA%20on%202027-03-14%20through%202027-03-21",
+        "note": "Also sold as United UA 9719 (codeshare). Meet at T1 check-in by 4:30 PM.",
+        "origin": "JFK",
+        "terminal": "T1",
+        "theme": "dark"
+      },
+      {
+        "aircraft": "B767-300",
+        "airline": "United Airlines · Non-Stop",
+        "arrives": "6:25 AM +1",
+        "departs": "5:35 PM*",
+        "destination": "GVA",
+        "duration": "7h 50m",
+        "flight_number": "UA 956",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20EWR%20to%20GVA%20on%202027-03-14%20through%202027-03-21",
+        "note": "*Departs slightly before 6:30 PM. Meet at Terminal C food court by 3:30 PM.",
+        "origin": "EWR",
+        "terminal": "T-C",
+        "theme": "blue"
+      }
+    ]
+  },
+  "hero": {
+    "badge": "🏔 Matterhorn Ski Trip 2027",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Matterhorn_in_winter_with_Zermatt_village.jpg/1920px-Matterhorn_in_winter_with_Zermatt_village.jpg",
+    "stats": [
+      {
+        "label": "Guests",
+        "value": "20–30"
+      },
+      {
+        "label": "Pistes",
+        "value": "360km"
+      },
+      {
+        "label": "Restaurants",
+        "value": "6"
+      },
+      {
+        "label": "Hotels",
+        "value": "3"
+      },
+      {
+        "label": "GVA Transfer",
+        "value": "~3.5 hrs"
+      }
+    ],
+    "subtitle": "March 14, 2027 · JFK → Geneva · Matterhorn Ski Paradise",
+    "title_line1": "Zermatt,",
+    "title_line2": "Switzerland"
+  },
+  "hotels": [
+    {
+      "authentic_experience": "The grande dame of Zermatt hotels, Mont Cervin Palace has anchored the village since 1852. A recent renovation updated the interiors while preserving the historic character, and the spa, pool, and multiple restaurants create a self-contained world. The position on the main street keeps the village at your doorstep.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.montcervinpalace.ch/en/",
+      "description": "A Zermatt icon since 1851. 150 rooms and suites, home to After Seven (2 Michelin Stars) and Ristorante Capri (1 Star). Outdoor heated pool with Matterhorn views, Nescens spa, and horse-drawn carriage transfers from the station.",
+      "highlights": "150 rooms · 2 Michelin-star restaurants · Outdoor pool · Horse-drawn transfers",
+      "id": "mont-cervin-palace",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Mont%20Cervin%20Palace%20Zermatt",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Mont%20Cervin%20Palace%20Zermatt",
+      "name": "Mont Cervin Palace",
+      "price": "$800–$1,200",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★★",
+      "tags": [
+        {
+          "label": "2★ Restaurant",
+          "type": "gold"
+        },
+        {
+          "label": "Outdoor Pool",
+          "type": ""
+        },
+        {
+          "label": "Kids' Club",
+          "type": "gold"
+        },
+        {
+          "label": "Central Village",
+          "type": ""
+        }
+      ],
+      "trip_impact": "Mont Cervin is <strong>the classic choice</strong>: for travelers who want historic elegance combined with modern facilities. The scale is impressive but not impersonal, and the staff includes team members who've worked here for decades."
+    },
+    {
+      "authentic_experience": "A five-star property with a quieter profile than Mont Cervin, the Zermatterhof offers traditional Swiss hospitality in refined surroundings. The spa is extensive, the restaurant holds Gault Millau points, and the Matterhorn views from south-facing rooms stop conversation.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.zermatterhof.ch/?lang=en",
+      "description": "Zermatt's grand dame on the main square. 77 rooms with Matterhorn views, Alpine Gourmet Prato Borni (1 Michelin Star), sayCheese! fondue restaurant, and an outdoor pool overlooking the village.",
+      "highlights": "77 rooms · 1 Michelin-star restaurant · Cigar lounge · Central square location",
+      "id": "grand-hotel-zermatterhof",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Grand%20Hotel%20Zermatterhof%20Zermatt",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Grand%20Hotel%20Zermatterhof%20Zermatt",
+      "name": "Grand Hotel Zermatterhof",
+      "price": "$700–$1,000",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★★",
+      "tags": [
+        {
+          "label": "Since 1879",
+          "type": "gold"
+        },
+        {
+          "label": "Michelin Dining",
+          "type": "gold"
+        },
+        {
+          "label": "Outdoor Pool",
+          "type": ""
+        },
+        {
+          "label": "Central Square",
+          "type": ""
+        }
+      ],
+      "trip_impact": "Zermatterhof is <strong>the refined choice</strong>: traditional luxury without the bustle of Zermatt's most prominent address. It appeals to travelers who prioritize tranquility alongside quality."
+    },
+    {
+      "authentic_experience": "Carved into the rock above the village, The Omnia is accessed by a tunnel and glass elevator that emerges into a space of concrete, glass, and dramatic views. The design is minimalist-modern, the spa features panoramic windows, and the atmosphere is exclusive without being precious.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.the-omnia.ch/en/",
+      "description": "Zermatt's most striking design hotel, perched on a rock above the village. Accessed by private elevator. Floor-to-ceiling windows, indoor-outdoor pool, and a gourmet restaurant. Intimate with only 30 rooms — book early.",
+      "highlights": "30 rooms · Private elevator access · Indoor-outdoor pool · Design interiors",
+      "id": "the-omnia",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=The%20Omnia%20Zermatt",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=The%20Omnia%20Zermatt",
+      "name": "The Omnia",
+      "price": "$600–$900",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★★",
+      "tags": [
+        {
+          "label": "Design Hotel",
+          "type": "gold"
+        },
+        {
+          "label": "Indoor/Outdoor Pool",
+          "type": ""
+        },
+        {
+          "label": "Matterhorn Views",
+          "type": "gold"
+        },
+        {
+          "label": "Adults Only",
+          "type": ""
+        }
+      ],
+      "trip_impact": "The Omnia is <strong>the design choice</strong>: for travelers who want contemporary aesthetics and a sense of separation from the village below. The position creates privacy, and the architecture creates conversation."
+    }
+  ],
+  "hotels_intro": {
+    "body": "Everything in Zermatt exists in relation to <strong>the Matterhorn</strong> — that impossible silhouette that appears at every turn and never stops surprising. The village is car-free, and the hotels have evolved to deliver comfort in this pedestrian paradise. Options range from grand dame establishments that have welcomed guests since the Victorian era to contemporary boutiques that understand what modern travelers need. What unites them is position: every hotel worth staying at offers Matterhorn views from somewhere.",
+    "title": "Under the Matterhorn"
+  },
+  "id": "zermatt-2027",
+  "intro": {
+    "cinematic": {
+      "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Matterhorn_in_winter_with_Zermatt_village.jpg/1920px-Matterhorn_in_winter_with_Zermatt_village.jpg",
+      "subtitle": "March 14–21, 2027 · A Group Adventure 20–30 Strong",
+      "title": "Welcome to <em style='color:#C9A84C;font-style:italic'>Zermatt</em>,<br/>Switzerland."
+    },
+    "highlights": [
+      {
+        "icon": "🏔",
+        "text": "Ski beneath the world's most recognizable peak — 4,478m of pure alpine drama.",
+        "title": "The Matterhorn"
+      },
+      {
+        "icon": "⛷",
+        "text": "Europe's highest ski area with glacier skiing, plus cross into Italy via the Matterhorn Alpine Crossing.",
+        "title": "360km of Pistes"
+      },
+      {
+        "icon": "🚫🚗",
+        "text": "Horse-drawn carriages and electric taxis only. Pristine air, snowy streets, fairy-tale charm.",
+        "title": "Car-Free Village"
+      },
+      {
+        "icon": "🍽",
+        "text": "From 2-star fine dining to legendary mountain huts — Zermatt's food scene punches above its weight.",
+        "title": "Michelin & Mountain Dining"
+      },
+      {
+        "icon": "🌡",
+        "text": "Base at 1,620m, summit at 3,883m — reliable snow all season with glacier-preserved conditions.",
+        "title": "Snow-Sure at Altitude"
+      },
+      {
+        "icon": "🇮🇹",
+        "text": "Cross the border to Cervinia for lunch, Italian slopes, and a completely different atmosphere.",
+        "title": "Ski to Italy"
+      }
+    ],
+    "photos": [
+      {
+        "caption": "The Matterhorn",
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Matterhorn_in_winter_with_Zermatt_village.jpg/1920px-Matterhorn_in_winter_with_Zermatt_village.jpg"
+      },
+      {
+        "caption": "Village Life",
+        "src": "https://images.unsplash.com/photo-1548802673-380ab8ebc7b7?w=1200&q=85&fit=crop"
+      },
+      {
+        "caption": "Powder Days",
+        "src": "https://images.unsplash.com/photo-1551524559-8af4e6624178?w=1200&q=85&fit=crop"
+      },
+      {
+        "caption": "On the Slopes",
+        "src": "https://images.unsplash.com/photo-1520763185298-1b434c919102?w=1200&q=85&fit=crop"
+      },
+      {
+        "caption": "Alpine Panorama",
+        "src": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&q=85&fit=crop"
+      },
+      {
+        "caption": "Après-Ski",
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/First_Class_Ski_Resort_Arlberg_%28201246045%29.jpeg/1920px-First_Class_Ski_Resort_Arlberg_%28201246045%29.jpeg"
+      }
+    ],
+    "welcome": {
+      "body": "This March, we're heading to the foot of the world's most iconic mountain — and <strong>Zermatt is ready for us</strong>. Picture this: a car-free Alpine village where horse-drawn carriages and electric taxis navigate snowy cobblestone streets, while above you, <strong>360 km of pistes</strong> stretch across the Matterhorn Ski Paradise — one of Europe's highest and most snow-sure ski areas. Ski into Italy for lunch, then glide back for après-ski with a view that never gets old. Evenings bring <strong>Michelin-starred dining</strong>, cosy fondue spots, and legendary mountain restaurants. And when the boots come off, there are <strong>world-class spas, heated pools, and Zermatt's electric nightlife</strong> waiting. This is the kind of trip that stays with you forever — and it's almost time.",
+      "label": "✦ A Message to the Group",
+      "title": "The Matterhorn Is Calling"
+    }
+  },
+  "name": "Zermatt",
+  "notes": "Car-free access is the main logistical consideration. Train is scenic but 3.5 hrs with kids + gear. Helicopter option exists. Higher altitude than Verbier — mention altitude meds. After Seven (2 Michelin stars) is a major draw. Ski-to-Italy is a unique selling point.",
+  "packing_categories": [
+    {
+      "icon": "⛷",
+      "id": "ski",
+      "items": [
+        "Ski jacket",
+        "Ski pants",
+        "Base layer top",
+        "Base layer bottoms",
+        "Ski socks (x5)",
+        "Ski gloves",
+        "Ski goggles",
+        "Ski helmet",
+        "Neck gaiter",
+        "Hand warmers"
+      ],
+      "title": "Ski Gear"
+    },
+    {
+      "icon": "👕",
+      "id": "cloth",
+      "items": [
+        "Fleece / mid-layer",
+        "Après-ski outfit",
+        "Dinner clothes (2 Michelin nights)",
+        "Casual sweaters",
+        "Underwear (x7)",
+        "Warm hat",
+        "Jeans / casual pants",
+        "Slippers"
+      ],
+      "title": "Clothing"
+    },
+    {
+      "icon": "🕶",
+      "id": "access",
+      "items": [
+        "Sunscreen SPF 50+",
+        "Lip balm SPF",
+        "Sunglasses",
+        "Passport",
+        "Travel insurance docs",
+        "EU adapter",
+        "Power bank",
+        "Headphones"
+      ],
+      "title": "Accessories"
+    },
+    {
+      "icon": "💊",
+      "id": "health",
+      "items": [
+        "Prescription meds",
+        "Ibuprofen / Advil",
+        "Altitude meds (higher than Verbier)",
+        "Blister plasters",
+        "Hand sanitizer",
+        "First aid kit"
+      ],
+      "title": "Health & Safety"
+    },
+    {
+      "icon": "🧒",
+      "id": "kids",
+      "items": [
+        "Children's ski helmet",
+        "Kids ski gloves",
+        "Warm underlayers",
+        "Kids' snow boots",
+        "Snacks for slopes",
+        "Tablet/games",
+        "Swim gear for pool"
+      ],
+      "title": "Kids' Essentials"
+    },
+    {
+      "icon": "📄",
+      "id": "docs",
+      "items": [
+        "Passport (valid 6mo+)",
+        "Ski pass confirmation",
+        "Hotel booking",
+        "Flight e-tickets",
+        "Travel insurance",
+        "CHF cash",
+        "Credit card",
+        "Train tickets (GVA→Zermatt)",
+        "Emergency contacts"
+      ],
+      "title": "Documents"
+    }
+  ],
+  "restaurants": [
+    {
+      "address": "Backstage Hotel, Hofmattstrasse 4, Zermatt",
+      "authentic_experience": "Set in The Backstage Hotel, After Seven holds two Michelin stars for chef Ivo Adam's ambitious contemporary cuisine. The name reflects the 7 PM seating, and the tasting menu format creates a structured, memorable experience. The cooking is precise, inventive, and visually striking.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.backstagehotel.ch/en/restaurants/after-seven/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "Seasonal — reopens Dec. Book 4–6 weeks ahead.",
+        "time": ""
+      },
+      "description": "Inside the Backstage Hotel. Chef Florian Neubauer's creative surprise menu of 5–7 courses with wine pairing. Bread baked at your table. Opens after 7 PM — hence the name.",
+      "id": 1,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=After%20Seven%20Zermatt",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=After%20Seven%20Zermatt",
+      "name": "After Seven",
+      "rating": "2 Michelin ⭐⭐",
+      "stars_display": "⭐⭐",
+      "tier": "star2",
+      "trip_impact": "After Seven is <strong>Zermatt's culinary peak</strong>: a multi-hour experience that matches the drama of the surroundings. Reservations require planning, and the commitment — time, price, attention — is rewarded completely."
+    },
+    {
+      "address": "Grand Hotel Zermatterhof, Bahnhofstrasse 55, Zermatt",
+      "authentic_experience": "At the Mont Cervin Palace, Prato Borni offers one-star dining that balances tradition with contemporary technique. The menu emphasizes local ingredients — Valais beef, Alpine dairy, seasonal vegetables — prepared with precision. The room is elegant without stuffiness.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.zermatterhof.ch/restaurants-and-bars/?lang=en",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "",
+        "time": ""
+      },
+      "description": "Inside Grand Hotel Zermatterhof. Chef Stefan Lünse blends alpine roots with international sophistication. Slow-cooked Rhone Valley lamb, Alpine char, and seasonal tasting menus.",
+      "id": 2,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Alpine%20Gourmet%20Prato%20Borni%20Zermatt",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Alpine%20Gourmet%20Prato%20Borni%20Zermatt",
+      "name": "Alpine Gourmet Prato Borni",
+      "rating": "1 Michelin ⭐",
+      "stars_display": "⭐",
+      "tier": "star1",
+      "trip_impact": "Prato Borni is <strong>palace dining done right</strong>: serious cooking in a historic setting. For guests at Mont Cervin, it's an obvious choice; for others, it's worth the visit."
+    },
+    {
+      "address": "Steinmattstrasse 46, Zermatt",
+      "authentic_experience": "Also at Mont Cervin, Brasserie Uno offers a more casual alternative with a menu that spans comfort classics and contemporary dishes. The atmosphere is lively, the wine list is excellent, and the cooking is reliable without aspiring to star status.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.brasserieuno.com/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "Small — book well in advance.",
+        "time": ""
+      },
+      "description": "Rustic fine dining with a sustainability heartbeat. Chef Luis Romo's seasonal surprise menu spotlights regional suppliers. Named after the owner's grandfather. Holds both a Michelin Star and Green Star.",
+      "id": 3,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Brasserie%20Uno%20Zermatt",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Brasserie%20Uno%20Zermatt",
+      "name": "Brasserie Uno",
+      "rating": "1 Michelin ⭐ + Green Star 🌿",
+      "stars_display": "⭐🌿",
+      "tier": "star1",
+      "trip_impact": "Uno is <strong>the relaxed choice</strong>: for nights when you want quality without commitment. It's also a smart option for families or groups with varied preferences."
+    },
+    {
+      "address": "Mont Cervin Palace, Hofmattstrasse 12, Zermatt",
+      "authentic_experience": "In the Mont Cervin Palace complex, Ristorante Capri delivers Italian cuisine with Michelin recognition. The cooking draws from across Italy — pastas, risottos, seafood — prepared with the kind of attention that reflects Swiss standards applied to Italian traditions.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.montcervinpalace.ch/en/restaurants-bars/ristorante-capri/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "Winter season only. Book via hotel.",
+        "time": ""
+      },
+      "description": "Winter-only at Mont Cervin Palace. Chef Giuseppe Parisi brings Mediterranean flavors to the Alps. Ravioli Capresi and fresh seafood on the 4th floor with mountain views.",
+      "id": 4,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Ristorante%20Capri%20Zermatt",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Ristorante%20Capri%20Zermatt",
+      "name": "Ristorante Capri",
+      "rating": "1 Michelin ⭐",
+      "stars_display": "⭐",
+      "tier": "star1",
+      "trip_impact": "Capri offers <strong>Italy in the mountains</strong>: a change of pace from fondue and rösti, with quality that justifies the star. Perfect for travelers craving Mediterranean flavors."
+    },
+    {
+      "address": "Findeln, 2051m above Zermatt",
+      "authentic_experience": "A legendary on-mountain restaurant at 2,100 meters, Findlerhof offers Matterhorn views that define 'unobstructed.' The cooking is simple and excellent — rösti, lamb chops, tarte tatin — and the terrace fills with skiers who've timed their run to arrive at noon. Reservations are essential.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.findlerhof.ch/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "Lunch only. No dinner. Arrive early for terrace seats.",
+        "time": ""
+      },
+      "description": "Legendary sun terrace at 2,051m with arguably the best Matterhorn view of any restaurant in the Alps. Famous lamb shoulder and home-baked bread. Ski-in access from Sunnegga.",
+      "id": 5,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Findlerhof%20Zermatt",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Findlerhof%20Zermatt",
+      "name": "Findlerhof",
+      "rating": "Mountain Restaurant",
+      "stars_display": "🏔",
+      "tier": "bib",
+      "trip_impact": "Findlerhof is <strong>mandatory Zermatt</strong>: ski to it, settle in, and let the afternoon dissolve in sunshine and wine. The food is secondary to the experience, but it's better than it needs to be."
+    },
+    {
+      "address": "Findeln, above Zermatt",
+      "authentic_experience": "Another legendary on-mountain restaurant, Chez Vrony sits at 2,130 meters on the Sunnegga side. The Julen family runs it with warmth and efficiency, serving lamb from their own flock alongside polenta, soups, and homemade desserts. The terrace faces the Matterhorn.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.chezvrony.ch/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "Very popular — reserve for lunch.",
+        "time": ""
+      },
+      "description": "Iconic mountain hut near Findeln. Swiss classics done brilliantly — rösti, raclette, and local Valais wines. Sun terrace with Matterhorn views. GaultMillau rated.",
+      "id": 6,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Chez%20Vrony%20Zermatt",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Chez%20Vrony%20Zermatt",
+      "name": "Chez Vrony",
+      "rating": "Mountain Restaurant",
+      "stars_display": "🏔",
+      "tier": "bib",
+      "trip_impact": "Chez Vrony is <strong>the local favorite</strong>: where Zermatt regulars go when they want the authentic experience. The lamb is famous, the setting is iconic, and the atmosphere feels like someone's (very special) home."
+    }
+  ],
+  "restaurants_intro": {
+    "body": "Zermatt's culinary scene punches above its weight. The village hosts <strong>multiple Michelin-starred restaurants</strong>, plus a depth of excellent on-mountain huts and casual village spots. The Swiss emphasis on quality ingredients ensures even simple meals are well-sourced, and the Italian influence (Zermatt is near the border) adds variety to the traditional Swiss offerings. Evening dining here is an event: dress well, walk the car-free streets, and settle into a meal that matches the surroundings.",
+    "title": "Michelin at Altitude"
+  },
+  "status": "published",
+  "summary": {
+    "group_size": "20–30",
+    "price_range": "$600–$1,200/night",
+    "ski_area": "Matterhorn Ski Paradise · 360km",
+    "travel_time": "~12hrs JFK→resort",
+    "vibe": "Car-free village + iconic Matterhorn views"
+  },
+  "tagline": "Matterhorn & Beyond 2027",
+  "transportation": {
+    "flights": {
+      "options": [
+        {
+          "aircraft": "A330-300",
+          "airline": "SWISS International Air Lines · Non-Stop",
+          "arrives": "9:15 AM +1",
+          "booking_label": "SWISS International Air Lines · Non-Stop",
+          "booking_url": "https://www.swiss.com/",
+          "departs": "7:25 PM",
+          "destination": "GVA",
+          "duration": "7h 50m",
+          "flight_number": "LX 23",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20GVA%20on%202027-03-14%20through%202027-03-21",
+          "note": "Also sold as United UA 9719 (codeshare). Meet at T1 check-in by 4:30 PM.",
+          "origin": "JFK",
+          "terminal": "T1",
+          "theme": "dark"
+        },
+        {
+          "aircraft": "B767-300",
+          "airline": "United Airlines · Non-Stop",
+          "arrives": "6:25 AM +1",
+          "departs": "5:35 PM*",
+          "destination": "GVA",
+          "duration": "7h 50m",
+          "flight_number": "UA 956",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20EWR%20to%20GVA%20on%202027-03-14%20through%202027-03-21",
+          "note": "*Departs slightly before 6:30 PM. Meet at Terminal C food court by 3:30 PM.",
+          "origin": "EWR",
+          "terminal": "T-C",
+          "theme": "blue"
+        }
+      ]
+    }
+  },
+  "updated_at": "2026-03-26T00:00:00Z"
+}

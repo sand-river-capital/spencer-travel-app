@@ -1,0 +1,610 @@
+{
+  "apres_ski": [
+    {
+      "booking_label": "Website",
+      "booking_url": "https://www.farm-club.com/",
+      "hours": "Typically opens ~11pm, goes until close",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Farm%20Club%20Verbier",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Farm%20Club%20Verbier",
+      "name": "Farm Club",
+      "type": "Nightclub",
+      "vibe": "Verbier's legendary late-night club — celebrity-spotted, high-energy, the place everyone ends up by midnight."
+    },
+    {
+      "booking_label": "Website",
+      "booking_url": "https://www.verbier.com/bars-and-clubs/big-ben-pub",
+      "hours": "From last lift (~4pm) into the evening",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Big%20Ben%20Bar%20Verbier",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Big%20Ben%20Bar%20Verbier",
+      "name": "Big Ben Bar",
+      "type": "Bar",
+      "vibe": "Slopeside institution right by the lifts — first stop when the lifts close, always packed and loud."
+    },
+    {
+      "booking_label": "Website",
+      "booking_url": "https://www.pubmontfort.com/",
+      "hours": "Afternoon through early evening",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Pub%20Mont%20Fort%20Verbier",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Pub%20Mont%20Fort%20Verbier",
+      "name": "Pub Mont Fort",
+      "type": "Pub",
+      "vibe": "The original après-ski madness — dancing on tables in ski boots, a Verbier rite of passage."
+    }
+  ],
+  "booking_reminder": {
+    "icon": "⚠",
+    "text": "Hôtel de Ville (3★) needs 2–3 months ahead. Gilles Varone (2★) and La Table d'Adrien (1★) need 4–8 weeks. Le Vingt-Deux seats only 15!"
+  },
+  "conditions_intro": {
+    "body": "Verbier anchors the <strong>4 Vallées</strong> — 410 km of terrain spanning four valleys and dozens of peaks. The skiing here is legendary: Mont Fort at 3,330m delivers serious steeps, while the intermediate cruisers below catch afternoon sun. Verbier's off-piste is world-class, drawing heli-skiers and freeriders from around the globe. March typically brings stable snowpack, longer days, and transformation conditions that reward patient skiers.",
+    "title": "The 4 Vallées Giants"
+  },
+  "countdown": {
+    "label": "Departure Countdown",
+    "subtitle": "Fri, March 12, 2027 · JFK & EWR → Geneva",
+    "target_datetime": "2027-03-12T19:25:00"
+  },
+  "country": "Switzerland",
+  "created_at": "2025-11-15T00:00:00Z",
+  "created_by": "Trip Organizer",
+  "dates_end": "2027-03-19",
+  "dates_start": "2027-03-12",
+  "flights": {
+    "options": [
+      {
+        "aircraft": "A330-300",
+        "airline": "SWISS International Air Lines · Non-Stop",
+        "arrives": "9:15 AM +1",
+        "booking_label": "SWISS International Air Lines · Non-Stop",
+        "booking_url": "https://www.swiss.com/",
+        "departs": "7:25 PM",
+        "destination": "GVA",
+        "duration": "7h 50m",
+        "flight_number": "LX 23",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20GVA%20on%202027-03-12%20through%202027-03-19",
+        "note": "Also sold as United UA 9719 (codeshare). Meet at T1 check-in by 4:30 PM.",
+        "origin": "JFK",
+        "terminal": "T1",
+        "theme": "dark"
+      },
+      {
+        "aircraft": "B767-300",
+        "airline": "United Airlines · Non-Stop",
+        "arrives": "6:25 AM +1",
+        "departs": "5:35 PM*",
+        "destination": "GVA",
+        "duration": "7h 50m",
+        "flight_number": "UA 956",
+        "map_label": "Search flights",
+        "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20EWR%20to%20GVA%20on%202027-03-12%20through%202027-03-19",
+        "note": "*Departs slightly before 6:30 PM. Meet at Terminal C food court by 3:30 PM.",
+        "origin": "EWR",
+        "terminal": "T-C",
+        "theme": "blue"
+      }
+    ]
+  },
+  "hero": {
+    "badge": "🎿 Group Ski Trip 2027",
+    "photo": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&q=85&fit=crop",
+    "stats": [
+      {
+        "label": "Guests",
+        "value": "20–30"
+      },
+      {
+        "label": "Ski Area",
+        "value": "4 Vallées"
+      },
+      {
+        "label": "Restaurants",
+        "value": "7"
+      },
+      {
+        "label": "Hotels",
+        "value": "3"
+      },
+      {
+        "label": "GVA Transfer",
+        "value": "~2 hrs"
+      }
+    ],
+    "subtitle": "March 12, 2027 · JFK & EWR → Geneva · 4 Vallées Ski Area",
+    "title_line1": "Verbier,",
+    "title_line2": "Switzerland"
+  },
+  "hotels": [
+    {
+      "authentic_experience": "The W brought its particular energy to the Alps: a social scene around the lobby bar, contemporary design that prioritizes impact over tradition, and service standards that blend efficiency with attitude. The location on the Place Centrale puts you at the heart of Verbier's nightlife, and the spa and pool provide daytime refuge.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.marriott.com/en-us/hotels/gvawh-w-verbier/overview/",
+      "description": "Verbier's most iconic luxury address, steps from the Médran gondola. Indoor + outdoor heated pool, 1,300 sqm spa, FARM Club nightclub, and 3 restaurants on-site.",
+      "highlights": "123 rooms · Ski-in access · 2 pools · 1,300 sqm spa",
+      "id": "w-verbier",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=W%20Verbier%20Verbier",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=W%20Verbier%20Verbier",
+      "name": "W Verbier",
+      "personal_note": "This is the one if you want to be right in the action. You literally ski out the door to the Médran gondola, and FARM Club downstairs means you never have to leave the building for a night out. The outdoor pool at golden hour is something else.",
+      "price": "$700–$850",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★★",
+      "tags": [
+        {
+          "label": "Ski-in/Lift-out",
+          "type": "gold"
+        },
+        {
+          "label": "Pool + Spa",
+          "type": ""
+        },
+        {
+          "label": "Nightlife",
+          "type": "gold"
+        },
+        {
+          "label": "Group Events",
+          "type": ""
+        }
+      ],
+      "trip_impact": "The W is <strong>the scene choice</strong>: for travelers who want to be at the center of Verbier's social swirl. The energy runs late, and the crowd skews younger and louder than traditional Swiss hotels."
+    },
+    {
+      "authentic_experience": "A Relais & Châteaux property in the quiet Les Planards area, Le Chalet d'Adrien offers traditional Swiss hospitality in a serene setting. The Michel Rochedy-inspired restaurant serves refined French cuisine, and the spa features treatments using local botanical extracts. Views sweep across the valley to Mont Blanc.",
+      "booking_label": "Book here",
+      "booking_url": "https://chalet-adrien.com/en/",
+      "description": "Switzerland's Best Ski Boutique Hotel. 29 rooms, Nuxe spa with heated pool and mountain views. Houses La Table d'Adrien (1 Michelin Star) on-site.",
+      "highlights": "29 rooms · Nuxe spa · Panoramic views · Savoleyres lift",
+      "id": "chalet-adrien",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Le%20Chalet%20d%27Adrien%20Verbier",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Le%20Chalet%20d%27Adrien%20Verbier",
+      "name": "Le Chalet d'Adrien",
+      "personal_note": "The most romantic option by far. Only 29 rooms so it feels like a private chalet, and having a Michelin-starred restaurant downstairs is dangerously convenient. Ask for a room with a balcony facing the valley.",
+      "price": "$750–$1,000+",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★★",
+      "tags": [
+        {
+          "label": "Boutique Luxury",
+          "type": "gold"
+        },
+        {
+          "label": "Indoor Pool",
+          "type": ""
+        },
+        {
+          "label": "1★ Restaurant",
+          "type": "gold"
+        },
+        {
+          "label": "Mountain Views",
+          "type": ""
+        }
+      ],
+      "trip_impact": "Le Chalet d'Adrien is <strong>the refined choice</strong>: quieter, more intimate, and focused on gastronomy and wellness. It's a retreat from Verbier's bustle while remaining connected to the village."
+    },
+    {
+      "authentic_experience": "A boutique hotel in the village center, Cordée des Alpes blends contemporary design with Alpine materials — think reclaimed timber, slate, and wool textiles. The restaurant emphasizes seasonal, local ingredients, and the spa is compact but well-equipped. The location keeps bars and shops close.",
+      "booking_label": "Book here",
+      "booking_url": "https://www.kvhotels.com/en/hotel-la-cordee-des-alpes-en/",
+      "description": "Best-value 5-star in Verbier. Boutique rooms and 2–4 bedroom apartments. Indoor pool at 29°C with hammam and jacuzzi — ideal for families and groups.",
+      "highlights": "32 rooms + 8 apartments · Indoor pool · Central village",
+      "id": "cordee-alpes",
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Cord%C3%A9e%20des%20Alpes%20Verbier",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Cord%C3%A9e%20des%20Alpes%20Verbier",
+      "name": "Cordée des Alpes",
+      "personal_note": "Honestly the smartest pick for our group. The apartments sleep 4–8 so families can spread out, the pool is heated to perfection, and you're steps from everything in the village. Best bang for the buck in Verbier.",
+      "price": "From $700",
+      "price_note": "per room / per night · March peak",
+      "stars": "★★★★★",
+      "tags": [
+        {
+          "label": "Best Value 5★",
+          "type": "green"
+        },
+        {
+          "label": "29°C Pool",
+          "type": ""
+        },
+        {
+          "label": "Group Apartments",
+          "type": "gold"
+        },
+        {
+          "label": "Village Centre",
+          "type": ""
+        }
+      ],
+      "trip_impact": "Cordée is <strong>the thoughtful boutique</strong>: for travelers who want character and location without palace-scale facilities. The scale means personalized attention, and the design appeals to aesthetically inclined guests."
+    }
+  ],
+  "hotels_intro": {
+    "body": "Verbier straddles two worlds: the <strong>Swiss commitment to service excellence</strong> and a laid-back mountain-town vibe that attracts serious skiers and party-seekers alike. The hotels here range from design-forward boutiques to traditional Swiss chalets, unified by standards that feel effortlessly high. The village sprawls across a sunny shelf facing the Combins massif, and most properties offer views that justify long evenings on the terrace. What Verbier lacks in ski-in/ski-out access, it compensates with atmosphere and after-dark energy.",
+    "title": "Swiss Precision, Mountain Soul"
+  },
+  "id": "verbier-2027",
+  "intro": {
+    "cinematic": {
+      "photo": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&q=85&fit=crop",
+      "subtitle": "March 12–19, 2027 · A Group Adventure 20–30 Strong",
+      "title": "Welcome to Verbier, Switzerland."
+    },
+    "highlights": [
+      {
+        "icon": "⛷",
+        "text": "410 km of pistes across the 4 Vallées — one of the Alps' greatest ski areas.",
+        "title": "World-Class Skiing"
+      },
+      {
+        "icon": "🍽",
+        "text": "From cosy Alpine gems to 3-star fine dining — a culinary adventure awaits.",
+        "title": "Michelin Dining"
+      },
+      {
+        "icon": "🏨",
+        "text": "Luxury hotels with spas, heated pools, and ski-in access for the whole group.",
+        "title": "5-Star Comfort"
+      },
+      {
+        "icon": "🌄",
+        "text": "Towering Swiss peaks, pristine snow, and electric alpine sunsets.",
+        "title": "Breathtaking Scenery"
+      },
+      {
+        "icon": "👨‍👩‍👧‍👦",
+        "text": "Kids' ski school, pools, gentle slopes, and après-ski fun for every age.",
+        "title": "Perfect for Families"
+      },
+      {
+        "icon": "🎉",
+        "text": "FARM Club, cosy bars, secret restaurants — Verbier nights are legendary.",
+        "title": "Unforgettable Nights"
+      }
+    ],
+    "photos": [
+      {
+        "caption": "On the Slopes",
+        "src": "https://images.unsplash.com/photo-1551524559-8af4e6624178?w=1200&q=85&fit=crop"
+      },
+      {
+        "caption": "The Alps",
+        "src": "https://images.unsplash.com/photo-1491555103944-7c647fd857e6?w=1400&q=85&fit=crop"
+      },
+      {
+        "caption": "Powder Days",
+        "src": "https://images.unsplash.com/photo-1520763185298-1b434c919102?w=1200&q=85&fit=crop"
+      },
+      {
+        "caption": "Into the Mountain",
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Piste_de_ski_descendant_%C3%A0_Courchevel_1850_%28d%C3%A9cembre_2019%29.JPG/1920px-Piste_de_ski_descendant_%C3%A0_Courchevel_1850_%28d%C3%A9cembre_2019%29.JPG"
+      },
+      {
+        "caption": "Summit Views",
+        "src": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&q=85&fit=crop"
+      },
+      {
+        "caption": "Après-Ski",
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/First_Class_Ski_Resort_Arlberg_%28201246045%29.jpeg/1920px-First_Class_Ski_Resort_Arlberg_%28201246045%29.jpeg"
+      }
+    ],
+    "welcome": {
+      "body": "This March, we're trading city life for the Swiss Alps — and <strong>Verbier is waiting for us</strong>. Expect fresh powder on world-class slopes, crisp mountain air, and days that move at whatever pace you choose: from thrilling descents across the <strong>4 Vallées</strong> to lazy gondola rides with a view that never gets old. Evenings will bring the group together around <strong>incredible food</strong> — candlelit Alpine restaurants, a secret speakeasy, and Michelin-starred moments worth crossing an ocean for. And when the boots come off, there's a <strong>warm pool, a full spa, and Verbier's legendary après-ski scene</strong> ready to keep the energy going. This is the trip we've been dreaming about — and it's almost time.",
+      "label": "✦ A Message to the Group",
+      "title": "Get Ready for Something Truly Special"
+    }
+  },
+  "name": "Verbier",
+  "notes": "Le Vingt-Deux confirmed for 22. Need to book Hôtel de Ville 2–3 months ahead. Chamonix being researched as alternative.",
+  "packing_categories": [
+    {
+      "icon": "⛷",
+      "id": "ski",
+      "items": [
+        "Ski jacket",
+        "Ski pants",
+        "Base layer top",
+        "Base layer bottoms",
+        "Ski socks (x5)",
+        "Ski gloves",
+        "Ski goggles",
+        "Ski helmet",
+        "Neck gaiter",
+        "Hand warmers"
+      ],
+      "title": "Ski Gear"
+    },
+    {
+      "icon": "👕",
+      "id": "cloth",
+      "items": [
+        "Fleece / mid-layer",
+        "Après-ski outfit",
+        "Dinner clothes",
+        "Casual sweaters",
+        "Underwear (x7)",
+        "Warm hat",
+        "Jeans / casual pants",
+        "Slippers"
+      ],
+      "title": "Clothing"
+    },
+    {
+      "icon": "🕶",
+      "id": "access",
+      "items": [
+        "Sunscreen SPF 50+",
+        "Lip balm SPF",
+        "Sunglasses",
+        "Passport",
+        "Travel insurance docs",
+        "EU adapter",
+        "Power bank",
+        "Headphones"
+      ],
+      "title": "Accessories"
+    },
+    {
+      "icon": "💊",
+      "id": "health",
+      "items": [
+        "Prescription meds",
+        "Ibuprofen / Advil",
+        "Altitude meds",
+        "Blister plasters",
+        "Hand sanitizer",
+        "First aid kit"
+      ],
+      "title": "Health & Safety"
+    },
+    {
+      "icon": "🧒",
+      "id": "kids",
+      "items": [
+        "Children's ski helmet",
+        "Kids ski gloves",
+        "Warm underlayers",
+        "Kids' snow boots",
+        "Snacks for slopes",
+        "Tablet/games",
+        "Swim gear for pool"
+      ],
+      "title": "Kids' Essentials"
+    },
+    {
+      "icon": "📄",
+      "id": "docs",
+      "items": [
+        "Passport (valid 6mo+)",
+        "Ski pass confirmation",
+        "Hotel booking",
+        "Flight e-tickets",
+        "Travel insurance",
+        "CHF cash",
+        "Credit card",
+        "Emergency contacts"
+      ],
+      "title": "Documents"
+    }
+  ],
+  "restaurants": [
+    {
+      "address": "Rte des Creux 22, Verbier",
+      "authentic_experience": "Set in the W Hotel, Le Vingt-Deux offers Michelin-recognized contemporary cuisine in a sleek, social setting. The menu draws from Swiss and French traditions with Asian influences, and the presentations are photogenic. The atmosphere can lean lively, reflecting the W's overall energy.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.seeverbier.com/restaurants/le-22-table-dhotes-verbier-746560",
+      "default_booking": {
+        "booked": true,
+        "date": "Mar 14",
+        "note": "Confirmed 22 guests",
+        "time": "8:00 PM"
+      },
+      "description": "Verbier's 15-seat speakeasy behind a bookshelf door. 5-course French tasting menu.",
+      "id": 1,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Le%20Vingt-Deux%20Verbier",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Le%20Vingt-Deux%20Verbier",
+      "name": "Le Vingt-Deux",
+      "personal_note": "You walk into what looks like a normal bar, pull a book off the shelf, and a hidden door opens into this tiny 15-seat dining room. It feels like you've discovered a secret. The tasting menu changes nightly and the chef comes out to explain every course.",
+      "rating": "Bib Gourmand",
+      "stars_display": "🥇",
+      "tier": "bib",
+      "trip_impact": "Le Vingt-Deux is <strong>serious food with a scene</strong>: refined cooking in an environment that doesn't take itself too seriously. A good choice for groups that want Michelin quality with a party-friendly atmosphere."
+    },
+    {
+      "address": "Rte du Golf 95, Verbier",
+      "authentic_experience": "A Verbier institution near the Place Centrale, Le Carrefour serves classic Swiss and French dishes in a bustling, convivial atmosphere. The terrace fills with après-ski crowds, and the interior stays busy late. Think fondue, entrecôte, and solid wine by the glass.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.lecarrefour.ch/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "",
+        "time": ""
+      },
+      "description": "Mountain lunch at La Rouge piste. Iconic fondue, rösti, and panoramic views.",
+      "id": 2,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Le%20Carrefour%20Verbier",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Le%20Carrefour%20Verbier",
+      "name": "Le Carrefour",
+      "personal_note": "This is where you stop mid-run, kick off your skis, and sit on the terrace with a fondue and a glass of Fendant while the kids are still on the slopes. The views from up here are ridiculous. Order the l'Avalanche — three Valais cheeses melted together.",
+      "rating": "Bib Gourmand",
+      "stars_display": "🥈",
+      "tier": "bib",
+      "trip_impact": "Le Carrefour is <strong>the evergreen choice</strong>: reliable, social, and central. It's where regulars return night after night, and where visitors feel immediately welcome."
+    },
+    {
+      "address": "Rte de la Marlène, Verbier",
+      "authentic_experience": "A chalet-restaurant in the hamlet of Les Ruinettes, La Marlénaz is accessible by ski or foot and serves elevated mountain cuisine. The terrace catches afternoon sun, and the kitchen delivers dishes like venison tartare and truffled polenta. The setting feels private and special.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.kvhotels.com/fr/restaurant-verbier-la-marlenaz/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "",
+        "time": ""
+      },
+      "description": "Best views in Verbier. Contemporary Alpine-French cuisine. Exceptional croûte complète.",
+      "id": 3,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=La%20Marl%C3%A9naz%20Verbier",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=La%20Marl%C3%A9naz%20Verbier",
+      "name": "La Marlénaz",
+      "personal_note": "A local told us this has the single best view of any restaurant in Verbier. They weren't wrong. The food is a step up from typical mountain fare — really refined without being fussy. They'll even send a car to pick you up if it's snowing hard.",
+      "rating": "Bib Gourmand",
+      "stars_display": "🥉",
+      "tier": "bib",
+      "trip_impact": "La Marlénaz is <strong>the romantic choice</strong>: ski to a mountainside restaurant, linger over wine, then ski home. It captures the magic of the Alps in a way that village restaurants can't replicate."
+    },
+    {
+      "address": "Rue de Médran 18, Verbier",
+      "authentic_experience": "An on-mountain restaurant at the base of the Médran, Fer à Cheval offers the classic Alpine lunch experience: raclette on the terrace, Champagne by the bottle, and views that extend to Mont Blanc. The atmosphere is festive and social.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.verbier.com/restaurants/fer-a-cheval",
+      "default_booking": {
+        "booked": true,
+        "date": "Mar 13",
+        "note": "Arrival night dinner",
+        "time": "7:30 PM"
+      },
+      "description": "Village staple. Outstanding wood-fired pizza and lasagne. Perfect for large groups.",
+      "id": 4,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Fer%20%C3%A0%20Cheval%20Verbier",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Fer%20%C3%A0%20Cheval%20Verbier",
+      "name": "Fer à Cheval",
+      "personal_note": "Our arrival night spot. Nothing fancy, just really good wood-fired pizza, cold beer, and the kind of warm buzz you want after a long travel day. They handle big groups well and the kids always love it here.",
+      "rating": "Bib Gourmand",
+      "stars_display": "🏅",
+      "tier": "bib",
+      "trip_impact": "Fer à Cheval is <strong>the traditional lunch</strong>: essential for at least one sunny day. The food is good, but the experience — sitting in the sun with skis off, watching the parade of skiers — is the real draw."
+    },
+    {
+      "address": "Rte des Creux 91, Verbier",
+      "authentic_experience": "The Michelin-starred restaurant at Le Chalet d'Adrien delivers refined French cuisine in a formal dining room with mountain views. The cooking emphasizes technique and seasonal products, with a wine list that spans Burgundy and beyond. Service is precise and warm.",
+      "booking_label": "Reserve",
+      "booking_url": "https://chalet-adrien.com/restaurants-bar/la-table-dadrien/",
+      "default_booking": {
+        "booked": true,
+        "date": "Mar 16",
+        "note": "Book 4–6 weeks ahead",
+        "time": "7:00 PM"
+      },
+      "description": "Verbier's only Michelin-starred restaurant. Italian-inspired inside Chalet d'Adrien.",
+      "id": 5,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=La%20Table%20d%27Adrien%20Verbier",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=La%20Table%20d%27Adrien%20Verbier",
+      "name": "La Table d'Adrien",
+      "personal_note": "The only Michelin star in Verbier, and it earns it. Intimate room inside Chalet d'Adrien with Italian-leaning dishes that feel both elegant and comforting. The handmade tortelli and the lamb are standouts. Request a terrace table if the weather cooperates.",
+      "rating": "1 Michelin ⭐",
+      "stars_display": "⭐",
+      "tier": "star1",
+      "trip_impact": "La Table d'Adrien is <strong>the gastronomic choice</strong>: for a celebratory dinner that prioritizes the plate over the scene. The setting is serene, the cooking is serious, and the experience justifies the journey to Les Planards."
+    },
+    {
+      "address": "Rue du Stade 5B, Savièse",
+      "authentic_experience": "A Verbier favorite for creative cuisine, Gilles Varone combines local ingredients with Mediterranean and Asian influences. The atmosphere is relaxed, the presentations are elegant, and the menu changes with the seasons.",
+      "booking_label": "Reserve",
+      "booking_url": "https://gillesvarone.ch/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "",
+        "time": ""
+      },
+      "description": "40 min from Verbier. Chef trained with Gordon Ramsay. 100% Swiss produce. Open kitchen.",
+      "id": 6,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=Gilles%20Varone%20Verbier",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=Gilles%20Varone%20Verbier",
+      "name": "Gilles Varone",
+      "personal_note": "Worth the 40-minute drive. Chef Varone trained in London with Ramsay and Bosi, then came home to cook with nothing but Swiss ingredients. He visits every table personally to explain each dish. The open kitchen is mesmerizing. This one's a real experience.",
+      "rating": "2 Michelin ⭐⭐",
+      "stars_display": "⭐⭐",
+      "tier": "star2",
+      "trip_impact": "A <strong>hidden gem</strong> that locals guard jealously. The cooking is adventurous without being alienating, and the value is exceptional for Verbier."
+    },
+    {
+      "address": "Rue d'Yverdon 1, Crissier",
+      "authentic_experience": "This isn't in Verbier — it's a drive to Crissier near Lausanne — but it holds three Michelin stars and ranks among the world's finest restaurants. Chef Franck Giovannini continues Benoit Violier's legacy with cooking that is technically perfect and emotionally resonant.",
+      "booking_label": "Reserve",
+      "booking_url": "https://www.restaurantcrissier.com/en/",
+      "default_booking": {
+        "booked": false,
+        "date": "",
+        "note": "",
+        "time": ""
+      },
+      "description": "World-class pilgrimage near Lausanne (90 min). 3 stars since 1994. Book 2–3 months ahead.",
+      "id": 7,
+      "map_label": "Location",
+      "map_url": "https://maps.apple.com/?q=H%C3%B4tel%20de%20Ville%20Crissier%20Verbier",
+      "map_url_alt": "https://www.google.com/maps/search/?api=1&query=H%C3%B4tel%20de%20Ville%20Crissier%20Verbier",
+      "name": "Hôtel de Ville Crissier",
+      "personal_note": "This is a bucket-list meal. 90 minutes from Verbier but absolutely worth a day trip. Three Michelin stars since 1994 — through four different legendary chefs. The cheese cart alone has 40 varieties. Book this one months ahead or you won't get in.",
+      "rating": "3 Michelin ⭐⭐⭐",
+      "stars_display": "⭐⭐⭐",
+      "tier": "star3",
+      "trip_impact": "For travelers willing to make the journey, Hôtel de Ville offers <strong>a once-in-a-lifetime experience</strong>. It's not a casual dinner decision, but for special occasions, nothing in Switzerland compares."
+    }
+  ],
+  "restaurants_intro": {
+    "body": "Verbier's dining scene spans the full spectrum of Swiss possibility. The <strong>mountain restaurants</strong> are among the best in the Alps — sun terraces serving raclette with glacier views. Down in the village, options range from casual wine bars to Michelin-starred tables. The après-ski culture intersects with dining: extended lunches merge into early cocktails, and restaurant reservations often run late. Bring an appetite and a flexible schedule.",
+    "title": "From Fondue to Michelin"
+  },
+  "status": "published",
+  "summary": {
+    "group_size": "20–30",
+    "price_range": "$700–$850/night",
+    "ski_area": "4 Vallées · 410km",
+    "travel_time": "~10hrs JFK→resort",
+    "vibe": "Luxury alpine + Michelin dining"
+  },
+  "tagline": "Group Ski Trip 2027",
+  "transportation": {
+    "flights": {
+      "options": [
+        {
+          "aircraft": "A330-300",
+          "airline": "SWISS International Air Lines · Non-Stop",
+          "arrives": "9:15 AM +1",
+          "booking_label": "SWISS International Air Lines · Non-Stop",
+          "booking_url": "https://www.swiss.com/",
+          "departs": "7:25 PM",
+          "destination": "GVA",
+          "duration": "7h 50m",
+          "flight_number": "LX 23",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20JFK%20to%20GVA%20on%202027-03-12%20through%202027-03-19",
+          "note": "Also sold as United UA 9719 (codeshare). Meet at T1 check-in by 4:30 PM.",
+          "origin": "JFK",
+          "terminal": "T1",
+          "theme": "dark"
+        },
+        {
+          "aircraft": "B767-300",
+          "airline": "United Airlines · Non-Stop",
+          "arrives": "6:25 AM +1",
+          "departs": "5:35 PM*",
+          "destination": "GVA",
+          "duration": "7h 50m",
+          "flight_number": "UA 956",
+          "map_label": "Search flights",
+          "map_url": "https://www.google.com/travel/flights?q=Flights%20from%20EWR%20to%20GVA%20on%202027-03-12%20through%202027-03-19",
+          "note": "*Departs slightly before 6:30 PM. Meet at Terminal C food court by 3:30 PM.",
+          "origin": "EWR",
+          "terminal": "T-C",
+          "theme": "blue"
+        }
+      ]
+    }
+  },
+  "updated_at": "2026-03-26T00:00:00Z"
+}
