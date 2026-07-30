@@ -1,0 +1,113 @@
+name: Pages
+
+# Publishes the site to GitHub Pages on merge to baseline.
+#
+# NO AZURE. NO CREDENTIAL. Pages deployment uses the repo's own OIDC token via
+# actions/deploy-pages; there is no service principal, no managed identity, no
+# secret in the repo, and nothing to rotate. This is the end state Phase 2 was
+# working toward: after Phase 3 the app has no Azure identity at all.
+#
+# WHY THERE IS A BUILD STEP: index.html lives in static/ and the JSON lives in
+# data/, but the frontend fetches "/data/..." as absolute paths. So the publish
+# directory has to place static/* at the root with data/ beside it. That is the
+# whole build - a copy. No bundler, no npm, nothing to go stale.
+#
+# The paths served here are byte-identical to the ones the Flask app served at
+# /data/<path>, which is why this is a hosting swap rather than a rewrite.
+
+on:
+  push:
+    branches: [baseline]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false   # never cancel a half-finished publish
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble publish directory
+        run: |
+          set -e
+          mkdir -p _site
+          cp -r static/. _site/
+          cp -r data _site/data
+          # 404 fallback so a deep link refreshes to the app rather than a Pages 404
+          cp _site/index.html _site/404.html
+          echo "--- publish tree ---"
+          find _site -maxdepth 2 -type d | sort
+          echo "files: $(find _site -type f | wc -l)"
+
+      - name: Gate - the exact paths the frontend fetches must exist
+        run: |
+          set -e
+          missing=0
+          for f in index.html \
+                   data/trips/registry.json \
+                   data/factors.json \
+                   data/resort_climate.json \
+                   data/settings.json; do
+            if [ ! -f "_site/$f" ]; then echo "MISSING: $f"; missing=1; fi
+          done
+          # every trip in the registry must have a file, since the app fetches
+          # /data/trips/${id}.json per trip
+          python3 - <<'PY'
+          import json, os, sys
+          reg = json.load(open("_site/data/trips/registry.json"))
+          bad = [t["id"] for t in reg if not os.path.exists(f"_site/data/trips/{t['id']}.json")]
+          if bad:
+              print("MISSING trip files:", bad); sys.exit(1)
+          print(f"registry: {len(reg)} trips, all present")
+          PY
+          [ "$missing" = "0" ] || { echo "publish directory incomplete"; exit 1; }
+
+      - name: Gate - no secrets in the published tree
+        run: |
+          set -e
+          if grep -rEqi "AccountKey=|SharedAccessSignature|-----BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{20}|github_pat_" _site; then
+            echo "FAIL: credential-shaped string in the publish tree"
+            exit 1
+          fi
+          echo "no credential-shaped strings found"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Gate - the deployed site actually serves
+        run: |
+          set -e
+          base="${{ steps.deployment.outputs.page_url }}"
+          echo "deployed to $base"
+          sleep 15
+          for p in "" "data/trips/registry.json" "data/resort_climate.json"; do
+            code=$(curl -s -o /tmp/o -w '%{http_code}' --max-time 30 "${base}${p}")
+            echo "  ${p:-/} -> $code"
+            [ "$code" = "200" ] || { echo "FAIL: ${p:-/} returned $code"; exit 1; }
+          done
+          python3 -c "
+          import json
+          d = json.load(open('/tmp/o'))
+          n = len(d['resorts'])
+          assert n == 30, f'expected 30 resorts, served {n}'
+          print(f'serving {n} resorts')
+          "
