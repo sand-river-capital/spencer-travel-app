@@ -117,10 +117,28 @@ jobs:
                   assert r.status == 200, f"{url} -> {r.status}"
               print(f"  OK {url}")
           PY2
-          python3 -c "
-          import json
-          d = json.load(open('/tmp/o'))
-          n = len(d['resorts'])
-          assert n == 30, f'expected 30 resorts, served {n}'
-          print(f'serving {n} resorts')
-          "
+          # Content assertions, fetched fresh from the live site. Also covers the
+          # per-trip fetch data/trips/${id}.json, which the path regex above skips
+          # because it contains a template placeholder.
+          python3 - "$base" <<'PY3'
+          import json, sys, urllib.parse, urllib.request
+          base = sys.argv[1]
+          def get(p):
+              with urllib.request.urlopen(urllib.parse.urljoin(base, p), timeout=30) as r:
+                  assert r.status == 200, f"{p} -> {r.status}"
+                  return json.load(r)
+          climate = get("data/resort_climate.json")
+          n = len(climate["resorts"])
+          assert n == 30, f"expected 30 resorts, served {n}"
+          cmp_only = sum(1 for v in climate["resorts"].values() if v.get("comparison_only"))
+          assert cmp_only == 21, f"expected 21 comparison-only, got {cmp_only}"
+          reg = get("data/trips/registry.json")
+          assert len(reg) == 14, f"expected 14 trips, got {len(reg)}"
+          factors = get("data/factors.json")
+          assert set(factors) == {t["id"] for t in reg}, "factors/registry mismatch"
+          # every trip file must actually be fetchable at the served base
+          for t in reg:
+              trip = get(f"data/trips/{t['id']}.json")
+              assert not ({"guests", "chat", "rsvp"} & set(trip)), f"{t['id']} carries guest data"
+          print(f"serving {n} resorts ({cmp_only} comparison-only), {len(reg)} trips, all fetchable, no guest data")
+          PY3
