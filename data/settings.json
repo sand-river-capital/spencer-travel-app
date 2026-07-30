@@ -1,0 +1,4 @@
+{
+  "default_trip": "kitz-2027",
+  "_note": "Which trip loads first. Was travel/settings.json in blob; app.py:818 read default_trip or published_trip. Both keys held 'kitz-2027'; the duplicate alias is dropped to avoid drift."
+}
