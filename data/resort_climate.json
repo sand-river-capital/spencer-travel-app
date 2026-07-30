@@ -1,0 +1,1065 @@
+{
+  "_source": "datalakemeridian reference/travel/fact_snow_depth_march_historical (Delta, ERA5-Land), March daily 1950-2026",
+  "_coverage": "1950-2026, March daily. 9 resorts from the Delta SSOT (21483 rows); 21 added 2026-07-29/30 computed directly from ERA5-Land via Open-Meteo.",
+  "_generated": "2026-07-30",
+  "_good_base_threshold_cm": 120,
+  "resorts": {
+    "altabadia-2026": {
+      "name": "Alta Badia",
+      "trip_window": {
+        "avg_snow_depth_cm": 104.1,
+        "median_depth_cm": 104.6,
+        "min_year_depth_cm": 42.5,
+        "max_year_depth_cm": 220.0,
+        "strong_base_pct": 34,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 1.2,
+        "avg_high_c": 3.5,
+        "avg_low_c": -5.3
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 103.9,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1324,
+        "summit_elevation_m": 2778,
+        "vertical_drop_m": 1454,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/alta-badia/",
+        "note": "Alta Badia (Dolomiti Superski)",
+        "slopes_km": 130.0,
+        "lifts": 53,
+        "verified": "2026-07-29"
+      },
+      "village_elevation_m": 1529
+    },
+    "chamonix-2027": {
+      "name": "Chamonix",
+      "trip_window": {
+        "avg_snow_depth_cm": 200.5,
+        "median_depth_cm": 192.6,
+        "min_year_depth_cm": 100.4,
+        "max_year_depth_cm": 312.5,
+        "strong_base_pct": 99,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.6,
+        "avg_high_c": 7.7,
+        "avg_low_c": -1.8
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 200.4,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1030,
+        "summit_elevation_m": 2525,
+        "vertical_drop_m": 1495,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/brevent-flegere-chamonix/",
+        "note": "Brévent-Flégère (Chamonix) — lift-served sector; Aiguille du Midi cable-car reaches 3,842m for off-piste",
+        "slopes_km": 56.0,
+        "lifts": 17,
+        "verified": "2026-07-29",
+        "sector_note": "Brévent/Flégère only — one of five Chamonix-valley sectors on skiresort.info."
+      },
+      "village_elevation_m": 1041,
+      "access": {
+        "label": "Aiguille du Midi cable car",
+        "base_elevation_m": 1035,
+        "summit_elevation_m": 3842,
+        "vertical_drop_m": 2807,
+        "lifts": 5,
+        "groomed_piste_km": null,
+        "ski_routes_km": 24.0,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/aiguille-du-midi-chamonix/",
+        "note": "Cable-car/glacier access (Vallée Blanche). No groomed piste — 24 km of ski routes only. Not comparable with lift-served piste figures."
+      }
+    },
+    "courchevel-2027": {
+      "name": "Courchevel",
+      "trip_window": {
+        "avg_snow_depth_cm": 185.9,
+        "median_depth_cm": 179.8,
+        "min_year_depth_cm": 111.5,
+        "max_year_depth_cm": 270.2,
+        "strong_base_pct": 97,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.7,
+        "avg_high_c": 2.4,
+        "avg_low_c": -6.0
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 185.6,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1100,
+        "summit_elevation_m": 3230,
+        "vertical_drop_m": 2130,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/les-3-vallees-val-thorens-les-menuires-meribel-courchevel/",
+        "note": "Les 3 Vallées",
+        "slopes_km": 600.0,
+        "lifts": 159,
+        "verified": "2026-07-29"
+      },
+      "village_elevation_m": 1742
+    },
+    "kitz-2027": {
+      "name": "Kitzbühel",
+      "trip_window": {
+        "avg_snow_depth_cm": 115.7,
+        "median_depth_cm": 117.3,
+        "min_year_depth_cm": 34.8,
+        "max_year_depth_cm": 184.9,
+        "strong_base_pct": 47,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 1.8,
+        "avg_high_c": 8.2,
+        "avg_low_c": -1.9
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 115.5,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 800,
+        "summit_elevation_m": 2000,
+        "vertical_drop_m": 1200,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/kitzski-kitzbuehel-kirchberg/",
+        "note": "KitzSki – Kitzbühel/Kirchberg",
+        "slopes_km": 188.0,
+        "lifts": 58,
+        "verified": "2026-07-29"
+      },
+      "village_elevation_m": 758
+    },
+    "lech-2027": {
+      "name": "Lech",
+      "trip_window": {
+        "avg_snow_depth_cm": 161.5,
+        "median_depth_cm": 162.7,
+        "min_year_depth_cm": 85.0,
+        "max_year_depth_cm": 254.1,
+        "strong_base_pct": 86,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.7,
+        "avg_high_c": 4.4,
+        "avg_low_c": -4.7
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 161.0,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1304,
+        "summit_elevation_m": 2811,
+        "vertical_drop_m": 1507,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/st-anton-st-christoph-stuben-lech-zuers-warth-schroecken-ski-arlberg/",
+        "note": "Ski Arlberg (linked area)",
+        "slopes_km": 300.0,
+        "lifts": 85,
+        "verified": "2026-07-29",
+        "sector_note": "Ski Arlberg linked area, shared with St. Anton."
+      },
+      "village_elevation_m": 1440
+    },
+    "stanton-2027": {
+      "name": "St. Anton",
+      "trip_window": {
+        "avg_snow_depth_cm": 177.3,
+        "median_depth_cm": 173.5,
+        "min_year_depth_cm": 91.9,
+        "max_year_depth_cm": 259.7,
+        "strong_base_pct": 96,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.7,
+        "avg_high_c": 5.7,
+        "avg_low_c": -3.6
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 176.6,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1304,
+        "summit_elevation_m": 2811,
+        "vertical_drop_m": 1507,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/st-anton-st-christoph-stuben-lech-zuers-warth-schroecken-ski-arlberg/",
+        "note": "Ski Arlberg (linked area)",
+        "slopes_km": 300.0,
+        "lifts": 85,
+        "verified": "2026-07-29",
+        "sector_note": "Ski Arlberg linked area, shared with Lech/Zürs."
+      },
+      "village_elevation_m": 1291
+    },
+    "valdisere-2027": {
+      "name": "Val d'Isère",
+      "trip_window": {
+        "avg_snow_depth_cm": 193.0,
+        "median_depth_cm": 192.4,
+        "min_year_depth_cm": 126.1,
+        "max_year_depth_cm": 274.4,
+        "strong_base_pct": 100,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 3.0,
+        "avg_high_c": 2.4,
+        "avg_low_c": -5.6
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 192.7,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1550,
+        "summit_elevation_m": 3456,
+        "vertical_drop_m": 1906,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/tignes-val-disere/",
+        "note": "Tignes/Val d'Isère (Espace Killy)",
+        "slopes_km": 300.0,
+        "lifts": 80,
+        "verified": "2026-07-29"
+      },
+      "village_elevation_m": 1834
+    },
+    "verbier-2027": {
+      "name": "Verbier",
+      "trip_window": {
+        "avg_snow_depth_cm": 178.0,
+        "median_depth_cm": 173.0,
+        "min_year_depth_cm": 94.4,
+        "max_year_depth_cm": 261.4,
+        "strong_base_pct": 97,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.4,
+        "avg_high_c": 3.8,
+        "avg_low_c": -5.5
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 177.9,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1350,
+        "summit_elevation_m": 3330,
+        "vertical_drop_m": 1980,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/4-vallees-verbier-la-tzoumaz-nendaz-veysonnaz-thyon/",
+        "note": "4 Vallées",
+        "slopes_km": 412.0,
+        "lifts": 68,
+        "verified": "2026-07-29"
+      },
+      "village_elevation_m": 1496
+    },
+    "zermatt-2027": {
+      "name": "Zermatt",
+      "trip_window": {
+        "avg_snow_depth_cm": 185.1,
+        "median_depth_cm": 180.8,
+        "min_year_depth_cm": 114.8,
+        "max_year_depth_cm": 287.2,
+        "strong_base_pct": 97,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.4,
+        "avg_high_c": 3.1,
+        "avg_low_c": -4.4
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 184.7,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1562,
+        "summit_elevation_m": 3899,
+        "vertical_drop_m": 2337,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/zermatt-breuil-cervinia-valtournenche-matterhorn/",
+        "note": "Zermatt/Cervinia – Matterhorn",
+        "slopes_km": 322.0,
+        "lifts": 51,
+        "verified": "2026-07-29"
+      },
+      "village_elevation_m": 1613
+    },
+    "megeve-2027": {
+      "name": "Megève",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 169.2,
+        "median_depth_cm": 161.1,
+        "min_year_depth_cm": 61.8,
+        "max_year_depth_cm": 282.9,
+        "strong_base_pct": 87,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 1.9,
+        "avg_high_c": 7.2,
+        "avg_low_c": -3.2
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 169.3,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 850,
+        "summit_elevation_m": 2353,
+        "vertical_drop_m": 1503,
+        "slopes_km": 185.0,
+        "lifts": 60,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/megeve-saint-gervais/",
+        "verified": "2026-07-29",
+        "note": "Megève/Saint-Gervais — the Évasion Mont-Blanc core.",
+        "sector_note": "Les Portes du Mont-Blanc (Combloux/Megève le Jaillet) is a separate adjacent entry."
+      },
+      "village_elevation_m": 1097
+    },
+    "gstaad-2027": {
+      "name": "Gstaad",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 163.4,
+        "median_depth_cm": 159.2,
+        "min_year_depth_cm": 72.4,
+        "max_year_depth_cm": 270.1,
+        "strong_base_pct": 84,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.0,
+        "avg_high_c": 7.0,
+        "avg_low_c": -3.1
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 163.1,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 992,
+        "summit_elevation_m": 2151,
+        "vertical_drop_m": 1159,
+        "slopes_km": 58.0,
+        "lifts": 9,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/eggli-la-videmanette-gstaad-saanen-rougemont/",
+        "verified": "2026-07-29",
+        "note": "Eggli/La Videmanette — Gstaad/Saanen/Rougemont.",
+        "sector_note": "ONE OF FOUR Gstaad sectors published separately (Eggli/La Videmanette, Wasserngrat, Wispile, Heiti). skiresort.info publishes no combined Gstaad Mountain Rides total, so this understates the destination."
+      },
+      "village_elevation_m": 1058
+    },
+    "stmoritz-2027": {
+      "name": "St. Moritz",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 155.6,
+        "median_depth_cm": 153.1,
+        "min_year_depth_cm": 91.2,
+        "max_year_depth_cm": 262.8,
+        "strong_base_pct": 84,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 1.7,
+        "avg_high_c": 1.3,
+        "avg_low_c": -7.6
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 155.2,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1772,
+        "summit_elevation_m": 3057,
+        "vertical_drop_m": 1285,
+        "slopes_km": 155.0,
+        "lifts": 23,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/st-moritz-corviglia/",
+        "verified": "2026-07-29",
+        "note": "St. Moritz — Corviglia.",
+        "sector_note": "Corvatsch/Furtschellas (to 3,303 m) and Diavolezza/Lagalb are separate entries."
+      },
+      "village_elevation_m": 1851
+    },
+    "cortina-2027": {
+      "name": "Cortina d'Ampezzo",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 114.7,
+        "median_depth_cm": 112.4,
+        "min_year_depth_cm": 35.3,
+        "max_year_depth_cm": 264.9,
+        "strong_base_pct": 45,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.0,
+        "avg_high_c": 5.7,
+        "avg_low_c": -2.6
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 114.5,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1217,
+        "summit_elevation_m": 2828,
+        "vertical_drop_m": 1611,
+        "slopes_km": 120.0,
+        "lifts": 25,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/cortina-dampezzo/",
+        "verified": "2026-07-29",
+        "note": "Cortina d'Ampezzo (Dolomiti Superski)."
+      },
+      "village_elevation_m": 1228
+    },
+    "courmayeur-2027": {
+      "name": "Courmayeur",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 202.0,
+        "median_depth_cm": 199.0,
+        "min_year_depth_cm": 123.5,
+        "max_year_depth_cm": 303.8,
+        "strong_base_pct": 100,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.4,
+        "avg_high_c": 6.4,
+        "avg_low_c": -2.7
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 201.8,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1205,
+        "summit_elevation_m": 2755,
+        "vertical_drop_m": 1550,
+        "slopes_km": 41.5,
+        "lifts": 18,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/courmayeur-checrouit-val-veny/",
+        "verified": "2026-07-29",
+        "note": "Courmayeur — Chécrouit/Val Veny."
+      },
+      "village_elevation_m": 1184,
+      "access": {
+        "label": "Skyway Monte Bianco cable car",
+        "base_elevation_m": 1370,
+        "summit_elevation_m": 3466,
+        "vertical_drop_m": 2096,
+        "lifts": 2,
+        "groomed_piste_km": null,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/monte-bianco-courmayeur/",
+        "note": "Cable-car access to Punta Helbronner. No groomed piste. Not comparable with lift-served piste figures."
+      }
+    },
+    "davos-2027": {
+      "name": "Davos",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 147.2,
+        "median_depth_cm": 149.4,
+        "min_year_depth_cm": 91.8,
+        "max_year_depth_cm": 214.9,
+        "strong_base_pct": 81,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.0,
+        "avg_high_c": 3.6,
+        "avg_low_c": -6.0
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 146.7,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 810,
+        "summit_elevation_m": 2844,
+        "vertical_drop_m": 2034,
+        "slopes_km": 95.5,
+        "lifts": 18,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/parsenn-davos-klosters/",
+        "verified": "2026-07-29",
+        "note": "Parsenn (Davos Klosters).",
+        "sector_note": "PARSENN ONLY — largest of six Davos Klosters mountains. The 'davos-klosters' URL returns identical Parsenn figures; no combined-area total is published."
+      },
+      "village_elevation_m": 1569
+    },
+    "ischgl-2027": {
+      "name": "Ischgl",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 172.7,
+        "median_depth_cm": 169.7,
+        "min_year_depth_cm": 94.1,
+        "max_year_depth_cm": 245.6,
+        "strong_base_pct": 96,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.2,
+        "avg_high_c": 5.1,
+        "avg_low_c": -4.6
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 172.1,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1360,
+        "summit_elevation_m": 2872,
+        "vertical_drop_m": 1512,
+        "slopes_km": 239.0,
+        "lifts": 45,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/ischgl-samnaun-silvretta-arena/",
+        "verified": "2026-07-29",
+        "note": "Ischgl",
+        "sector_note": "Silvretta Arena — cross-border linked area with Samnaun, Switzerland."
+      },
+      "village_elevation_m": 1376,
+      "weather_point": {
+        "lat": 47.0131,
+        "lon": 10.2881,
+        "wikidata": "Q664330",
+        "source": "Wikidata P625"
+      }
+    },
+    "soelden-2027": {
+      "name": "Sölden",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 156.1,
+        "median_depth_cm": 156.7,
+        "min_year_depth_cm": 96.9,
+        "max_year_depth_cm": 205.5,
+        "strong_base_pct": 86,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.1,
+        "avg_high_c": 4.5,
+        "avg_low_c": -4.7
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 155.5,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1350,
+        "summit_elevation_m": 3340,
+        "vertical_drop_m": 1990,
+        "slopes_km": 146.0,
+        "lifts": 31,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/soelden/",
+        "verified": "2026-07-29",
+        "note": "Sölden"
+      },
+      "village_elevation_m": 1536,
+      "weather_point": {
+        "lat": 46.9667,
+        "lon": 11,
+        "wikidata": "Q570486",
+        "source": "Wikidata P625"
+      }
+    },
+    "obergurgl-2027": {
+      "name": "Obergurgl",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 127.5,
+        "median_depth_cm": 127.0,
+        "min_year_depth_cm": 73.5,
+        "max_year_depth_cm": 212.5,
+        "strong_base_pct": 58,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 1.7,
+        "avg_high_c": 1.2,
+        "avg_low_c": -7.6
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 127.2,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1793,
+        "summit_elevation_m": 3030,
+        "vertical_drop_m": 1237,
+        "slopes_km": 112.0,
+        "lifts": 25,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/gurgl-obergurgl-hochgurgl/",
+        "verified": "2026-07-29",
+        "note": "Obergurgl",
+        "sector_note": "Gurgl — Obergurgl-Hochgurgl."
+      },
+      "village_elevation_m": 1906,
+      "weather_point": {
+        "lat": 46.87,
+        "lon": 11.0264,
+        "wikidata": "Q13424720",
+        "source": "Wikidata P625"
+      }
+    },
+    "andermatt-2027": {
+      "name": "Andermatt",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 195.5,
+        "median_depth_cm": 188.9,
+        "min_year_depth_cm": 121.2,
+        "max_year_depth_cm": 286.0,
+        "strong_base_pct": 100,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.6,
+        "avg_high_c": 1.4,
+        "avg_low_c": -6.0
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 194.8,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1444,
+        "summit_elevation_m": 2600,
+        "vertical_drop_m": 1156,
+        "slopes_km": 70.0,
+        "lifts": 13,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/andermatt-oberalp-sedrun/",
+        "verified": "2026-07-29",
+        "note": "Andermatt",
+        "sector_note": "SkiArena Andermatt/Oberalp/Sedrun. skiresort.info also publishes a Gemsstock-only entry; this is the linked area."
+      },
+      "village_elevation_m": 1785,
+      "weather_point": {
+        "lat": 46.6205,
+        "lon": 8.6314,
+        "wikidata": "Q64019",
+        "source": "Wikidata P625"
+      }
+    },
+    "saasfee-2027": {
+      "name": "Saas-Fee",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 179.7,
+        "median_depth_cm": 181.1,
+        "min_year_depth_cm": 108.9,
+        "max_year_depth_cm": 269.4,
+        "strong_base_pct": 97,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.7,
+        "avg_high_c": 1.4,
+        "avg_low_c": -6.3
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 179.3,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1800,
+        "summit_elevation_m": 3573,
+        "vertical_drop_m": 1773,
+        "slopes_km": 100.0,
+        "lifts": 23,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/saas-fee/",
+        "verified": "2026-07-29",
+        "note": "Saas-Fee",
+        "sector_note": "Saas-Fee. Neighbouring Saas-Grund/Almagell/Balen are separate entries."
+      },
+      "village_elevation_m": 1805,
+      "weather_point": {
+        "lat": 46.1097,
+        "lon": 7.9292,
+        "wikidata": "Q69693",
+        "source": "Wikidata P625"
+      }
+    },
+    "laax-2027": {
+      "name": "Laax",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 143.2,
+        "median_depth_cm": 146.1,
+        "min_year_depth_cm": 83.3,
+        "max_year_depth_cm": 229.8,
+        "strong_base_pct": 71,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 1.7,
+        "avg_high_c": 7.4,
+        "avg_low_c": -2.0
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 143.0,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1100,
+        "summit_elevation_m": 3018,
+        "vertical_drop_m": 1918,
+        "slopes_km": 176.0,
+        "lifts": 29,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/laax-flims-falera/",
+        "verified": "2026-07-29",
+        "note": "Laax",
+        "sector_note": "Laax/Flims/Falera (LAAX)."
+      },
+      "village_elevation_m": 970,
+      "weather_point": {
+        "lat": 46.7997,
+        "lon": 9.25,
+        "wikidata": "Q69606",
+        "source": "Wikidata P625"
+      }
+    },
+    "aletsch-2027": {
+      "name": "Aletsch Arena",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 182.1,
+        "median_depth_cm": 182.2,
+        "min_year_depth_cm": 109.7,
+        "max_year_depth_cm": 275.1,
+        "strong_base_pct": 97,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.7,
+        "avg_high_c": 0.1,
+        "avg_low_c": -8.1
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 181.7,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1845,
+        "summit_elevation_m": 2869,
+        "vertical_drop_m": 1024,
+        "slopes_km": 104.0,
+        "lifts": 35,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/aletsch-arena-riederalp-bettmeralp-fiesch-eggishorn/",
+        "verified": "2026-07-29",
+        "note": "Aletsch Arena",
+        "sector_note": "Aletsch Arena — Riederalp/Bettmeralp/Fiesch Eggishorn."
+      },
+      "village_elevation_m": 1571,
+      "weather_point": {
+        "lat": 46.3833,
+        "lon": 8.0667,
+        "wikidata": "Q70321",
+        "source": "Wikidata P625",
+        "coord_note": "Riederalp (46.379,8.028) falls in an ERA5-Land cell on the Aletsch Glacier returning ~1740 cm permanent accumulation. Bettmeralp - a named village of the same resort - is used instead. Fiesch and Moerel corroborate at 182.1 and 180.8 cm."
+      }
+    },
+    "arosa-2027": {
+      "name": "Arosa Lenzerheide",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 137.1,
+        "median_depth_cm": 139.9,
+        "min_year_depth_cm": 82.5,
+        "max_year_depth_cm": 206.0,
+        "strong_base_pct": 69,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 1.8,
+        "avg_high_c": 2.4,
+        "avg_low_c": -7.5
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 136.7,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1229,
+        "summit_elevation_m": 2865,
+        "vertical_drop_m": 1636,
+        "slopes_km": 225.0,
+        "lifts": 43,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/arosa-lenzerheide/",
+        "verified": "2026-07-29",
+        "note": "Arosa Lenzerheide",
+        "sector_note": "Arosa Lenzerheide linked area."
+      },
+      "village_elevation_m": 1733,
+      "weather_point": {
+        "lat": 46.7831,
+        "lon": 9.6831,
+        "wikidata": "Q63954",
+        "source": "Wikidata P625"
+      }
+    },
+    "cransmontana-2027": {
+      "name": "Crans-Montana",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 178.2,
+        "median_depth_cm": 174.0,
+        "min_year_depth_cm": 91.5,
+        "max_year_depth_cm": 268.8,
+        "strong_base_pct": 97,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.1,
+        "avg_high_c": 3.4,
+        "avg_low_c": -5.7
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 178.0,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1510,
+        "summit_elevation_m": 2927,
+        "vertical_drop_m": 1417,
+        "slopes_km": 140.0,
+        "lifts": 24,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/crans-montana/",
+        "verified": "2026-07-29",
+        "note": "Crans-Montana"
+      },
+      "village_elevation_m": 1503,
+      "weather_point": {
+        "lat": 46.3119,
+        "lon": 7.4825,
+        "wikidata": "Q688557",
+        "source": "Wikidata P625"
+      }
+    },
+    "engelberg-2027": {
+      "name": "Engelberg",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 141.4,
+        "median_depth_cm": 142.4,
+        "min_year_depth_cm": 61.8,
+        "max_year_depth_cm": 232.1,
+        "strong_base_pct": 71,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 1.7,
+        "avg_high_c": 6.0,
+        "avg_low_c": -2.2
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 141.4,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1003,
+        "summit_elevation_m": 3020,
+        "vertical_drop_m": 2017,
+        "slopes_km": 70.0,
+        "lifts": 18,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/titlis-engelberg/",
+        "verified": "2026-07-29",
+        "note": "Engelberg",
+        "sector_note": "Titlis — Engelberg. A separate Brunni-Engelberg entry exists and is not included here."
+      },
+      "village_elevation_m": 1004,
+      "weather_point": {
+        "lat": 46.8206,
+        "lon": 8.4028,
+        "wikidata": "Q64108",
+        "source": "Wikidata P625"
+      }
+    },
+    "grindelwald-2027": {
+      "name": "Grindelwald/Wengen",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 167.5,
+        "median_depth_cm": 165.0,
+        "min_year_depth_cm": 97.8,
+        "max_year_depth_cm": 259.5,
+        "strong_base_pct": 91,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.5,
+        "avg_high_c": 6.8,
+        "avg_low_c": -1.2
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 167.2,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 944,
+        "summit_elevation_m": 2400,
+        "vertical_drop_m": 1456,
+        "slopes_km": 101.0,
+        "lifts": 23,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/kleine-scheidegg-maennlichen-grindelwald-wengen/",
+        "verified": "2026-07-29",
+        "note": "Grindelwald/Wengen",
+        "sector_note": "Kleine Scheidegg/Männlichen — Grindelwald/Wengen (Jungfrau). First-Grindelwald is published separately."
+      },
+      "village_elevation_m": 1052,
+      "weather_point": {
+        "lat": 46.6256,
+        "lon": 8.0333,
+        "wikidata": "Q64004",
+        "source": "Wikidata P625"
+      }
+    },
+    "lesarcs-2027": {
+      "name": "Les Arcs",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 192.0,
+        "median_depth_cm": 187.5,
+        "min_year_depth_cm": 110.1,
+        "max_year_depth_cm": 286.1,
+        "strong_base_pct": 97,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 2.9,
+        "avg_high_c": 2.7,
+        "avg_low_c": -5.9
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 191.7,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1200,
+        "summit_elevation_m": 3226,
+        "vertical_drop_m": 2026,
+        "slopes_km": 200.0,
+        "lifts": 52,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/les-arcs-peisey-vallandry-paradiski/",
+        "verified": "2026-07-29",
+        "note": "Les Arcs",
+        "sector_note": "Les Arcs/Peisey-Vallandry (Paradiski). La Plagne is the other Paradiski half and is published separately."
+      },
+      "village_elevation_m": 1701,
+      "weather_point": {
+        "lat": 45.5729,
+        "lon": 6.7785,
+        "wikidata": "Q2859833",
+        "source": "Wikidata P625"
+      }
+    },
+    "livigno-2027": {
+      "name": "Livigno",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 140.9,
+        "median_depth_cm": 139.9,
+        "min_year_depth_cm": 82.5,
+        "max_year_depth_cm": 231.9,
+        "strong_base_pct": 75,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 1.3,
+        "avg_high_c": 1.5,
+        "avg_low_c": -7.9
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 140.7,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1816,
+        "summit_elevation_m": 2798,
+        "vertical_drop_m": 982,
+        "slopes_km": 115.0,
+        "lifts": 32,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/livigno/",
+        "verified": "2026-07-29",
+        "note": "Livigno"
+      },
+      "village_elevation_m": 1821,
+      "weather_point": {
+        "lat": 46.5382,
+        "lon": 10.136,
+        "wikidata": "Q40871",
+        "source": "Wikidata P625"
+      }
+    },
+    "campiglio-2027": {
+      "name": "Madonna di Campiglio",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 106.1,
+        "median_depth_cm": 108.2,
+        "min_year_depth_cm": 36.1,
+        "max_year_depth_cm": 242.9,
+        "strong_base_pct": 40,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 1.4,
+        "avg_high_c": 4.3,
+        "avg_low_c": -5.2
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 106.1,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 852,
+        "summit_elevation_m": 2504,
+        "vertical_drop_m": 1652,
+        "slopes_km": 155.0,
+        "lifts": 58,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/madonna-di-campiglio-pinzolo-folgarida-marilleva/",
+        "verified": "2026-07-29",
+        "note": "Madonna di Campiglio",
+        "sector_note": "Madonna di Campiglio/Pinzolo/Folgàrida/Marilleva."
+      },
+      "village_elevation_m": 1548,
+      "weather_point": {
+        "lat": 46.2267,
+        "lon": 10.8258,
+        "wikidata": "Q952929",
+        "source": "Wikidata P625"
+      }
+    },
+    "valgardena-2027": {
+      "name": "Val Gardena",
+      "comparison_only": true,
+      "trip_window": {
+        "avg_snow_depth_cm": 91.3,
+        "median_depth_cm": 94.3,
+        "min_year_depth_cm": 31.4,
+        "max_year_depth_cm": 200.2,
+        "strong_base_pct": 19,
+        "years_sampled": 77,
+        "avg_snowfall_cm_per_day": 1.2,
+        "avg_high_c": 4.2,
+        "avg_low_c": -4.8
+      },
+      "full_season": {
+        "avg_snow_depth_cm": 91.2,
+        "season": "March (full month, all years)"
+      },
+      "piste": {
+        "base_elevation_m": 1236,
+        "summit_elevation_m": 2518,
+        "vertical_drop_m": 1282,
+        "slopes_km": 181.0,
+        "lifts": 78,
+        "source": "skiresort.info",
+        "source_url": "https://www.skiresort.info/ski-resort/val-gardena-groeden/",
+        "verified": "2026-07-29",
+        "note": "Val Gardena",
+        "sector_note": "Val Gardena (Gröden), Dolomiti Superski."
+      },
+      "village_elevation_m": 1571,
+      "weather_point": {
+        "lat": 46.5558,
+        "lon": 11.7606,
+        "wikidata": "Q499129",
+        "source": "Wikidata P625"
+      }
+    }
+  },
+  "_piste_note": "Lift-served base/summit/vertical/slopes-km/lift-count from skiresort.info, all 15 re-verified 2026-07-29. vertical_drop_m == summit - base for every entry (asserted). Where a destination is published as multiple sectors, piste.sector_note names what the figure covers and what it omits. 'access' blocks describe cable-car/glacier access (Chamonix Aiguille du Midi, Courmayeur Skyway) which carry NO groomed piste and must never be compared against piste figures.",
+  "_enrichment_note": "Snow-depth stats for the original 9 come from the 77-year Delta table. The 21 added 2026-07-29/30 were computed directly from Open-Meteo ERA5-Land (daily snow_depth_mean, March 4-31, per-year mean, 1950-2026) because no Delta write path was used. That pipeline was validated against two committed resorts before use: Kitzbuhel reproduced to 115.7 cm avg / 47% strong base (committed 115.7 / 47) and Alta Badia to 104.2/104.7/42.4/220.1/34 (committed 104.1/104.6/42.5/220.0/34) - all within 0.1-0.2 cm. Snowfall and temperature are from the default ERA5 model (era5_land returns null snowfall), March 4-31, 2005-2024. village_elevation_m is the weather-point DEM elevation, distinct from piste.base_elevation_m. Village coordinates for the 15 added 2026-07-30 come from Wikidata P625 and are recorded per resort under weather_point with their QID. Two Wikidata lookups initially resolved to the wrong place and were corrected: Soelden to a Baden-Wuerttemberg municipality in Germany, and Grindelwald to a town in Tasmania. A >400 cm implausibility guard was added after Riederalp (Aletsch Arena) returned ~1740 cm - its ERA5-Land cell sits on the Aletsch Glacier and carries permanent accumulation; Bettmeralp is used instead and Fiesch and Moerel corroborate it at 182.1 and 180.8 cm.",
+  "_note": "Snow depth is ERA5-Land reanalysis at a valley/village point - directional, NOT piste depth. 'strong_base_pct' = share of the 77 years whose mean March 4-31 depth reached >=120 cm. IMPORTANT - the earlier claim that 120 cm marks a 'natural break' between the high resorts and the Kitzbuhel/Alta Badia band NO LONGER HOLDS and has been retracted. It was true at 9 and 15 resorts (gaps of 39 and 34 points). At 30 resorts the distribution is continuous: Obergurgl 58%, Arosa 69%, Laax and Engelberg 71%, Livigno 75% fill the former void, and the largest remaining gap is 15 points at the bottom of the range (Alta Badia 34% -> Val Gardena 19%). 120 cm is retained as a useful convention, not as an empirically bimodal boundary. Treat strong_base_pct as a continuous measure. Resorts marked comparison_only appear in Compare Resorts but are not bookable trips."
+}

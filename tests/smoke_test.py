@@ -535,6 +535,13 @@ print("\n--- derived links (tests/test_links.py) ---")
 import test_links  # noqa: E402
 failures.extend(test_links.run())
 
+# ------------------------------------------------- historical-snow climate tests
+# The /api/climate route and the Compare Resorts facts strip have their own
+# module (test_climate.py), folded in here for the same reason as test_links:
+# CI runs exactly one command (python tests/smoke_test.py).
+import test_climate  # noqa: E402
+failures.extend(test_climate.run())
+
 # ------------------------------------------------------------------- result
 print()
 if failures:

@@ -742,6 +742,52 @@ def get_conditions():
     return jsonify({"conditions": conditions, "cached": False, "fetched_at": now.isoformat()})
 
 
+# Precomputed 20-year climate, shipped in the image (data/resort_climate.json;
+# see the Dockerfile's `COPY data/ data/`). Unlike /api/conditions this is NOT a
+# live Open-Meteo call: it is read from disk once and cached, mirroring how
+# links.py loads data/official_links.json. The frontend renders this file's own
+# provenance keys (_source, _note, _metric_note) rather than hardcoding them, so
+# nothing on this path ever talks to Open-Meteo at request time.
+_CLIMATE_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "data", "resort_climate.json")
+_climate_cache = None
+
+
+def load_resort_climate(path=None):
+    """Load and cache data/resort_climate.json. Returns {} if missing/unreadable.
+
+    Cached on the default path only (a caller-supplied path is for tests and is
+    never cached), so a bad test file cannot poison the process-wide cache.
+    """
+    global _climate_cache
+    if path is None and _climate_cache is not None:
+        return _climate_cache
+    read_path = path or _CLIMATE_PATH
+    try:
+        with open(read_path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except FileNotFoundError:
+        logger.warning("resort_climate.json not found at %s", read_path)
+        data = {}
+    except Exception as e:
+        logger.warning("resort_climate.json not readable: %s", e)
+        data = {}
+    if path is None:
+        _climate_cache = data
+    return data
+
+
+@app.route("/api/climate")
+def get_climate():
+    """Serve the precomputed 20-year climate file verbatim.
+
+    Read from the image, never from Open-Meteo at request time. The payload
+    carries its own provenance (_source, _note, _metric_note) and per-resort
+    trip_window figures; the frontend reads every displayed value from here.
+    """
+    return jsonify(load_resort_climate())
+
+
 @app.route("/api/trips")
 def get_trips():
     try:
