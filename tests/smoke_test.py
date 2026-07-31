@@ -106,6 +106,11 @@ print("\n--- Phase 2 data-read + facts strip (tests/test_climate.py) ---")
 import test_climate  # noqa: E402
 failures.extend(test_climate.run())
 
+# ------------------------------------------------- terms / privacy / credits
+print("\n--- Terms, Privacy & Credits page (tests/test_terms.py) ---")
+import test_terms  # noqa: E402
+failures.extend(test_terms.run())
+
 # ------------------------------------------------------------------- result
 print()
 if failures:
