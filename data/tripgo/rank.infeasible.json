@@ -1,0 +1,460 @@
+{
+  "at": "2026-08-17T00:00:00Z",
+  "binding_constraints": [
+    {
+      "constraint_id": "c-japan-only",
+      "eliminated_candidate_ids": [
+        "altabadia-2026",
+        "borabora-2027",
+        "chamonix-2027",
+        "courchevel-2027",
+        "fiji-2027",
+        "kitz-2027",
+        "lech-2027",
+        "maldives-2027",
+        "seychelles-2027",
+        "stanton-2027",
+        "valdisere-2027",
+        "verbier-2027",
+        "zanzibar-2027",
+        "zermatt-2027"
+      ],
+      "kind": "required",
+      "label": "destination must be in Japan"
+    }
+  ],
+  "conditions_resolution": {
+    "date": "03-15",
+    "is_uniform": true,
+    "resolved": [],
+    "unresolved": [
+      "altabadia-2026",
+      "borabora-2027",
+      "chamonix-2027",
+      "courchevel-2027",
+      "fiji-2027",
+      "kitz-2027",
+      "lech-2027",
+      "maldives-2027",
+      "seychelles-2027",
+      "stanton-2027",
+      "valdisere-2027",
+      "verbier-2027",
+      "zanzibar-2027",
+      "zermatt-2027"
+    ],
+    "warning": null
+  },
+  "decision_id": "dec-tripgo-0003",
+  "eliminations": [
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-japan-only': destination must be in Japan",
+      "candidate_id": "altabadia-2026",
+      "decision_id": "dec-tripgo-0003",
+      "elimination_id": "elim:dec-tripgo-0003:c-japan-only:altabadia-2026",
+      "recommendation_id": "rec-tripgo-decide",
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-japan-only': destination must be in Japan",
+      "candidate_id": "borabora-2027",
+      "decision_id": "dec-tripgo-0003",
+      "elimination_id": "elim:dec-tripgo-0003:c-japan-only:borabora-2027",
+      "recommendation_id": "rec-tripgo-decide",
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-japan-only': destination must be in Japan",
+      "candidate_id": "chamonix-2027",
+      "decision_id": "dec-tripgo-0003",
+      "elimination_id": "elim:dec-tripgo-0003:c-japan-only:chamonix-2027",
+      "recommendation_id": "rec-tripgo-decide",
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-japan-only': destination must be in Japan",
+      "candidate_id": "courchevel-2027",
+      "decision_id": "dec-tripgo-0003",
+      "elimination_id": "elim:dec-tripgo-0003:c-japan-only:courchevel-2027",
+      "recommendation_id": "rec-tripgo-decide",
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-japan-only': destination must be in Japan",
+      "candidate_id": "fiji-2027",
+      "decision_id": "dec-tripgo-0003",
+      "elimination_id": "elim:dec-tripgo-0003:c-japan-only:fiji-2027",
+      "recommendation_id": "rec-tripgo-decide",
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-japan-only': destination must be in Japan",
+      "candidate_id": "kitz-2027",
+      "decision_id": "dec-tripgo-0003",
+      "elimination_id": "elim:dec-tripgo-0003:c-japan-only:kitz-2027",
+      "recommendation_id": "rec-tripgo-decide",
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-japan-only': destination must be in Japan",
+      "candidate_id": "lech-2027",
+      "decision_id": "dec-tripgo-0003",
+      "elimination_id": "elim:dec-tripgo-0003:c-japan-only:lech-2027",
+      "recommendation_id": "rec-tripgo-decide",
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-japan-only': destination must be in Japan",
+      "candidate_id": "maldives-2027",
+      "decision_id": "dec-tripgo-0003",
+      "elimination_id": "elim:dec-tripgo-0003:c-japan-only:maldives-2027",
+      "recommendation_id": "rec-tripgo-decide",
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-japan-only': destination must be in Japan",
+      "candidate_id": "seychelles-2027",
+      "decision_id": "dec-tripgo-0003",
+      "elimination_id": "elim:dec-tripgo-0003:c-japan-only:seychelles-2027",
+      "recommendation_id": "rec-tripgo-decide",
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-japan-only': destination must be in Japan",
+      "candidate_id": "stanton-2027",
+      "decision_id": "dec-tripgo-0003",
+      "elimination_id": "elim:dec-tripgo-0003:c-japan-only:stanton-2027",
+      "recommendation_id": "rec-tripgo-decide",
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-japan-only': destination must be in Japan",
+      "candidate_id": "valdisere-2027",
+      "decision_id": "dec-tripgo-0003",
+      "elimination_id": "elim:dec-tripgo-0003:c-japan-only:valdisere-2027",
+      "recommendation_id": "rec-tripgo-decide",
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-japan-only': destination must be in Japan",
+      "candidate_id": "verbier-2027",
+      "decision_id": "dec-tripgo-0003",
+      "elimination_id": "elim:dec-tripgo-0003:c-japan-only:verbier-2027",
+      "recommendation_id": "rec-tripgo-decide",
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-japan-only': destination must be in Japan",
+      "candidate_id": "zanzibar-2027",
+      "decision_id": "dec-tripgo-0003",
+      "elimination_id": "elim:dec-tripgo-0003:c-japan-only:zanzibar-2027",
+      "recommendation_id": "rec-tripgo-decide",
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-japan-only': destination must be in Japan",
+      "candidate_id": "zermatt-2027",
+      "decision_id": "dec-tripgo-0003",
+      "elimination_id": "elim:dec-tripgo-0003:c-japan-only:zermatt-2027",
+      "recommendation_id": "rec-tripgo-decide",
+      "tenant_id": "sandriver"
+    }
+  ],
+  "explanation": {
+    "binding_constraints": [
+      {
+        "constraint_id": "c-japan-only",
+        "eliminated_candidate_ids": [
+          "altabadia-2026",
+          "borabora-2027",
+          "chamonix-2027",
+          "courchevel-2027",
+          "fiji-2027",
+          "kitz-2027",
+          "lech-2027",
+          "maldives-2027",
+          "seychelles-2027",
+          "stanton-2027",
+          "valdisere-2027",
+          "verbier-2027",
+          "zanzibar-2027",
+          "zermatt-2027"
+        ],
+        "kind": "required",
+        "label": "destination must be in Japan"
+      }
+    ],
+    "candidate_id": null,
+    "daypart_note": null,
+    "daypart_note_source": null,
+    "dimension_coverage": [
+      {
+        "dimension": "luxury",
+        "factors_used": [],
+        "factors_without_data": [
+          "accommodation_grade"
+        ],
+        "label": "Luxury",
+        "reason": "Luxury maps to accommodation_grade, and no candidate has a value for any of them, so nothing measures it. It was not used.",
+        "slider_weight": 5.0,
+        "state": "unbacked"
+      },
+      {
+        "dimension": "food",
+        "factors_used": [],
+        "factors_without_data": [
+          "dinner",
+          "lunch"
+        ],
+        "label": "Food",
+        "reason": "Food maps to dinner, lunch, and no candidate has a value for any of them, so nothing measures it. It was not used.",
+        "slider_weight": 5.0,
+        "state": "unbacked"
+      },
+      {
+        "dimension": "adventure",
+        "factors_used": [
+          "diving",
+          "terrain"
+        ],
+        "factors_without_data": [],
+        "label": "Adventure",
+        "reason": null,
+        "slider_weight": 2.0,
+        "state": "backed"
+      },
+      {
+        "dimension": "nature",
+        "factors_used": [],
+        "factors_without_data": [],
+        "label": "Nature",
+        "reason": "Nature has no contributing factor in the engine vocabulary, so nothing measures it. It was not used.",
+        "slider_weight": 1.0,
+        "state": "unbacked"
+      },
+      {
+        "dimension": "social",
+        "factors_used": [
+          "happy_hour"
+        ],
+        "factors_without_data": [
+          "nightlife"
+        ],
+        "label": "Social",
+        "reason": null,
+        "slider_weight": 3.0,
+        "state": "partially_backed"
+      },
+      {
+        "dimension": "travel_ease",
+        "factors_used": [
+          "travel"
+        ],
+        "factors_without_data": [],
+        "label": "Travel Ease",
+        "reason": null,
+        "slider_weight": 4.0,
+        "state": "backed"
+      }
+    ],
+    "explanation_id": "expl:rec-tripgo-decide:infeasible",
+    "kind": "infeasibility",
+    "rank": null,
+    "recommendation_id": "rec-tripgo-decide",
+    "score": null,
+    "tenant_id": "sandriver",
+    "why_alternatives_eliminated": [
+      {
+        "agent": "constraint",
+        "basis": "required constraint 'c-japan-only': destination must be in Japan",
+        "candidate_id": "altabadia-2026",
+        "elimination_id": "elim:dec-tripgo-0003:c-japan-only:altabadia-2026"
+      },
+      {
+        "agent": "constraint",
+        "basis": "required constraint 'c-japan-only': destination must be in Japan",
+        "candidate_id": "borabora-2027",
+        "elimination_id": "elim:dec-tripgo-0003:c-japan-only:borabora-2027"
+      },
+      {
+        "agent": "constraint",
+        "basis": "required constraint 'c-japan-only': destination must be in Japan",
+        "candidate_id": "chamonix-2027",
+        "elimination_id": "elim:dec-tripgo-0003:c-japan-only:chamonix-2027"
+      },
+      {
+        "agent": "constraint",
+        "basis": "required constraint 'c-japan-only': destination must be in Japan",
+        "candidate_id": "courchevel-2027",
+        "elimination_id": "elim:dec-tripgo-0003:c-japan-only:courchevel-2027"
+      },
+      {
+        "agent": "constraint",
+        "basis": "required constraint 'c-japan-only': destination must be in Japan",
+        "candidate_id": "fiji-2027",
+        "elimination_id": "elim:dec-tripgo-0003:c-japan-only:fiji-2027"
+      },
+      {
+        "agent": "constraint",
+        "basis": "required constraint 'c-japan-only': destination must be in Japan",
+        "candidate_id": "kitz-2027",
+        "elimination_id": "elim:dec-tripgo-0003:c-japan-only:kitz-2027"
+      },
+      {
+        "agent": "constraint",
+        "basis": "required constraint 'c-japan-only': destination must be in Japan",
+        "candidate_id": "lech-2027",
+        "elimination_id": "elim:dec-tripgo-0003:c-japan-only:lech-2027"
+      },
+      {
+        "agent": "constraint",
+        "basis": "required constraint 'c-japan-only': destination must be in Japan",
+        "candidate_id": "maldives-2027",
+        "elimination_id": "elim:dec-tripgo-0003:c-japan-only:maldives-2027"
+      },
+      {
+        "agent": "constraint",
+        "basis": "required constraint 'c-japan-only': destination must be in Japan",
+        "candidate_id": "seychelles-2027",
+        "elimination_id": "elim:dec-tripgo-0003:c-japan-only:seychelles-2027"
+      },
+      {
+        "agent": "constraint",
+        "basis": "required constraint 'c-japan-only': destination must be in Japan",
+        "candidate_id": "stanton-2027",
+        "elimination_id": "elim:dec-tripgo-0003:c-japan-only:stanton-2027"
+      },
+      {
+        "agent": "constraint",
+        "basis": "required constraint 'c-japan-only': destination must be in Japan",
+        "candidate_id": "valdisere-2027",
+        "elimination_id": "elim:dec-tripgo-0003:c-japan-only:valdisere-2027"
+      },
+      {
+        "agent": "constraint",
+        "basis": "required constraint 'c-japan-only': destination must be in Japan",
+        "candidate_id": "verbier-2027",
+        "elimination_id": "elim:dec-tripgo-0003:c-japan-only:verbier-2027"
+      },
+      {
+        "agent": "constraint",
+        "basis": "required constraint 'c-japan-only': destination must be in Japan",
+        "candidate_id": "zanzibar-2027",
+        "elimination_id": "elim:dec-tripgo-0003:c-japan-only:zanzibar-2027"
+      },
+      {
+        "agent": "constraint",
+        "basis": "required constraint 'c-japan-only': destination must be in Japan",
+        "candidate_id": "zermatt-2027",
+        "elimination_id": "elim:dec-tripgo-0003:c-japan-only:zermatt-2027"
+      }
+    ],
+    "why_not_ranked_higher": [],
+    "why_selected": []
+  },
+  "infeasible": true,
+  "recommendation_id": "rec-tripgo-decide",
+  "state": "infeasible",
+  "tenant_id": "sandriver",
+  "unfitted_constants": [
+    {
+      "how_to_fit": "Measure whether stacked aspirations actually overturn a preference ranking people endorse. Requires a ranking people have endorsed, which does not exist yet.",
+      "is_fitted": false,
+      "name": "ASPIRATION_CAP",
+      "note_says": "The 15% aspiration cap has no basis. Uncapped, stacked aspirations could overturn genuine quality; the correct cap is unknown.",
+      "source_file": "docs/state/research/trip-go/hard-constraints-as-vetoes.md",
+      "status": "UNFITTED \u2014 analyst construct, no external referent",
+      "value": 0.15,
+      "what_it_does": "Ceiling on the total bonus satisfied aspirations may add to a score."
+    },
+    {
+      "how_to_fit": "The note gives an example, not a threshold. Fitting it means measuring at what score a candidate is never chosen in practice \u2014 i.e. where a low rank becomes a de facto filter.",
+      "is_fitted": false,
+      "name": "EFFECTIVE_ELIMINATION_THRESHOLD",
+      "note_says": "a low sub-score (3 out of 10) \u2014 effectively disqualifying it, but through the scoring channel rather than the filter channel. That is a disqualification the reviewer cannot see, cannot audit, and cannot override.",
+      "source_file": "docs/state/research/trip-go/hard-constraints-as-vetoes.md",
+      "status": "UNFITTED \u2014 analyst construct, no external referent",
+      "value": 0.3,
+      "what_it_does": "Score at or below which a candidate is treated as eliminated-by-scoring and surfaced as such, rather than passing as a ranking outcome."
+    },
+    {
+      "how_to_fit": "Observe real groups: at what per-member satisfaction do members actually object to a jointly-consumed choice? The note also asks whether it should vary by group size, relationship type, or how divisible the experience is \u2014 none of which is modelled here.",
+      "is_fitted": false,
+      "name": "FLOOR_THRESHOLD",
+      "note_says": "The 0.60 threshold is invented. It was not derived from any observation of when group members actually become dissatisfied.",
+      "source_file": "docs/state/research/trip-go/minimum-satisfaction-floor.md",
+      "status": "UNFITTED \u2014 analyst construct, no external referent",
+      "value": 0.6,
+      "what_it_does": "Per-member satisfaction below this raises a dissent flag. Never eliminates \u2014 the group may accept the trade-off knowingly."
+    },
+    {
+      "how_to_fit": "Requires knowing what flip count actually predicts a user changing their mind on seeing the alternative. Untested.",
+      "is_fitted": false,
+      "name": "FRAGILE_MIN_FLIPS",
+      "note_says": "The stable/fragile/volatile thresholds are arbitrary and have no basis.",
+      "source_file": "docs/state/research/trip-go/sensitivity-and-rank-stability.md",
+      "status": "UNFITTED \u2014 analyst construct, no external referent",
+      "value": 1,
+      "what_it_does": "Flip count at which a ranking stops being STABLE."
+    },
+    {
+      "how_to_fit": "Measure how much a real user's slider position actually moves between sittings, or across members of one party. The perturbation should be the observed variation, not a round number.",
+      "is_fitted": false,
+      "name": "PERTURBATION_MAGNITUDE",
+      "note_says": "What perturbation magnitude is correct? +/-10 points was invented. Too small and everything looks stable; too large and everything looks volatile.",
+      "source_file": "docs/state/research/trip-go/sensitivity-and-rank-stability.md",
+      "status": "UNFITTED \u2014 analyst construct, no external referent",
+      "value": 0.1,
+      "what_it_does": "Fraction of a dimension's slider moved up and down when probing for rank flips."
+    },
+    {
+      "how_to_fit": "Three is the size that happened to be robust in one self-audited pass over one model. The right size is whatever survives perturbation for a given request \u2014 arguably it should be computed per response rather than fixed.",
+      "is_fitted": false,
+      "name": "TOP_SET_SIZE",
+      "note_says": "the top-three set was robust across every perturbation tested; the ordering within it was not. The correct output of the exercise was a set, not a rank.",
+      "source_file": "docs/state/research/trip-go/sensitivity-and-rank-stability.md",
+      "status": "UNFITTED \u2014 analyst construct, no external referent",
+      "value": 3,
+      "what_it_does": "How many candidates a ranked response shows as a SET."
+    },
+    {
+      "how_to_fit": "Same as FRAGILE_MIN_FLIPS.",
+      "is_fitted": false,
+      "name": "VOLATILE_MIN_FLIPS",
+      "note_says": "The stable/fragile/volatile thresholds are arbitrary and have no basis.",
+      "source_file": "docs/state/research/trip-go/sensitivity-and-rank-stability.md",
+      "status": "UNFITTED \u2014 analyst construct, no external referent",
+      "value": 3,
+      "what_it_does": "Flip count at which a ranking is VOLATILE."
+    }
+  ],
+  "unverified": {}
+}

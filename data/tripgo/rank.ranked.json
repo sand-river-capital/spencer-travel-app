@@ -1,0 +1,3016 @@
+{
+  "aspiration_bonuses": {
+    "spencer": [
+      {
+        "absence_is_never_penalised": true,
+        "aspirations": [
+          "nature",
+          "social"
+        ],
+        "bonus": 0.045,
+        "candidate_id": "chamonix-2027",
+        "cap": 0.15,
+        "cap_is_unfitted": true,
+        "delivery": {
+          "nature": null,
+          "social": 0.6
+        },
+        "unmet": [
+          "nature"
+        ]
+      },
+      {
+        "absence_is_never_penalised": true,
+        "aspirations": [
+          "nature",
+          "social"
+        ],
+        "bonus": 0.045,
+        "candidate_id": "courchevel-2027",
+        "cap": 0.15,
+        "cap_is_unfitted": true,
+        "delivery": {
+          "nature": null,
+          "social": 0.6
+        },
+        "unmet": [
+          "nature"
+        ]
+      },
+      {
+        "absence_is_never_penalised": true,
+        "aspirations": [
+          "nature",
+          "social"
+        ],
+        "bonus": 0.075,
+        "candidate_id": "kitz-2027",
+        "cap": 0.15,
+        "cap_is_unfitted": true,
+        "delivery": {
+          "nature": null,
+          "social": 1.0
+        },
+        "unmet": [
+          "nature"
+        ]
+      },
+      {
+        "absence_is_never_penalised": true,
+        "aspirations": [
+          "nature",
+          "social"
+        ],
+        "bonus": 0.06,
+        "candidate_id": "lech-2027",
+        "cap": 0.15,
+        "cap_is_unfitted": true,
+        "delivery": {
+          "nature": null,
+          "social": 0.8
+        },
+        "unmet": [
+          "nature"
+        ]
+      },
+      {
+        "absence_is_never_penalised": true,
+        "aspirations": [
+          "nature",
+          "social"
+        ],
+        "bonus": 0.075,
+        "candidate_id": "stanton-2027",
+        "cap": 0.15,
+        "cap_is_unfitted": true,
+        "delivery": {
+          "nature": null,
+          "social": 1.0
+        },
+        "unmet": [
+          "nature"
+        ]
+      },
+      {
+        "absence_is_never_penalised": true,
+        "aspirations": [
+          "nature",
+          "social"
+        ],
+        "bonus": 0.0525,
+        "candidate_id": "valdisere-2027",
+        "cap": 0.15,
+        "cap_is_unfitted": true,
+        "delivery": {
+          "nature": null,
+          "social": 0.7
+        },
+        "unmet": [
+          "nature"
+        ]
+      },
+      {
+        "absence_is_never_penalised": true,
+        "aspirations": [
+          "nature",
+          "social"
+        ],
+        "bonus": 0.0375,
+        "candidate_id": "verbier-2027",
+        "cap": 0.15,
+        "cap_is_unfitted": true,
+        "delivery": {
+          "nature": null,
+          "social": 0.5
+        },
+        "unmet": [
+          "nature"
+        ]
+      },
+      {
+        "absence_is_never_penalised": true,
+        "aspirations": [
+          "nature",
+          "social"
+        ],
+        "bonus": 0.0225,
+        "candidate_id": "zermatt-2027",
+        "cap": 0.15,
+        "cap_is_unfitted": true,
+        "delivery": {
+          "nature": null,
+          "social": 0.3
+        },
+        "unmet": [
+          "nature"
+        ]
+      }
+    ]
+  },
+  "at": "2026-08-17T00:00:00Z",
+  "conditions_resolution": {
+    "date": "03-15",
+    "is_uniform": true,
+    "resolved": [],
+    "unresolved": [
+      "altabadia-2026",
+      "borabora-2027",
+      "chamonix-2027",
+      "courchevel-2027",
+      "fiji-2027",
+      "kitz-2027",
+      "lech-2027",
+      "maldives-2027",
+      "seychelles-2027",
+      "stanton-2027",
+      "valdisere-2027",
+      "verbier-2027",
+      "zanzibar-2027",
+      "zermatt-2027"
+    ],
+    "warning": null
+  },
+  "cost": {
+    "blend_passes_per_request": 39,
+    "cost_multiple": 13,
+    "dimensions": 6,
+    "members": 3,
+    "note": "one baseline plus 6 dimensions x 2 directions = 13 rankings, each of which scores 3 member(s) = 39 blend passes. The engine is pure and vectorised, so each pass is a blend over arrays computed per call; nothing is sampled and no perturbation is skipped.",
+    "rankings_per_request": 13
+  },
+  "decision_id": "dec-tripgo-0003",
+  "effective_eliminations": [],
+  "eliminations": [
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-status-published': trip must be published",
+      "candidate_id": "borabora-2027",
+      "decision_id": "dec-tripgo-0003",
+      "elimination_id": "elim:dec-tripgo-0003:c-status-published:borabora-2027",
+      "recommendation_id": "rec-tripgo-decide",
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-status-published': trip must be published",
+      "candidate_id": "fiji-2027",
+      "decision_id": "dec-tripgo-0003",
+      "elimination_id": "elim:dec-tripgo-0003:c-status-published:fiji-2027",
+      "recommendation_id": "rec-tripgo-decide",
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-status-published': trip must be published",
+      "candidate_id": "maldives-2027",
+      "decision_id": "dec-tripgo-0003",
+      "elimination_id": "elim:dec-tripgo-0003:c-status-published:maldives-2027",
+      "recommendation_id": "rec-tripgo-decide",
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-status-published': trip must be published",
+      "candidate_id": "seychelles-2027",
+      "decision_id": "dec-tripgo-0003",
+      "elimination_id": "elim:dec-tripgo-0003:c-status-published:seychelles-2027",
+      "recommendation_id": "rec-tripgo-decide",
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-status-published': trip must be published",
+      "candidate_id": "zanzibar-2027",
+      "decision_id": "dec-tripgo-0003",
+      "elimination_id": "elim:dec-tripgo-0003:c-status-published:zanzibar-2027",
+      "recommendation_id": "rec-tripgo-decide",
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+      "candidate_id": "altabadia-2026",
+      "decision_id": "dec-tripgo-0003",
+      "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:altabadia-2026",
+      "recommendation_id": "rec-tripgo-decide",
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+      "candidate_id": "fiji-2027",
+      "decision_id": "dec-tripgo-0003",
+      "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:fiji-2027",
+      "recommendation_id": "rec-tripgo-decide",
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+      "candidate_id": "seychelles-2027",
+      "decision_id": "dec-tripgo-0003",
+      "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:seychelles-2027",
+      "recommendation_id": "rec-tripgo-decide",
+      "tenant_id": "sandriver"
+    }
+  ],
+  "explanations_by_member": {
+    "heather": [
+      {
+        "binding_constraints": [],
+        "candidate_id": "stanton-2027",
+        "daypart_note": "LEGENDARY apr\u00e8s-ski. Mooserwirt and Krazy Kanguruh are world-famous. Table dancing, sing-alongs, absolute chaos.",
+        "daypart_note_source": "dim_resort.apres_notes (becomes daypart_notes after the daypart migration; copied VERBATIM)",
+        "dimension_coverage": [
+          {
+            "dimension": "luxury",
+            "factors_used": [],
+            "factors_without_data": [
+              "accommodation_grade"
+            ],
+            "label": "Luxury",
+            "reason": "Luxury maps to accommodation_grade, and no candidate has a value for any of them, so nothing measures it. It was not used.",
+            "slider_weight": 4.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "food",
+            "factors_used": [],
+            "factors_without_data": [
+              "dinner",
+              "lunch"
+            ],
+            "label": "Food",
+            "reason": "Food maps to dinner, lunch, and no candidate has a value for any of them, so nothing measures it. It was not used.",
+            "slider_weight": 4.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "adventure",
+            "factors_used": [
+              "diving",
+              "terrain"
+            ],
+            "factors_without_data": [],
+            "label": "Adventure",
+            "reason": null,
+            "slider_weight": 3.0,
+            "state": "backed"
+          },
+          {
+            "dimension": "nature",
+            "factors_used": [],
+            "factors_without_data": [],
+            "label": "Nature",
+            "reason": "Nature has no contributing factor in the engine vocabulary, so nothing measures it. It was not used.",
+            "slider_weight": 4.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "social",
+            "factors_used": [
+              "happy_hour"
+            ],
+            "factors_without_data": [
+              "nightlife"
+            ],
+            "label": "Social",
+            "reason": null,
+            "slider_weight": 2.0,
+            "state": "partially_backed"
+          },
+          {
+            "dimension": "travel_ease",
+            "factors_used": [
+              "travel"
+            ],
+            "factors_without_data": [],
+            "label": "Travel Ease",
+            "reason": null,
+            "slider_weight": 3.0,
+            "state": "backed"
+          }
+        ],
+        "explanation_id": "expl:rec-tripgo-decide:heather:stanton-2027",
+        "kind": "candidate",
+        "rank": 1,
+        "recommendation_id": "rec-tripgo-decide",
+        "score": 0.9166666666667,
+        "tenant_id": "sandriver",
+        "why_alternatives_eliminated": [
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "altabadia-2026",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:altabadia-2026"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "borabora-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:borabora-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "fiji-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:fiji-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "fiji-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:fiji-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "maldives-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:maldives-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "seychelles-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:seychelles-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "seychelles-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:seychelles-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "zanzibar-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:zanzibar-2027"
+          }
+        ],
+        "why_not_ranked_higher": [],
+        "why_selected": [
+          {
+            "contribution": 0.0,
+            "defined": true,
+            "factor_id": "snow",
+            "similarity": 0.9,
+            "weight": 0.0
+          },
+          {
+            "contribution": 3.0,
+            "defined": true,
+            "factor_id": "terrain",
+            "similarity": 1.0,
+            "weight": 3.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "sun",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "beaches",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "diving",
+            "similarity": null,
+            "weight": 3.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "lunch",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 1.2,
+            "defined": true,
+            "factor_id": "happy_hour",
+            "similarity": 1.0,
+            "weight": 1.2
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "dinner",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "nightlife",
+            "similarity": null,
+            "weight": 0.8
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "accommodation_grade",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 2.4,
+            "defined": true,
+            "factor_id": "travel",
+            "similarity": 0.8,
+            "weight": 3.0
+          }
+        ]
+      },
+      {
+        "binding_constraints": [],
+        "candidate_id": "chamonix-2027",
+        "daypart_note": "Laid-back mountain town vibe. Chambre Neuf and MBC (Micro Brasserie de Chamonix) are local favorites.",
+        "daypart_note_source": "dim_resort.apres_notes (becomes daypart_notes after the daypart migration; copied VERBATIM)",
+        "dimension_coverage": [
+          {
+            "dimension": "luxury",
+            "factors_used": [],
+            "factors_without_data": [
+              "accommodation_grade"
+            ],
+            "label": "Luxury",
+            "reason": "Luxury maps to accommodation_grade, and no candidate has a value for any of them, so nothing measures it. It was not used.",
+            "slider_weight": 4.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "food",
+            "factors_used": [],
+            "factors_without_data": [
+              "dinner",
+              "lunch"
+            ],
+            "label": "Food",
+            "reason": "Food maps to dinner, lunch, and no candidate has a value for any of them, so nothing measures it. It was not used.",
+            "slider_weight": 4.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "adventure",
+            "factors_used": [
+              "diving",
+              "terrain"
+            ],
+            "factors_without_data": [],
+            "label": "Adventure",
+            "reason": null,
+            "slider_weight": 3.0,
+            "state": "backed"
+          },
+          {
+            "dimension": "nature",
+            "factors_used": [],
+            "factors_without_data": [],
+            "label": "Nature",
+            "reason": "Nature has no contributing factor in the engine vocabulary, so nothing measures it. It was not used.",
+            "slider_weight": 4.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "social",
+            "factors_used": [
+              "happy_hour"
+            ],
+            "factors_without_data": [
+              "nightlife"
+            ],
+            "label": "Social",
+            "reason": null,
+            "slider_weight": 2.0,
+            "state": "partially_backed"
+          },
+          {
+            "dimension": "travel_ease",
+            "factors_used": [
+              "travel"
+            ],
+            "factors_without_data": [],
+            "label": "Travel Ease",
+            "reason": null,
+            "slider_weight": 3.0,
+            "state": "backed"
+          }
+        ],
+        "explanation_id": "expl:rec-tripgo-decide:heather:chamonix-2027",
+        "kind": "candidate",
+        "rank": 2,
+        "recommendation_id": "rec-tripgo-decide",
+        "score": 0.85,
+        "tenant_id": "sandriver",
+        "why_alternatives_eliminated": [
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "altabadia-2026",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:altabadia-2026"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "borabora-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:borabora-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "fiji-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:fiji-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "fiji-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:fiji-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "maldives-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:maldives-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "seychelles-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:seychelles-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "seychelles-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:seychelles-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "zanzibar-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:zanzibar-2027"
+          }
+        ],
+        "why_not_ranked_higher": [
+          {
+            "ahead_candidate_id": "stanton-2027",
+            "ahead_score": 0.9166666666667,
+            "per_factor_delta": {
+              "accommodation_grade": 0.0,
+              "beaches": 0.0,
+              "dinner": 0.0,
+              "diving": 0.0,
+              "happy_hour": 0.48,
+              "lunch": 0.0,
+              "nightlife": 0.0,
+              "snow": 0.0,
+              "sun": 0.0,
+              "terrain": 0.0,
+              "travel": 0.0
+            },
+            "score_delta": 0.06666666666667
+          }
+        ],
+        "why_selected": [
+          {
+            "contribution": 0.0,
+            "defined": true,
+            "factor_id": "snow",
+            "similarity": 0.7,
+            "weight": 0.0
+          },
+          {
+            "contribution": 3.0,
+            "defined": true,
+            "factor_id": "terrain",
+            "similarity": 1.0,
+            "weight": 3.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "sun",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "beaches",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "diving",
+            "similarity": null,
+            "weight": 3.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "lunch",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.72,
+            "defined": true,
+            "factor_id": "happy_hour",
+            "similarity": 0.6,
+            "weight": 1.2
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "dinner",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "nightlife",
+            "similarity": null,
+            "weight": 0.8
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "accommodation_grade",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 2.4,
+            "defined": true,
+            "factor_id": "travel",
+            "similarity": 0.8,
+            "weight": 3.0
+          }
+        ]
+      },
+      {
+        "binding_constraints": [],
+        "candidate_id": "kitz-2027",
+        "daypart_note": "Classic Austrian apr\u00e8s. Famous for The Londoner, Stamperl, and iconic Hahnenkamm race party scene.",
+        "daypart_note_source": "dim_resort.apres_notes (becomes daypart_notes after the daypart migration; copied VERBATIM)",
+        "dimension_coverage": [
+          {
+            "dimension": "luxury",
+            "factors_used": [],
+            "factors_without_data": [
+              "accommodation_grade"
+            ],
+            "label": "Luxury",
+            "reason": "Luxury maps to accommodation_grade, and no candidate has a value for any of them, so nothing measures it. It was not used.",
+            "slider_weight": 4.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "food",
+            "factors_used": [],
+            "factors_without_data": [
+              "dinner",
+              "lunch"
+            ],
+            "label": "Food",
+            "reason": "Food maps to dinner, lunch, and no candidate has a value for any of them, so nothing measures it. It was not used.",
+            "slider_weight": 4.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "adventure",
+            "factors_used": [
+              "diving",
+              "terrain"
+            ],
+            "factors_without_data": [],
+            "label": "Adventure",
+            "reason": null,
+            "slider_weight": 3.0,
+            "state": "backed"
+          },
+          {
+            "dimension": "nature",
+            "factors_used": [],
+            "factors_without_data": [],
+            "label": "Nature",
+            "reason": "Nature has no contributing factor in the engine vocabulary, so nothing measures it. It was not used.",
+            "slider_weight": 4.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "social",
+            "factors_used": [
+              "happy_hour"
+            ],
+            "factors_without_data": [
+              "nightlife"
+            ],
+            "label": "Social",
+            "reason": null,
+            "slider_weight": 2.0,
+            "state": "partially_backed"
+          },
+          {
+            "dimension": "travel_ease",
+            "factors_used": [
+              "travel"
+            ],
+            "factors_without_data": [],
+            "label": "Travel Ease",
+            "reason": null,
+            "slider_weight": 3.0,
+            "state": "backed"
+          }
+        ],
+        "explanation_id": "expl:rec-tripgo-decide:heather:kitz-2027",
+        "kind": "candidate",
+        "rank": 3,
+        "recommendation_id": "rec-tripgo-decide",
+        "score": 0.8333333333333,
+        "tenant_id": "sandriver",
+        "why_alternatives_eliminated": [
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "altabadia-2026",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:altabadia-2026"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "borabora-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:borabora-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "fiji-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:fiji-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "fiji-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:fiji-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "maldives-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:maldives-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "seychelles-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:seychelles-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "seychelles-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:seychelles-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "zanzibar-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:zanzibar-2027"
+          }
+        ],
+        "why_not_ranked_higher": [
+          {
+            "ahead_candidate_id": "stanton-2027",
+            "ahead_score": 0.9166666666667,
+            "per_factor_delta": {
+              "accommodation_grade": 0.0,
+              "beaches": 0.0,
+              "dinner": 0.0,
+              "diving": 0.0,
+              "happy_hour": 0.0,
+              "lunch": 0.0,
+              "nightlife": 0.0,
+              "snow": 0.0,
+              "sun": 0.0,
+              "terrain": 0.6,
+              "travel": 0.0
+            },
+            "score_delta": 0.08333333333333
+          },
+          {
+            "ahead_candidate_id": "chamonix-2027",
+            "ahead_score": 0.85,
+            "per_factor_delta": {
+              "accommodation_grade": 0.0,
+              "beaches": 0.0,
+              "dinner": 0.0,
+              "diving": 0.0,
+              "happy_hour": -0.48,
+              "lunch": 0.0,
+              "nightlife": 0.0,
+              "snow": 0.0,
+              "sun": 0.0,
+              "terrain": 0.6,
+              "travel": 0.0
+            },
+            "score_delta": 0.01666666666667
+          }
+        ],
+        "why_selected": [
+          {
+            "contribution": 0.0,
+            "defined": true,
+            "factor_id": "snow",
+            "similarity": 0.7,
+            "weight": 0.0
+          },
+          {
+            "contribution": 2.4,
+            "defined": true,
+            "factor_id": "terrain",
+            "similarity": 0.8,
+            "weight": 3.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "sun",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "beaches",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "diving",
+            "similarity": null,
+            "weight": 3.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "lunch",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 1.2,
+            "defined": true,
+            "factor_id": "happy_hour",
+            "similarity": 1.0,
+            "weight": 1.2
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "dinner",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "nightlife",
+            "similarity": null,
+            "weight": 0.8
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "accommodation_grade",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 2.4,
+            "defined": true,
+            "factor_id": "travel",
+            "similarity": 0.8,
+            "weight": 3.0
+          }
+        ]
+      }
+    ],
+    "jason": [
+      {
+        "binding_constraints": [],
+        "candidate_id": "stanton-2027",
+        "daypart_note": "LEGENDARY apr\u00e8s-ski. Mooserwirt and Krazy Kanguruh are world-famous. Table dancing, sing-alongs, absolute chaos.",
+        "daypart_note_source": "dim_resort.apres_notes (becomes daypart_notes after the daypart migration; copied VERBATIM)",
+        "dimension_coverage": [
+          {
+            "dimension": "luxury",
+            "factors_used": [],
+            "factors_without_data": [
+              "accommodation_grade"
+            ],
+            "label": "Luxury",
+            "reason": "Luxury maps to accommodation_grade, and no candidate has a value for any of them, so nothing measures it. It was not used.",
+            "slider_weight": 5.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "food",
+            "factors_used": [],
+            "factors_without_data": [
+              "dinner",
+              "lunch"
+            ],
+            "label": "Food",
+            "reason": "Food maps to dinner, lunch, and no candidate has a value for any of them, so nothing measures it. It was not used.",
+            "slider_weight": 5.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "adventure",
+            "factors_used": [
+              "diving",
+              "terrain"
+            ],
+            "factors_without_data": [],
+            "label": "Adventure",
+            "reason": null,
+            "slider_weight": 2.0,
+            "state": "backed"
+          },
+          {
+            "dimension": "nature",
+            "factors_used": [],
+            "factors_without_data": [],
+            "label": "Nature",
+            "reason": "Nature has no contributing factor in the engine vocabulary, so nothing measures it. It was not used.",
+            "slider_weight": 1.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "social",
+            "factors_used": [
+              "happy_hour"
+            ],
+            "factors_without_data": [
+              "nightlife"
+            ],
+            "label": "Social",
+            "reason": null,
+            "slider_weight": 3.0,
+            "state": "partially_backed"
+          },
+          {
+            "dimension": "travel_ease",
+            "factors_used": [
+              "travel"
+            ],
+            "factors_without_data": [],
+            "label": "Travel Ease",
+            "reason": null,
+            "slider_weight": 4.0,
+            "state": "backed"
+          }
+        ],
+        "explanation_id": "expl:rec-tripgo-decide:jason:stanton-2027",
+        "kind": "candidate",
+        "rank": 1,
+        "recommendation_id": "rec-tripgo-decide",
+        "score": 0.8974358974359,
+        "tenant_id": "sandriver",
+        "why_alternatives_eliminated": [
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "altabadia-2026",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:altabadia-2026"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "borabora-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:borabora-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "fiji-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:fiji-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "fiji-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:fiji-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "maldives-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:maldives-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "seychelles-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:seychelles-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "seychelles-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:seychelles-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "zanzibar-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:zanzibar-2027"
+          }
+        ],
+        "why_not_ranked_higher": [],
+        "why_selected": [
+          {
+            "contribution": 0.0,
+            "defined": true,
+            "factor_id": "snow",
+            "similarity": 0.9,
+            "weight": 0.0
+          },
+          {
+            "contribution": 2.0,
+            "defined": true,
+            "factor_id": "terrain",
+            "similarity": 1.0,
+            "weight": 2.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "sun",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "beaches",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "diving",
+            "similarity": null,
+            "weight": 2.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "lunch",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 1.8,
+            "defined": true,
+            "factor_id": "happy_hour",
+            "similarity": 1.0,
+            "weight": 1.8
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "dinner",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "nightlife",
+            "similarity": null,
+            "weight": 1.2
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "accommodation_grade",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 3.2,
+            "defined": true,
+            "factor_id": "travel",
+            "similarity": 0.8,
+            "weight": 4.0
+          }
+        ]
+      },
+      {
+        "binding_constraints": [],
+        "candidate_id": "chamonix-2027",
+        "daypart_note": "Laid-back mountain town vibe. Chambre Neuf and MBC (Micro Brasserie de Chamonix) are local favorites.",
+        "daypart_note_source": "dim_resort.apres_notes (becomes daypart_notes after the daypart migration; copied VERBATIM)",
+        "dimension_coverage": [
+          {
+            "dimension": "luxury",
+            "factors_used": [],
+            "factors_without_data": [
+              "accommodation_grade"
+            ],
+            "label": "Luxury",
+            "reason": "Luxury maps to accommodation_grade, and no candidate has a value for any of them, so nothing measures it. It was not used.",
+            "slider_weight": 5.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "food",
+            "factors_used": [],
+            "factors_without_data": [
+              "dinner",
+              "lunch"
+            ],
+            "label": "Food",
+            "reason": "Food maps to dinner, lunch, and no candidate has a value for any of them, so nothing measures it. It was not used.",
+            "slider_weight": 5.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "adventure",
+            "factors_used": [
+              "diving",
+              "terrain"
+            ],
+            "factors_without_data": [],
+            "label": "Adventure",
+            "reason": null,
+            "slider_weight": 2.0,
+            "state": "backed"
+          },
+          {
+            "dimension": "nature",
+            "factors_used": [],
+            "factors_without_data": [],
+            "label": "Nature",
+            "reason": "Nature has no contributing factor in the engine vocabulary, so nothing measures it. It was not used.",
+            "slider_weight": 1.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "social",
+            "factors_used": [
+              "happy_hour"
+            ],
+            "factors_without_data": [
+              "nightlife"
+            ],
+            "label": "Social",
+            "reason": null,
+            "slider_weight": 3.0,
+            "state": "partially_backed"
+          },
+          {
+            "dimension": "travel_ease",
+            "factors_used": [
+              "travel"
+            ],
+            "factors_without_data": [],
+            "label": "Travel Ease",
+            "reason": null,
+            "slider_weight": 4.0,
+            "state": "backed"
+          }
+        ],
+        "explanation_id": "expl:rec-tripgo-decide:jason:chamonix-2027",
+        "kind": "candidate",
+        "rank": 2,
+        "recommendation_id": "rec-tripgo-decide",
+        "score": 0.8051282051282,
+        "tenant_id": "sandriver",
+        "why_alternatives_eliminated": [
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "altabadia-2026",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:altabadia-2026"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "borabora-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:borabora-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "fiji-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:fiji-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "fiji-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:fiji-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "maldives-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:maldives-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "seychelles-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:seychelles-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "seychelles-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:seychelles-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "zanzibar-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:zanzibar-2027"
+          }
+        ],
+        "why_not_ranked_higher": [
+          {
+            "ahead_candidate_id": "stanton-2027",
+            "ahead_score": 0.8974358974359,
+            "per_factor_delta": {
+              "accommodation_grade": 0.0,
+              "beaches": 0.0,
+              "dinner": 0.0,
+              "diving": 0.0,
+              "happy_hour": 0.72,
+              "lunch": 0.0,
+              "nightlife": 0.0,
+              "snow": 0.0,
+              "sun": 0.0,
+              "terrain": 0.0,
+              "travel": 0.0
+            },
+            "score_delta": 0.09230769230769
+          }
+        ],
+        "why_selected": [
+          {
+            "contribution": 0.0,
+            "defined": true,
+            "factor_id": "snow",
+            "similarity": 0.7,
+            "weight": 0.0
+          },
+          {
+            "contribution": 2.0,
+            "defined": true,
+            "factor_id": "terrain",
+            "similarity": 1.0,
+            "weight": 2.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "sun",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "beaches",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "diving",
+            "similarity": null,
+            "weight": 2.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "lunch",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 1.08,
+            "defined": true,
+            "factor_id": "happy_hour",
+            "similarity": 0.6,
+            "weight": 1.8
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "dinner",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "nightlife",
+            "similarity": null,
+            "weight": 1.2
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "accommodation_grade",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 3.2,
+            "defined": true,
+            "factor_id": "travel",
+            "similarity": 0.8,
+            "weight": 4.0
+          }
+        ]
+      },
+      {
+        "binding_constraints": [],
+        "candidate_id": "kitz-2027",
+        "daypart_note": "Classic Austrian apr\u00e8s. Famous for The Londoner, Stamperl, and iconic Hahnenkamm race party scene.",
+        "daypart_note_source": "dim_resort.apres_notes (becomes daypart_notes after the daypart migration; copied VERBATIM)",
+        "dimension_coverage": [
+          {
+            "dimension": "luxury",
+            "factors_used": [],
+            "factors_without_data": [
+              "accommodation_grade"
+            ],
+            "label": "Luxury",
+            "reason": "Luxury maps to accommodation_grade, and no candidate has a value for any of them, so nothing measures it. It was not used.",
+            "slider_weight": 5.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "food",
+            "factors_used": [],
+            "factors_without_data": [
+              "dinner",
+              "lunch"
+            ],
+            "label": "Food",
+            "reason": "Food maps to dinner, lunch, and no candidate has a value for any of them, so nothing measures it. It was not used.",
+            "slider_weight": 5.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "adventure",
+            "factors_used": [
+              "diving",
+              "terrain"
+            ],
+            "factors_without_data": [],
+            "label": "Adventure",
+            "reason": null,
+            "slider_weight": 2.0,
+            "state": "backed"
+          },
+          {
+            "dimension": "nature",
+            "factors_used": [],
+            "factors_without_data": [],
+            "label": "Nature",
+            "reason": "Nature has no contributing factor in the engine vocabulary, so nothing measures it. It was not used.",
+            "slider_weight": 1.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "social",
+            "factors_used": [
+              "happy_hour"
+            ],
+            "factors_without_data": [
+              "nightlife"
+            ],
+            "label": "Social",
+            "reason": null,
+            "slider_weight": 3.0,
+            "state": "partially_backed"
+          },
+          {
+            "dimension": "travel_ease",
+            "factors_used": [
+              "travel"
+            ],
+            "factors_without_data": [],
+            "label": "Travel Ease",
+            "reason": null,
+            "slider_weight": 4.0,
+            "state": "backed"
+          }
+        ],
+        "explanation_id": "expl:rec-tripgo-decide:jason:kitz-2027",
+        "kind": "candidate",
+        "rank": 3,
+        "recommendation_id": "rec-tripgo-decide",
+        "score": 0.8461538461538,
+        "tenant_id": "sandriver",
+        "why_alternatives_eliminated": [
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "altabadia-2026",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:altabadia-2026"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "borabora-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:borabora-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "fiji-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:fiji-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "fiji-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:fiji-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "maldives-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:maldives-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "seychelles-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:seychelles-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "seychelles-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:seychelles-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "zanzibar-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:zanzibar-2027"
+          }
+        ],
+        "why_not_ranked_higher": [
+          {
+            "ahead_candidate_id": "stanton-2027",
+            "ahead_score": 0.8974358974359,
+            "per_factor_delta": {
+              "accommodation_grade": 0.0,
+              "beaches": 0.0,
+              "dinner": 0.0,
+              "diving": 0.0,
+              "happy_hour": 0.0,
+              "lunch": 0.0,
+              "nightlife": 0.0,
+              "snow": 0.0,
+              "sun": 0.0,
+              "terrain": 0.4,
+              "travel": 0.0
+            },
+            "score_delta": 0.05128205128205
+          },
+          {
+            "ahead_candidate_id": "chamonix-2027",
+            "ahead_score": 0.8051282051282,
+            "per_factor_delta": {
+              "accommodation_grade": 0.0,
+              "beaches": 0.0,
+              "dinner": 0.0,
+              "diving": 0.0,
+              "happy_hour": -0.72,
+              "lunch": 0.0,
+              "nightlife": 0.0,
+              "snow": 0.0,
+              "sun": 0.0,
+              "terrain": 0.4,
+              "travel": 0.0
+            },
+            "score_delta": -0.04102564102564
+          }
+        ],
+        "why_selected": [
+          {
+            "contribution": 0.0,
+            "defined": true,
+            "factor_id": "snow",
+            "similarity": 0.7,
+            "weight": 0.0
+          },
+          {
+            "contribution": 1.6,
+            "defined": true,
+            "factor_id": "terrain",
+            "similarity": 0.8,
+            "weight": 2.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "sun",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "beaches",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "diving",
+            "similarity": null,
+            "weight": 2.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "lunch",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 1.8,
+            "defined": true,
+            "factor_id": "happy_hour",
+            "similarity": 1.0,
+            "weight": 1.8
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "dinner",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "nightlife",
+            "similarity": null,
+            "weight": 1.2
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "accommodation_grade",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 3.2,
+            "defined": true,
+            "factor_id": "travel",
+            "similarity": 0.8,
+            "weight": 4.0
+          }
+        ]
+      }
+    ],
+    "spencer": [
+      {
+        "binding_constraints": [],
+        "candidate_id": "stanton-2027",
+        "daypart_note": "LEGENDARY apr\u00e8s-ski. Mooserwirt and Krazy Kanguruh are world-famous. Table dancing, sing-alongs, absolute chaos.",
+        "daypart_note_source": "dim_resort.apres_notes (becomes daypart_notes after the daypart migration; copied VERBATIM)",
+        "dimension_coverage": [
+          {
+            "dimension": "luxury",
+            "factors_used": [],
+            "factors_without_data": [
+              "accommodation_grade"
+            ],
+            "label": "Luxury",
+            "reason": "Luxury maps to accommodation_grade, and no candidate has a value for any of them, so nothing measures it. It was not used.",
+            "slider_weight": 1.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "food",
+            "factors_used": [],
+            "factors_without_data": [
+              "dinner",
+              "lunch"
+            ],
+            "label": "Food",
+            "reason": "Food maps to dinner, lunch, and no candidate has a value for any of them, so nothing measures it. It was not used.",
+            "slider_weight": 2.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "adventure",
+            "factors_used": [
+              "diving",
+              "terrain"
+            ],
+            "factors_without_data": [],
+            "label": "Adventure",
+            "reason": null,
+            "slider_weight": 5.0,
+            "state": "backed"
+          },
+          {
+            "dimension": "nature",
+            "factors_used": [],
+            "factors_without_data": [],
+            "label": "Nature",
+            "reason": "Nature has no contributing factor in the engine vocabulary, so nothing measures it. It was not used.",
+            "slider_weight": 5.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "social",
+            "factors_used": [
+              "happy_hour"
+            ],
+            "factors_without_data": [
+              "nightlife"
+            ],
+            "label": "Social",
+            "reason": null,
+            "slider_weight": 1.0,
+            "state": "partially_backed"
+          },
+          {
+            "dimension": "travel_ease",
+            "factors_used": [
+              "travel"
+            ],
+            "factors_without_data": [],
+            "label": "Travel Ease",
+            "reason": null,
+            "slider_weight": 1.0,
+            "state": "backed"
+          }
+        ],
+        "explanation_id": "expl:rec-tripgo-decide:spencer:stanton-2027",
+        "kind": "candidate",
+        "rank": 1,
+        "recommendation_id": "rec-tripgo-decide",
+        "score": 0.969696969697,
+        "tenant_id": "sandriver",
+        "why_alternatives_eliminated": [
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "altabadia-2026",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:altabadia-2026"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "borabora-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:borabora-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "fiji-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:fiji-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "fiji-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:fiji-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "maldives-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:maldives-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "seychelles-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:seychelles-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "seychelles-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:seychelles-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "zanzibar-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:zanzibar-2027"
+          }
+        ],
+        "why_not_ranked_higher": [],
+        "why_selected": [
+          {
+            "contribution": 0.0,
+            "defined": true,
+            "factor_id": "snow",
+            "similarity": 0.9,
+            "weight": 0.0
+          },
+          {
+            "contribution": 5.0,
+            "defined": true,
+            "factor_id": "terrain",
+            "similarity": 1.0,
+            "weight": 5.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "sun",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "beaches",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "diving",
+            "similarity": null,
+            "weight": 5.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "lunch",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.6,
+            "defined": true,
+            "factor_id": "happy_hour",
+            "similarity": 1.0,
+            "weight": 0.6
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "dinner",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "nightlife",
+            "similarity": null,
+            "weight": 0.4
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "accommodation_grade",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.8,
+            "defined": true,
+            "factor_id": "travel",
+            "similarity": 0.8,
+            "weight": 1.0
+          }
+        ]
+      },
+      {
+        "binding_constraints": [],
+        "candidate_id": "chamonix-2027",
+        "daypart_note": "Laid-back mountain town vibe. Chambre Neuf and MBC (Micro Brasserie de Chamonix) are local favorites.",
+        "daypart_note_source": "dim_resort.apres_notes (becomes daypart_notes after the daypart migration; copied VERBATIM)",
+        "dimension_coverage": [
+          {
+            "dimension": "luxury",
+            "factors_used": [],
+            "factors_without_data": [
+              "accommodation_grade"
+            ],
+            "label": "Luxury",
+            "reason": "Luxury maps to accommodation_grade, and no candidate has a value for any of them, so nothing measures it. It was not used.",
+            "slider_weight": 1.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "food",
+            "factors_used": [],
+            "factors_without_data": [
+              "dinner",
+              "lunch"
+            ],
+            "label": "Food",
+            "reason": "Food maps to dinner, lunch, and no candidate has a value for any of them, so nothing measures it. It was not used.",
+            "slider_weight": 2.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "adventure",
+            "factors_used": [
+              "diving",
+              "terrain"
+            ],
+            "factors_without_data": [],
+            "label": "Adventure",
+            "reason": null,
+            "slider_weight": 5.0,
+            "state": "backed"
+          },
+          {
+            "dimension": "nature",
+            "factors_used": [],
+            "factors_without_data": [],
+            "label": "Nature",
+            "reason": "Nature has no contributing factor in the engine vocabulary, so nothing measures it. It was not used.",
+            "slider_weight": 5.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "social",
+            "factors_used": [
+              "happy_hour"
+            ],
+            "factors_without_data": [
+              "nightlife"
+            ],
+            "label": "Social",
+            "reason": null,
+            "slider_weight": 1.0,
+            "state": "partially_backed"
+          },
+          {
+            "dimension": "travel_ease",
+            "factors_used": [
+              "travel"
+            ],
+            "factors_without_data": [],
+            "label": "Travel Ease",
+            "reason": null,
+            "slider_weight": 1.0,
+            "state": "backed"
+          }
+        ],
+        "explanation_id": "expl:rec-tripgo-decide:spencer:chamonix-2027",
+        "kind": "candidate",
+        "rank": 2,
+        "recommendation_id": "rec-tripgo-decide",
+        "score": 0.9333333333333,
+        "tenant_id": "sandriver",
+        "why_alternatives_eliminated": [
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "altabadia-2026",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:altabadia-2026"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "borabora-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:borabora-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "fiji-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:fiji-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "fiji-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:fiji-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "maldives-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:maldives-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "seychelles-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:seychelles-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "seychelles-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:seychelles-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "zanzibar-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:zanzibar-2027"
+          }
+        ],
+        "why_not_ranked_higher": [
+          {
+            "ahead_candidate_id": "stanton-2027",
+            "ahead_score": 0.969696969697,
+            "per_factor_delta": {
+              "accommodation_grade": 0.0,
+              "beaches": 0.0,
+              "dinner": 0.0,
+              "diving": 0.0,
+              "happy_hour": 0.24,
+              "lunch": 0.0,
+              "nightlife": 0.0,
+              "snow": 0.0,
+              "sun": 0.0,
+              "terrain": 0.0,
+              "travel": 0.0
+            },
+            "score_delta": 0.03636363636364
+          }
+        ],
+        "why_selected": [
+          {
+            "contribution": 0.0,
+            "defined": true,
+            "factor_id": "snow",
+            "similarity": 0.7,
+            "weight": 0.0
+          },
+          {
+            "contribution": 5.0,
+            "defined": true,
+            "factor_id": "terrain",
+            "similarity": 1.0,
+            "weight": 5.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "sun",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "beaches",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "diving",
+            "similarity": null,
+            "weight": 5.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "lunch",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.36,
+            "defined": true,
+            "factor_id": "happy_hour",
+            "similarity": 0.6,
+            "weight": 0.6
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "dinner",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "nightlife",
+            "similarity": null,
+            "weight": 0.4
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "accommodation_grade",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.8,
+            "defined": true,
+            "factor_id": "travel",
+            "similarity": 0.8,
+            "weight": 1.0
+          }
+        ]
+      },
+      {
+        "binding_constraints": [],
+        "candidate_id": "kitz-2027",
+        "daypart_note": "Classic Austrian apr\u00e8s. Famous for The Londoner, Stamperl, and iconic Hahnenkamm race party scene.",
+        "daypart_note_source": "dim_resort.apres_notes (becomes daypart_notes after the daypart migration; copied VERBATIM)",
+        "dimension_coverage": [
+          {
+            "dimension": "luxury",
+            "factors_used": [],
+            "factors_without_data": [
+              "accommodation_grade"
+            ],
+            "label": "Luxury",
+            "reason": "Luxury maps to accommodation_grade, and no candidate has a value for any of them, so nothing measures it. It was not used.",
+            "slider_weight": 1.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "food",
+            "factors_used": [],
+            "factors_without_data": [
+              "dinner",
+              "lunch"
+            ],
+            "label": "Food",
+            "reason": "Food maps to dinner, lunch, and no candidate has a value for any of them, so nothing measures it. It was not used.",
+            "slider_weight": 2.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "adventure",
+            "factors_used": [
+              "diving",
+              "terrain"
+            ],
+            "factors_without_data": [],
+            "label": "Adventure",
+            "reason": null,
+            "slider_weight": 5.0,
+            "state": "backed"
+          },
+          {
+            "dimension": "nature",
+            "factors_used": [],
+            "factors_without_data": [],
+            "label": "Nature",
+            "reason": "Nature has no contributing factor in the engine vocabulary, so nothing measures it. It was not used.",
+            "slider_weight": 5.0,
+            "state": "unbacked"
+          },
+          {
+            "dimension": "social",
+            "factors_used": [
+              "happy_hour"
+            ],
+            "factors_without_data": [
+              "nightlife"
+            ],
+            "label": "Social",
+            "reason": null,
+            "slider_weight": 1.0,
+            "state": "partially_backed"
+          },
+          {
+            "dimension": "travel_ease",
+            "factors_used": [
+              "travel"
+            ],
+            "factors_without_data": [],
+            "label": "Travel Ease",
+            "reason": null,
+            "slider_weight": 1.0,
+            "state": "backed"
+          }
+        ],
+        "explanation_id": "expl:rec-tripgo-decide:spencer:kitz-2027",
+        "kind": "candidate",
+        "rank": 3,
+        "recommendation_id": "rec-tripgo-decide",
+        "score": 0.8181818181818,
+        "tenant_id": "sandriver",
+        "why_alternatives_eliminated": [
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "altabadia-2026",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:altabadia-2026"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "borabora-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:borabora-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "fiji-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:fiji-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "fiji-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:fiji-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "maldives-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:maldives-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+            "candidate_id": "seychelles-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-march-2027-window:seychelles-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "seychelles-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:seychelles-2027"
+          },
+          {
+            "agent": "constraint",
+            "basis": "required constraint 'c-status-published': trip must be published",
+            "candidate_id": "zanzibar-2027",
+            "elimination_id": "elim:dec-tripgo-0003:c-status-published:zanzibar-2027"
+          }
+        ],
+        "why_not_ranked_higher": [
+          {
+            "ahead_candidate_id": "stanton-2027",
+            "ahead_score": 0.969696969697,
+            "per_factor_delta": {
+              "accommodation_grade": 0.0,
+              "beaches": 0.0,
+              "dinner": 0.0,
+              "diving": 0.0,
+              "happy_hour": 0.0,
+              "lunch": 0.0,
+              "nightlife": 0.0,
+              "snow": 0.0,
+              "sun": 0.0,
+              "terrain": 1.0,
+              "travel": 0.0
+            },
+            "score_delta": 0.1515151515152
+          },
+          {
+            "ahead_candidate_id": "chamonix-2027",
+            "ahead_score": 0.9333333333333,
+            "per_factor_delta": {
+              "accommodation_grade": 0.0,
+              "beaches": 0.0,
+              "dinner": 0.0,
+              "diving": 0.0,
+              "happy_hour": -0.24,
+              "lunch": 0.0,
+              "nightlife": 0.0,
+              "snow": 0.0,
+              "sun": 0.0,
+              "terrain": 1.0,
+              "travel": 0.0
+            },
+            "score_delta": 0.1151515151515
+          }
+        ],
+        "why_selected": [
+          {
+            "contribution": 0.0,
+            "defined": true,
+            "factor_id": "snow",
+            "similarity": 0.7,
+            "weight": 0.0
+          },
+          {
+            "contribution": 4.0,
+            "defined": true,
+            "factor_id": "terrain",
+            "similarity": 0.8,
+            "weight": 5.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "sun",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "beaches",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "diving",
+            "similarity": null,
+            "weight": 5.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "lunch",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.6,
+            "defined": true,
+            "factor_id": "happy_hour",
+            "similarity": 1.0,
+            "weight": 0.6
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "dinner",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "nightlife",
+            "similarity": null,
+            "weight": 0.4
+          },
+          {
+            "contribution": 0.0,
+            "defined": false,
+            "factor_id": "accommodation_grade",
+            "similarity": null,
+            "weight": 0.0
+          },
+          {
+            "contribution": 0.8,
+            "defined": true,
+            "factor_id": "travel",
+            "similarity": 0.8,
+            "weight": 1.0
+          }
+        ]
+      }
+    ]
+  },
+  "floor_breached_candidate_ids": [
+    "zermatt-2027"
+  ],
+  "group_satisfaction": [
+    {
+      "candidate_id": "chamonix-2027",
+      "dissent_reason": null,
+      "dissent_spread": 0.1282051282051,
+      "dissenting_member_id": null,
+      "floor_breached": false,
+      "floor_threshold": 0.6,
+      "floor_threshold_is_unfitted": true,
+      "mean_satisfaction": 0.8628205128205,
+      "min_satisfaction": 0.8051282051282,
+      "satisfaction_by_member": {
+        "heather": 0.85,
+        "jason": 0.8051282051282,
+        "spencer": 0.9333333333333
+      }
+    },
+    {
+      "candidate_id": "courchevel-2027",
+      "dissent_reason": null,
+      "dissent_spread": 0.1864801864802,
+      "dissenting_member_id": null,
+      "floor_breached": false,
+      "floor_threshold": 0.6,
+      "floor_threshold_is_unfitted": true,
+      "mean_satisfaction": 0.7070318570319,
+      "min_satisfaction": 0.625641025641,
+      "satisfaction_by_member": {
+        "heather": 0.6833333333333,
+        "jason": 0.625641025641,
+        "spencer": 0.8121212121212
+      }
+    },
+    {
+      "candidate_id": "kitz-2027",
+      "dissent_reason": null,
+      "dissent_spread": 0.02797202797203,
+      "dissenting_member_id": null,
+      "floor_breached": false,
+      "floor_threshold": 0.6,
+      "floor_threshold_is_unfitted": true,
+      "mean_satisfaction": 0.8325563325563,
+      "min_satisfaction": 0.8181818181818,
+      "satisfaction_by_member": {
+        "heather": 0.8333333333333,
+        "jason": 0.8461538461538,
+        "spencer": 0.8181818181818
+      }
+    },
+    {
+      "candidate_id": "lech-2027",
+      "dissent_reason": null,
+      "dissent_spread": 0.0,
+      "dissenting_member_id": null,
+      "floor_breached": false,
+      "floor_threshold": 0.6,
+      "floor_threshold_is_unfitted": true,
+      "mean_satisfaction": 0.8,
+      "min_satisfaction": 0.8,
+      "satisfaction_by_member": {
+        "heather": 0.8,
+        "jason": 0.8,
+        "spencer": 0.8
+      }
+    },
+    {
+      "candidate_id": "stanton-2027",
+      "dissent_reason": null,
+      "dissent_spread": 0.07226107226107,
+      "dissenting_member_id": null,
+      "floor_breached": false,
+      "floor_threshold": 0.6,
+      "floor_threshold_is_unfitted": true,
+      "mean_satisfaction": 0.9279331779332,
+      "min_satisfaction": 0.8974358974359,
+      "satisfaction_by_member": {
+        "heather": 0.9166666666667,
+        "jason": 0.8974358974359,
+        "spencer": 0.969696969697
+      }
+    },
+    {
+      "candidate_id": "valdisere-2027",
+      "dissent_reason": null,
+      "dissent_spread": 0.1724941724942,
+      "dissenting_member_id": null,
+      "floor_breached": false,
+      "floor_threshold": 0.6,
+      "floor_threshold_is_unfitted": true,
+      "mean_satisfaction": 0.72331002331,
+      "min_satisfaction": 0.6487179487179,
+      "satisfaction_by_member": {
+        "heather": 0.7,
+        "jason": 0.6487179487179,
+        "spencer": 0.8212121212121
+      }
+    },
+    {
+      "candidate_id": "verbier-2027",
+      "dissent_reason": null,
+      "dissent_spread": 0.1783216783217,
+      "dissenting_member_id": null,
+      "floor_breached": false,
+      "floor_threshold": 0.6,
+      "floor_threshold_is_unfitted": true,
+      "mean_satisfaction": 0.8105089355089,
+      "min_satisfaction": 0.7307692307692,
+      "satisfaction_by_member": {
+        "heather": 0.7916666666667,
+        "jason": 0.7307692307692,
+        "spencer": 0.9090909090909
+      }
+    },
+    {
+      "candidate_id": "zermatt-2027",
+      "dissent_reason": "Jason scores 0.479 against a floor of 0.60, under their own weights. This is a FLAG, not an elimination \u2014 the group may accept the trade-off knowingly. The floor value is UNFITTED (see research_constants.FLOOR_THRESHOLD).",
+      "dissent_spread": 0.3508158508159,
+      "dissenting_member_id": "jason",
+      "floor_breached": true,
+      "floor_threshold": 0.6,
+      "floor_threshold_is_unfitted": true,
+      "mean_satisfaction": 0.633818958819,
+      "min_satisfaction": 0.4794871794872,
+      "satisfaction_by_member": {
+        "heather": 0.5916666666667,
+        "jason": 0.4794871794872,
+        "spencer": 0.830303030303
+      }
+    }
+  ],
+  "recommendation": {
+    "at": "2026-08-17T00:00:00Z",
+    "candidate_set_id": "cset-tripgo-0003",
+    "decision_id": "dec-tripgo-0003",
+    "explanation_ids": [
+      "expl:rec-tripgo-decide:jason:stanton-2027",
+      "expl:rec-tripgo-decide:jason:chamonix-2027",
+      "expl:rec-tripgo-decide:jason:kitz-2027",
+      "expl:rec-tripgo-decide:heather:stanton-2027",
+      "expl:rec-tripgo-decide:heather:chamonix-2027",
+      "expl:rec-tripgo-decide:heather:kitz-2027",
+      "expl:rec-tripgo-decide:spencer:stanton-2027",
+      "expl:rec-tripgo-decide:spencer:chamonix-2027",
+      "expl:rec-tripgo-decide:spencer:kitz-2027"
+    ],
+    "factor_set_id": "travel_destination_v1",
+    "model_provenance": null,
+    "recommendation_id": "rec-tripgo-decide",
+    "scores": {
+      "chamonix-2027": 0.8778205128205,
+      "courchevel-2027": 0.7220318570319,
+      "kitz-2027": 0.8575563325563,
+      "lech-2027": 0.82,
+      "stanton-2027": 0.9529331779332,
+      "valdisere-2027": 0.74081002331,
+      "verbier-2027": 0.8230089355089,
+      "zermatt-2027": 0.641318958819
+    },
+    "shown_candidate_ids": [
+      "stanton-2027",
+      "chamonix-2027",
+      "kitz-2027"
+    ],
+    "tenant_id": "sandriver",
+    "weights": {},
+    "weights_by_member": {
+      "heather": {
+        "diving": 3.0,
+        "happy_hour": 1.2,
+        "nightlife": 0.8,
+        "terrain": 3.0,
+        "travel": 3.0
+      },
+      "jason": {
+        "diving": 2.0,
+        "happy_hour": 1.8,
+        "nightlife": 1.2,
+        "terrain": 2.0,
+        "travel": 4.0
+      },
+      "spencer": {
+        "diving": 5.0,
+        "happy_hour": 0.6,
+        "nightlife": 0.4,
+        "terrain": 5.0,
+        "travel": 1.0
+      }
+    }
+  },
+  "recommendation_id": "rec-tripgo-decide",
+  "stability": {
+    "absolute_magnitude": 0.5,
+    "class_boundaries_are_unfitted": true,
+    "flip_conditions": [],
+    "flip_count": 0,
+    "magnitude_fraction_of_scale": 0.1,
+    "magnitude_is_unfitted": true,
+    "method": "single-point: each dimension's slider moved up and down independently. Joint perturbation is NOT tested, so interaction effects are invisible to this report. Low-confidence input values are not perturbed either.",
+    "perturbations_tested": 12,
+    "presentation": "This is clearly the best fit",
+    "scale": 5.0,
+    "scale_basis": "INFERRED as the largest slider value in this request. Nothing in the repository declares the consumer's slider range.",
+    "stability": "stable",
+    "top_set": [
+      "stanton-2027",
+      "chamonix-2027",
+      "kitz-2027"
+    ],
+    "top_set_is_robust": true
+  },
+  "state": "ranked",
+  "tenant_id": "sandriver",
+  "top_set": [
+    "stanton-2027",
+    "chamonix-2027",
+    "kitz-2027"
+  ],
+  "translations": {
+    "heather": {
+      "backed_factors": [
+        "beaches",
+        "diving",
+        "happy_hour",
+        "snow",
+        "sun",
+        "terrain",
+        "travel"
+      ],
+      "contributions": {
+        "adventure": {
+          "diving": 3.0,
+          "terrain": 3.0
+        },
+        "social": {
+          "happy_hour": 1.2,
+          "nightlife": 0.8
+        },
+        "travel_ease": {
+          "travel": 3.0
+        }
+      },
+      "dimension_weights": {
+        "adventure": 3.0,
+        "food": 4.0,
+        "luxury": 4.0,
+        "nature": 4.0,
+        "social": 2.0,
+        "travel_ease": 3.0
+      },
+      "partially_backed": {
+        "social": [
+          "nightlife"
+        ]
+      },
+      "unbacked": [
+        "luxury",
+        "food",
+        "nature"
+      ],
+      "unbacked_reasons": {
+        "food": "Food maps to dinner, lunch, and no candidate has a value for any of them, so nothing measures it. It was not used.",
+        "luxury": "Luxury maps to accommodation_grade, and no candidate has a value for any of them, so nothing measures it. It was not used.",
+        "nature": "Nature has no contributing factor in the engine vocabulary, so nothing measures it. It was not used."
+      },
+      "unmapped_backed_factors": [
+        "beaches",
+        "snow",
+        "sun"
+      ],
+      "weights": {
+        "diving": 3.0,
+        "happy_hour": 1.2,
+        "nightlife": 0.8,
+        "terrain": 3.0,
+        "travel": 3.0
+      }
+    },
+    "jason": {
+      "backed_factors": [
+        "beaches",
+        "diving",
+        "happy_hour",
+        "snow",
+        "sun",
+        "terrain",
+        "travel"
+      ],
+      "contributions": {
+        "adventure": {
+          "diving": 2.0,
+          "terrain": 2.0
+        },
+        "social": {
+          "happy_hour": 1.8,
+          "nightlife": 1.2
+        },
+        "travel_ease": {
+          "travel": 4.0
+        }
+      },
+      "dimension_weights": {
+        "adventure": 2.0,
+        "food": 5.0,
+        "luxury": 5.0,
+        "nature": 1.0,
+        "social": 3.0,
+        "travel_ease": 4.0
+      },
+      "partially_backed": {
+        "social": [
+          "nightlife"
+        ]
+      },
+      "unbacked": [
+        "luxury",
+        "food",
+        "nature"
+      ],
+      "unbacked_reasons": {
+        "food": "Food maps to dinner, lunch, and no candidate has a value for any of them, so nothing measures it. It was not used.",
+        "luxury": "Luxury maps to accommodation_grade, and no candidate has a value for any of them, so nothing measures it. It was not used.",
+        "nature": "Nature has no contributing factor in the engine vocabulary, so nothing measures it. It was not used."
+      },
+      "unmapped_backed_factors": [
+        "beaches",
+        "snow",
+        "sun"
+      ],
+      "weights": {
+        "diving": 2.0,
+        "happy_hour": 1.8,
+        "nightlife": 1.2,
+        "terrain": 2.0,
+        "travel": 4.0
+      }
+    },
+    "spencer": {
+      "backed_factors": [
+        "beaches",
+        "diving",
+        "happy_hour",
+        "snow",
+        "sun",
+        "terrain",
+        "travel"
+      ],
+      "contributions": {
+        "adventure": {
+          "diving": 5.0,
+          "terrain": 5.0
+        },
+        "social": {
+          "happy_hour": 0.6,
+          "nightlife": 0.4
+        },
+        "travel_ease": {
+          "travel": 1.0
+        }
+      },
+      "dimension_weights": {
+        "adventure": 5.0,
+        "food": 2.0,
+        "luxury": 1.0,
+        "nature": 5.0,
+        "social": 1.0,
+        "travel_ease": 1.0
+      },
+      "partially_backed": {
+        "social": [
+          "nightlife"
+        ]
+      },
+      "unbacked": [
+        "luxury",
+        "food",
+        "nature"
+      ],
+      "unbacked_reasons": {
+        "food": "Food maps to dinner, lunch, and no candidate has a value for any of them, so nothing measures it. It was not used.",
+        "luxury": "Luxury maps to accommodation_grade, and no candidate has a value for any of them, so nothing measures it. It was not used.",
+        "nature": "Nature has no contributing factor in the engine vocabulary, so nothing measures it. It was not used."
+      },
+      "unmapped_backed_factors": [
+        "beaches",
+        "snow",
+        "sun"
+      ],
+      "weights": {
+        "diving": 5.0,
+        "happy_hour": 0.6,
+        "nightlife": 0.4,
+        "terrain": 5.0,
+        "travel": 1.0
+      }
+    }
+  },
+  "unbacked_by_member": {
+    "heather": [
+      "luxury",
+      "food",
+      "nature"
+    ],
+    "jason": [
+      "luxury",
+      "food",
+      "nature"
+    ],
+    "spencer": [
+      "luxury",
+      "food",
+      "nature"
+    ]
+  },
+  "unfitted_constants": [
+    {
+      "how_to_fit": "Measure whether stacked aspirations actually overturn a preference ranking people endorse. Requires a ranking people have endorsed, which does not exist yet.",
+      "is_fitted": false,
+      "name": "ASPIRATION_CAP",
+      "note_says": "The 15% aspiration cap has no basis. Uncapped, stacked aspirations could overturn genuine quality; the correct cap is unknown.",
+      "source_file": "docs/state/research/trip-go/hard-constraints-as-vetoes.md",
+      "status": "UNFITTED \u2014 analyst construct, no external referent",
+      "value": 0.15,
+      "what_it_does": "Ceiling on the total bonus satisfied aspirations may add to a score."
+    },
+    {
+      "how_to_fit": "The note gives an example, not a threshold. Fitting it means measuring at what score a candidate is never chosen in practice \u2014 i.e. where a low rank becomes a de facto filter.",
+      "is_fitted": false,
+      "name": "EFFECTIVE_ELIMINATION_THRESHOLD",
+      "note_says": "a low sub-score (3 out of 10) \u2014 effectively disqualifying it, but through the scoring channel rather than the filter channel. That is a disqualification the reviewer cannot see, cannot audit, and cannot override.",
+      "source_file": "docs/state/research/trip-go/hard-constraints-as-vetoes.md",
+      "status": "UNFITTED \u2014 analyst construct, no external referent",
+      "value": 0.3,
+      "what_it_does": "Score at or below which a candidate is treated as eliminated-by-scoring and surfaced as such, rather than passing as a ranking outcome."
+    },
+    {
+      "how_to_fit": "Observe real groups: at what per-member satisfaction do members actually object to a jointly-consumed choice? The note also asks whether it should vary by group size, relationship type, or how divisible the experience is \u2014 none of which is modelled here.",
+      "is_fitted": false,
+      "name": "FLOOR_THRESHOLD",
+      "note_says": "The 0.60 threshold is invented. It was not derived from any observation of when group members actually become dissatisfied.",
+      "source_file": "docs/state/research/trip-go/minimum-satisfaction-floor.md",
+      "status": "UNFITTED \u2014 analyst construct, no external referent",
+      "value": 0.6,
+      "what_it_does": "Per-member satisfaction below this raises a dissent flag. Never eliminates \u2014 the group may accept the trade-off knowingly."
+    },
+    {
+      "how_to_fit": "Requires knowing what flip count actually predicts a user changing their mind on seeing the alternative. Untested.",
+      "is_fitted": false,
+      "name": "FRAGILE_MIN_FLIPS",
+      "note_says": "The stable/fragile/volatile thresholds are arbitrary and have no basis.",
+      "source_file": "docs/state/research/trip-go/sensitivity-and-rank-stability.md",
+      "status": "UNFITTED \u2014 analyst construct, no external referent",
+      "value": 1,
+      "what_it_does": "Flip count at which a ranking stops being STABLE."
+    },
+    {
+      "how_to_fit": "Measure how much a real user's slider position actually moves between sittings, or across members of one party. The perturbation should be the observed variation, not a round number.",
+      "is_fitted": false,
+      "name": "PERTURBATION_MAGNITUDE",
+      "note_says": "What perturbation magnitude is correct? +/-10 points was invented. Too small and everything looks stable; too large and everything looks volatile.",
+      "source_file": "docs/state/research/trip-go/sensitivity-and-rank-stability.md",
+      "status": "UNFITTED \u2014 analyst construct, no external referent",
+      "value": 0.1,
+      "what_it_does": "Fraction of a dimension's slider moved up and down when probing for rank flips."
+    },
+    {
+      "how_to_fit": "Three is the size that happened to be robust in one self-audited pass over one model. The right size is whatever survives perturbation for a given request \u2014 arguably it should be computed per response rather than fixed.",
+      "is_fitted": false,
+      "name": "TOP_SET_SIZE",
+      "note_says": "the top-three set was robust across every perturbation tested; the ordering within it was not. The correct output of the exercise was a set, not a rank.",
+      "source_file": "docs/state/research/trip-go/sensitivity-and-rank-stability.md",
+      "status": "UNFITTED \u2014 analyst construct, no external referent",
+      "value": 3,
+      "what_it_does": "How many candidates a ranked response shows as a SET."
+    },
+    {
+      "how_to_fit": "Same as FRAGILE_MIN_FLIPS.",
+      "is_fitted": false,
+      "name": "VOLATILE_MIN_FLIPS",
+      "note_says": "The stable/fragile/volatile thresholds are arbitrary and have no basis.",
+      "source_file": "docs/state/research/trip-go/sensitivity-and-rank-stability.md",
+      "status": "UNFITTED \u2014 analyst construct, no external referent",
+      "value": 3,
+      "what_it_does": "Flip count at which a ranking is VOLATILE."
+    }
+  ],
+  "unverified": {
+    "altabadia-2026": [
+      "c-budget"
+    ],
+    "borabora-2027": [
+      "c-budget"
+    ],
+    "chamonix-2027": [
+      "c-budget"
+    ],
+    "courchevel-2027": [
+      "c-budget"
+    ],
+    "fiji-2027": [
+      "c-budget"
+    ],
+    "kitz-2027": [
+      "c-budget"
+    ],
+    "lech-2027": [
+      "c-budget"
+    ],
+    "maldives-2027": [
+      "c-budget"
+    ],
+    "seychelles-2027": [
+      "c-budget"
+    ],
+    "stanton-2027": [
+      "c-budget"
+    ],
+    "valdisere-2027": [
+      "c-budget"
+    ],
+    "verbier-2027": [
+      "c-budget"
+    ],
+    "zanzibar-2027": [
+      "c-budget"
+    ],
+    "zermatt-2027": [
+      "c-budget"
+    ]
+  },
+  "value_confidence": {
+    "accommodation_grade": {
+      "expires_on": null,
+      "may_be_presented_as_fact": false,
+      "method": "analyst_construct",
+      "note": "Sourced from dim_resort. Tier D by CONTENT: a hand-assigned 1-10 judgement with no external referent. The governed capture trail does not upgrade it.",
+      "source_type": "dim_resort (Delta, data_source=manual) \u2014 hand-assigned quality rating recorded in a governed table. The table's provenance trail attests WHO recorded it and WHEN; it attests nothing about the number being true of the world.",
+      "source_url": null,
+      "tier": "D",
+      "tier_definition": "Analyst construct \u2014 invented for the model; no external referent exists. MUST NEVER BE PRESENTED AS FACT.",
+      "verified_by": null,
+      "verified_date": null
+    },
+    "beaches": {
+      "expires_on": null,
+      "may_be_presented_as_fact": false,
+      "method": "analyst_construct",
+      "note": "Authored pass-through: dim_resort has no column for this factor, so the snapshot JSON remains its only source. Tier D, and with a weaker capture trail than the dim_resort-derived factors.",
+      "source_type": "spencer_travel_snapshot/data_schema/factors.json \u2014 hand-assigned quality rating in a snapshot JSON, with no data_source, no updated_at and no per-value trail.",
+      "source_url": null,
+      "tier": "D",
+      "tier_definition": "Analyst construct \u2014 invented for the model; no external referent exists. MUST NEVER BE PRESENTED AS FACT.",
+      "verified_by": null,
+      "verified_date": null
+    },
+    "dinner": {
+      "expires_on": null,
+      "may_be_presented_as_fact": false,
+      "method": "analyst_construct",
+      "note": "Sourced from dim_resort. Tier D by CONTENT: a hand-assigned 1-10 judgement with no external referent. The governed capture trail does not upgrade it.",
+      "source_type": "dim_resort (Delta, data_source=manual) \u2014 hand-assigned quality rating recorded in a governed table. The table's provenance trail attests WHO recorded it and WHEN; it attests nothing about the number being true of the world.",
+      "source_url": null,
+      "tier": "D",
+      "tier_definition": "Analyst construct \u2014 invented for the model; no external referent exists. MUST NEVER BE PRESENTED AS FACT.",
+      "verified_by": null,
+      "verified_date": null
+    },
+    "diving": {
+      "expires_on": null,
+      "may_be_presented_as_fact": false,
+      "method": "analyst_construct",
+      "note": "Authored pass-through: dim_resort has no column for this factor, so the snapshot JSON remains its only source. Tier D, and with a weaker capture trail than the dim_resort-derived factors.",
+      "source_type": "spencer_travel_snapshot/data_schema/factors.json \u2014 hand-assigned quality rating in a snapshot JSON, with no data_source, no updated_at and no per-value trail.",
+      "source_url": null,
+      "tier": "D",
+      "tier_definition": "Analyst construct \u2014 invented for the model; no external referent exists. MUST NEVER BE PRESENTED AS FACT.",
+      "verified_by": null,
+      "verified_date": null
+    },
+    "happy_hour": {
+      "expires_on": null,
+      "may_be_presented_as_fact": false,
+      "method": "analyst_construct",
+      "note": "Sourced from dim_resort. Tier D by CONTENT: a hand-assigned 1-10 judgement with no external referent. The governed capture trail does not upgrade it.",
+      "source_type": "dim_resort (Delta, data_source=manual) \u2014 hand-assigned quality rating recorded in a governed table. The table's provenance trail attests WHO recorded it and WHEN; it attests nothing about the number being true of the world.",
+      "source_url": null,
+      "tier": "D",
+      "tier_definition": "Analyst construct \u2014 invented for the model; no external referent exists. MUST NEVER BE PRESENTED AS FACT.",
+      "verified_by": null,
+      "verified_date": null
+    },
+    "lunch": {
+      "expires_on": null,
+      "may_be_presented_as_fact": false,
+      "method": "analyst_construct",
+      "note": "Sourced from dim_resort. Tier D by CONTENT: a hand-assigned 1-10 judgement with no external referent. The governed capture trail does not upgrade it.",
+      "source_type": "dim_resort (Delta, data_source=manual) \u2014 hand-assigned quality rating recorded in a governed table. The table's provenance trail attests WHO recorded it and WHEN; it attests nothing about the number being true of the world.",
+      "source_url": null,
+      "tier": "D",
+      "tier_definition": "Analyst construct \u2014 invented for the model; no external referent exists. MUST NEVER BE PRESENTED AS FACT.",
+      "verified_by": null,
+      "verified_date": null
+    },
+    "nightlife": {
+      "expires_on": null,
+      "may_be_presented_as_fact": false,
+      "method": "analyst_construct",
+      "note": "Sourced from dim_resort. Tier D by CONTENT: a hand-assigned 1-10 judgement with no external referent. The governed capture trail does not upgrade it.",
+      "source_type": "dim_resort (Delta, data_source=manual) \u2014 hand-assigned quality rating recorded in a governed table. The table's provenance trail attests WHO recorded it and WHEN; it attests nothing about the number being true of the world.",
+      "source_url": null,
+      "tier": "D",
+      "tier_definition": "Analyst construct \u2014 invented for the model; no external referent exists. MUST NEVER BE PRESENTED AS FACT.",
+      "verified_by": null,
+      "verified_date": null
+    },
+    "snow": {
+      "expires_on": null,
+      "may_be_presented_as_fact": false,
+      "method": "analyst_construct",
+      "note": "Authored pass-through: dim_resort has no column for this factor, so the snapshot JSON remains its only source. Tier D, and with a weaker capture trail than the dim_resort-derived factors.",
+      "source_type": "spencer_travel_snapshot/data_schema/factors.json \u2014 hand-assigned quality rating in a snapshot JSON, with no data_source, no updated_at and no per-value trail.",
+      "source_url": null,
+      "tier": "D",
+      "tier_definition": "Analyst construct \u2014 invented for the model; no external referent exists. MUST NEVER BE PRESENTED AS FACT.",
+      "verified_by": null,
+      "verified_date": null
+    },
+    "sun": {
+      "expires_on": null,
+      "may_be_presented_as_fact": false,
+      "method": "analyst_construct",
+      "note": "Authored pass-through: dim_resort has no column for this factor, so the snapshot JSON remains its only source. Tier D, and with a weaker capture trail than the dim_resort-derived factors.",
+      "source_type": "spencer_travel_snapshot/data_schema/factors.json \u2014 hand-assigned quality rating in a snapshot JSON, with no data_source, no updated_at and no per-value trail.",
+      "source_url": null,
+      "tier": "D",
+      "tier_definition": "Analyst construct \u2014 invented for the model; no external referent exists. MUST NEVER BE PRESENTED AS FACT.",
+      "verified_by": null,
+      "verified_date": null
+    },
+    "terrain": {
+      "expires_on": null,
+      "may_be_presented_as_fact": false,
+      "method": "analyst_construct",
+      "note": "Authored pass-through: dim_resort has no column for this factor, so the snapshot JSON remains its only source. Tier D, and with a weaker capture trail than the dim_resort-derived factors.",
+      "source_type": "spencer_travel_snapshot/data_schema/factors.json \u2014 hand-assigned quality rating in a snapshot JSON, with no data_source, no updated_at and no per-value trail.",
+      "source_url": null,
+      "tier": "D",
+      "tier_definition": "Analyst construct \u2014 invented for the model; no external referent exists. MUST NEVER BE PRESENTED AS FACT.",
+      "verified_by": null,
+      "verified_date": null
+    },
+    "travel": {
+      "expires_on": null,
+      "may_be_presented_as_fact": false,
+      "method": "analyst_construct",
+      "note": "Authored pass-through: dim_resort has no column for this factor, so the snapshot JSON remains its only source. Tier D, and with a weaker capture trail than the dim_resort-derived factors.",
+      "source_type": "spencer_travel_snapshot/data_schema/factors.json \u2014 hand-assigned quality rating in a snapshot JSON, with no data_source, no updated_at and no per-value trail.",
+      "source_url": null,
+      "tier": "D",
+      "tier_definition": "Analyst construct \u2014 invented for the model; no external referent exists. MUST NEVER BE PRESENTED AS FACT.",
+      "verified_by": null,
+      "verified_date": null
+    }
+  },
+  "worst_value_confidence_tier": "D"
+}

@@ -1,0 +1,67 @@
+{
+  "at": "2026-08-17T00:00:00Z",
+  "candidate_count": 14,
+  "candidate_set_id": "cset-tripgo-0001",
+  "constraints": [
+    {
+      "constraint_id": "c-status-published",
+      "kind": "required",
+      "label": "trip must be published",
+      "params": {
+        "statuses": [
+          "published"
+        ]
+      },
+      "predicate_id": "travel.status_is"
+    },
+    {
+      "constraint_id": "c-march-2027-window",
+      "kind": "required",
+      "label": "trip must overlap 2027-03-14..2027-03-21",
+      "params": {
+        "end": "2027-03-21",
+        "start": "2027-03-14"
+      },
+      "predicate_id": "travel.date_window_overlaps"
+    },
+    {
+      "constraint_id": "c-no-seaplane",
+      "kind": "excluded",
+      "label": "no seaplane transfer",
+      "params": {},
+      "predicate_id": "travel.requires_seaplane_transfer"
+    },
+    {
+      "constraint_id": "p-prefer-apres",
+      "kind": "preferred",
+      "label": "happy hour matters",
+      "params": {
+        "factor_id": "happy_hour",
+        "weight": 1.0
+      },
+      "predicate_id": "travel.status_is"
+    },
+    {
+      "constraint_id": "c-budget",
+      "kind": "required",
+      "label": "within a 12,000 USD budget",
+      "params": {
+        "budget_total": 12000,
+        "currency": "USD"
+      },
+      "predicate_id": "travel.within_budget"
+    },
+    {
+      "constraint_id": "c-live-music",
+      "kind": "preferred",
+      "label": "live music at happy hour is a plus",
+      "params": {
+        "factor_id": "happy_hour",
+        "weight": 0.5
+      },
+      "predicate_id": "travel.has_attribute"
+    }
+  ],
+  "decision_id": "dec-tripgo-0001",
+  "tenant_id": "sandriver"
+}

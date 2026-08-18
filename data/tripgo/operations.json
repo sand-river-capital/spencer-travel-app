@@ -1,0 +1,11 @@
+{
+  "operations": [
+    "find_destinations",
+    "rank_destinations",
+    "record_outcome",
+    "record_explicit_preference",
+    "record_elimination"
+  ],
+  "contract": "docs/TRIPGO_API_CONTRACT.md",
+  "chat": "OUT OF SCOPE \u2014 no backend counterpart exists and this service is not one"
+}

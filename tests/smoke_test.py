@@ -106,6 +106,10 @@ print("\n--- Phase 2 data-read + facts strip (tests/test_climate.py) ---")
 import test_climate  # noqa: E402
 failures.extend(test_climate.run())
 
+# ------------------------------------------------------ TRIP GO tab (frontend)
+import test_tripgo  # noqa: E402
+failures.extend(test_tripgo.run())
+
 # ------------------------------------------------------------------- result
 print()
 if failures:
