@@ -1,0 +1,190 @@
+{
+  "at": "2026-08-17T00:00:00Z",
+  "decision_id": "dec-tripgo-0003",
+  "elicitation": {
+    "ambiguous_constraints": [
+      {
+        "blocks_filtering_on_this_constraint": true,
+        "chosen_scope": null,
+        "constraint_id": "c-no-seaplane-ambiguous",
+        "disambiguated": false,
+        "raw_text": "dislikes seaplanes",
+        "readings": [
+          {
+            "description": "Seaplanes specifically. Helicopters and speedboats are acceptable.",
+            "eliminates": [
+              "maldives-2027"
+            ],
+            "eliminates_count": 1,
+            "eliminates_highly_ranked": [],
+            "scope": "seaplane_only"
+          },
+          {
+            "description": "Any small aircraft, including helicopters and Twin Otters.",
+            "eliminates": [
+              "maldives-2027",
+              "seychelles-2027"
+            ],
+            "eliminates_count": 2,
+            "eliminates_highly_ranked": [
+              "seychelles-2027"
+            ],
+            "scope": "small_aircraft"
+          },
+          {
+            "description": "Anything that induces motion sickness, including long speedboat transfers.",
+            "eliminates": [
+              "maldives-2027",
+              "seychelles-2027",
+              "fiji-2027",
+              "borabora-2027"
+            ],
+            "eliminates_count": 4,
+            "eliminates_highly_ranked": [
+              "seychelles-2027",
+              "borabora-2027"
+            ],
+            "scope": "motion_sensitivity"
+          }
+        ]
+      }
+    ],
+    "blocked_constraint_ids": [
+      "c-no-seaplane-ambiguous"
+    ],
+    "blocking_questions": [
+      {
+        "answered": false,
+        "assumption_if_unanswered": "assume USD 12,000 excluding flights \u2014 the mid-point of the priced architectures. NOT APPLIED: this is recorded so it is reviewable that it was refused.",
+        "blocks_output": true,
+        "elicitation_class": "blocking",
+        "question": "What is the total budget for the party, and does it include flights?",
+        "question_id": "q-total-budget",
+        "why_it_matters": "Every architecture is priced. Without a ceiling the ranking is over a set nobody can buy, and the result is confidently wrong rather than usefully incomplete."
+      }
+    ],
+    "blocks": true,
+    "degrading_questions": [],
+    "prompts": [
+      {
+        "options": [
+          {
+            "consequence": "removes 1 option",
+            "description": "Seaplanes specifically. Helicopters and speedboats are acceptable.",
+            "eliminates": [
+              "maldives-2027"
+            ],
+            "eliminates_highly_ranked": [],
+            "scope": "seaplane_only"
+          },
+          {
+            "consequence": "removes 2 options, including 1 you would otherwise rank highly: seychelles-2027",
+            "description": "Any small aircraft, including helicopters and Twin Otters.",
+            "eliminates": [
+              "maldives-2027",
+              "seychelles-2027"
+            ],
+            "eliminates_highly_ranked": [
+              "seychelles-2027"
+            ],
+            "scope": "small_aircraft"
+          },
+          {
+            "consequence": "removes 4 options, including 2 you would otherwise rank highly: seychelles-2027, borabora-2027",
+            "description": "Anything that induces motion sickness, including long speedboat transfers.",
+            "eliminates": [
+              "maldives-2027",
+              "seychelles-2027",
+              "fiji-2027",
+              "borabora-2027"
+            ],
+            "eliminates_highly_ranked": [
+              "seychelles-2027",
+              "borabora-2027"
+            ],
+            "scope": "motion_sensitivity"
+          }
+        ],
+        "prompt_id": "disambiguate:c-no-seaplane-ambiguous",
+        "question": "\u201cdislikes seaplanes\u201d has more than one reading, and they remove different options. Which applies?",
+        "subject": "dislikes seaplanes"
+      }
+    ],
+    "warning_questions": []
+  },
+  "recommendation_id": "rec-tripgo-decide",
+  "state": "elicitation_required",
+  "tenant_id": "sandriver",
+  "unfitted_constants": [
+    {
+      "how_to_fit": "Measure whether stacked aspirations actually overturn a preference ranking people endorse. Requires a ranking people have endorsed, which does not exist yet.",
+      "is_fitted": false,
+      "name": "ASPIRATION_CAP",
+      "note_says": "The 15% aspiration cap has no basis. Uncapped, stacked aspirations could overturn genuine quality; the correct cap is unknown.",
+      "source_file": "docs/state/research/trip-go/hard-constraints-as-vetoes.md",
+      "status": "UNFITTED \u2014 analyst construct, no external referent",
+      "value": 0.15,
+      "what_it_does": "Ceiling on the total bonus satisfied aspirations may add to a score."
+    },
+    {
+      "how_to_fit": "The note gives an example, not a threshold. Fitting it means measuring at what score a candidate is never chosen in practice \u2014 i.e. where a low rank becomes a de facto filter.",
+      "is_fitted": false,
+      "name": "EFFECTIVE_ELIMINATION_THRESHOLD",
+      "note_says": "a low sub-score (3 out of 10) \u2014 effectively disqualifying it, but through the scoring channel rather than the filter channel. That is a disqualification the reviewer cannot see, cannot audit, and cannot override.",
+      "source_file": "docs/state/research/trip-go/hard-constraints-as-vetoes.md",
+      "status": "UNFITTED \u2014 analyst construct, no external referent",
+      "value": 0.3,
+      "what_it_does": "Score at or below which a candidate is treated as eliminated-by-scoring and surfaced as such, rather than passing as a ranking outcome."
+    },
+    {
+      "how_to_fit": "Observe real groups: at what per-member satisfaction do members actually object to a jointly-consumed choice? The note also asks whether it should vary by group size, relationship type, or how divisible the experience is \u2014 none of which is modelled here.",
+      "is_fitted": false,
+      "name": "FLOOR_THRESHOLD",
+      "note_says": "The 0.60 threshold is invented. It was not derived from any observation of when group members actually become dissatisfied.",
+      "source_file": "docs/state/research/trip-go/minimum-satisfaction-floor.md",
+      "status": "UNFITTED \u2014 analyst construct, no external referent",
+      "value": 0.6,
+      "what_it_does": "Per-member satisfaction below this raises a dissent flag. Never eliminates \u2014 the group may accept the trade-off knowingly."
+    },
+    {
+      "how_to_fit": "Requires knowing what flip count actually predicts a user changing their mind on seeing the alternative. Untested.",
+      "is_fitted": false,
+      "name": "FRAGILE_MIN_FLIPS",
+      "note_says": "The stable/fragile/volatile thresholds are arbitrary and have no basis.",
+      "source_file": "docs/state/research/trip-go/sensitivity-and-rank-stability.md",
+      "status": "UNFITTED \u2014 analyst construct, no external referent",
+      "value": 1,
+      "what_it_does": "Flip count at which a ranking stops being STABLE."
+    },
+    {
+      "how_to_fit": "Measure how much a real user's slider position actually moves between sittings, or across members of one party. The perturbation should be the observed variation, not a round number.",
+      "is_fitted": false,
+      "name": "PERTURBATION_MAGNITUDE",
+      "note_says": "What perturbation magnitude is correct? +/-10 points was invented. Too small and everything looks stable; too large and everything looks volatile.",
+      "source_file": "docs/state/research/trip-go/sensitivity-and-rank-stability.md",
+      "status": "UNFITTED \u2014 analyst construct, no external referent",
+      "value": 0.1,
+      "what_it_does": "Fraction of a dimension's slider moved up and down when probing for rank flips."
+    },
+    {
+      "how_to_fit": "Three is the size that happened to be robust in one self-audited pass over one model. The right size is whatever survives perturbation for a given request \u2014 arguably it should be computed per response rather than fixed.",
+      "is_fitted": false,
+      "name": "TOP_SET_SIZE",
+      "note_says": "the top-three set was robust across every perturbation tested; the ordering within it was not. The correct output of the exercise was a set, not a rank.",
+      "source_file": "docs/state/research/trip-go/sensitivity-and-rank-stability.md",
+      "status": "UNFITTED \u2014 analyst construct, no external referent",
+      "value": 3,
+      "what_it_does": "How many candidates a ranked response shows as a SET."
+    },
+    {
+      "how_to_fit": "Same as FRAGILE_MIN_FLIPS.",
+      "is_fitted": false,
+      "name": "VOLATILE_MIN_FLIPS",
+      "note_says": "The stable/fragile/volatile thresholds are arbitrary and have no basis.",
+      "source_file": "docs/state/research/trip-go/sensitivity-and-rank-stability.md",
+      "status": "UNFITTED \u2014 analyst construct, no external referent",
+      "value": 3,
+      "what_it_does": "Flip count at which a ranking is VOLATILE."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "at": "2026-08-17T00:00:00Z",
+  "candidate_set_id": "cset-tripgo-0003",
+  "constraints": [
+    {
+      "constraint_id": "c-status-published",
+      "kind": "required",
+      "label": "trip must be published",
+      "params": {
+        "statuses": [
+          "published"
+        ]
+      },
+      "predicate_id": "travel.status_is"
+    },
+    {
+      "constraint_id": "c-march-2027-window",
+      "kind": "required",
+      "label": "trip must overlap 2027-03-14..2027-03-21",
+      "params": {
+        "end": "2027-03-21",
+        "start": "2027-03-14"
+      },
+      "predicate_id": "travel.date_window_overlaps"
+    },
+    {
+      "constraint_id": "c-budget",
+      "kind": "required",
+      "label": "within a 12,000 USD budget",
+      "params": {
+        "budget_total": 12000,
+        "currency": "USD"
+      },
+      "predicate_id": "travel.within_budget"
+    }
+  ],
+  "decision_id": "dec-tripgo-0003",
+  "members": [
+    {
+      "aspirations": [],
+      "aspirations_stated_by_member": false,
+      "dimension_weights": {
+        "adventure": 2.0,
+        "food": 5.0,
+        "luxury": 5.0,
+        "nature": 1.0,
+        "social": 3.0,
+        "travel_ease": 4.0
+      },
+      "display_name": "Jason",
+      "member_id": "jason"
+    },
+    {
+      "aspirations": [],
+      "aspirations_stated_by_member": false,
+      "dimension_weights": {
+        "adventure": 3.0,
+        "food": 4.0,
+        "luxury": 4.0,
+        "nature": 4.0,
+        "social": 2.0,
+        "travel_ease": 3.0
+      },
+      "display_name": "Heather",
+      "member_id": "heather"
+    },
+    {
+      "aspirations": [
+        "nature",
+        "social"
+      ],
+      "aspirations_stated_by_member": true,
+      "dimension_weights": {
+        "adventure": 5.0,
+        "food": 2.0,
+        "luxury": 1.0,
+        "nature": 5.0,
+        "social": 1.0,
+        "travel_ease": 1.0
+      },
+      "display_name": "Spencer",
+      "member_id": "spencer"
+    }
+  ],
+  "recommendation_id": "rec-tripgo-decide",
+  "tenant_id": "sandriver",
+  "top_n": 3
+}

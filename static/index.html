@@ -570,38 +570,18 @@ body{font-family:'DM Sans',sans-serif;background:var(--snow);color:var(--text);o
 /* Ask on the top row, answer on the bottom row. Pairing the two short panels
    above the two tall ones keeps both columns busy — running the results down one
    side instead leaves half the page empty next to them. */
-.tg-layout{display:grid;gap:18px;align-items:start;grid-template-columns:1fr 1fr;
-grid-template-areas:"chat prefs" "recs nots"}
-.tg-a-chat{grid-area:chat}.tg-a-prefs{grid-area:prefs}.tg-a-recs{grid-area:recs}.tg-a-nots{grid-area:nots}
-/* Single column on tablet/phone, ordered so the sliders stay directly under the
-   chat rather than below every result. */
-@media(max-width:880px){.tg-layout{grid-template-columns:1fr;grid-template-areas:"chat" "prefs" "recs" "nots"}}
+.tg-layout{display:grid;gap:18px;align-items:start;grid-template-columns:minmax(0,7fr) minmax(0,9fr);
+grid-template-areas:"prefs recs" "note recs"}
+.tg-a-prefs{grid-area:prefs}.tg-a-recs{grid-area:recs}.tg-a-note{grid-area:note}
+/* Single column on tablet/phone, ordered so the sliders stay directly above the
+   answer they produced. */
+@media(max-width:880px){.tg-layout{grid-template-columns:1fr;grid-template-areas:"prefs" "recs" "note"}}
 
 .tg-card{background:var(--white);border:1px solid var(--glacier);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
 .tg-card-head{padding:15px 20px;border-bottom:1px solid var(--ice);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .tg-card-head-txt{flex:1;min-width:150px}
 .tg-card-title{font-family:'Playfair Display',serif;font-size:1.12rem;color:var(--deep);line-height:1.25}
 .tg-card-sub{font-size:0.75rem;color:var(--muted);margin-top:2px}
-.tg-badge{font-size:0.6rem;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);background:var(--ice);border:1px solid var(--glacier);padding:4px 9px;border-radius:12px;white-space:nowrap}
-
-/* chat */
-.tg-log{padding:18px 20px;display:flex;flex-direction:column;gap:14px;max-height:min(52vh,430px);overflow-y:auto;scroll-behavior:smooth}
-.tg-msg{display:flex;gap:10px;max-width:90%;animation:tgIn 0.28s ease both}
-@keyframes tgIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-.tg-msg.user{align-self:flex-end;flex-direction:row-reverse}
-.tg-avatar{width:30px;height:30px;border-radius:50%;flex-shrink:0;background:var(--ice);border:1px solid var(--glacier);display:flex;align-items:center;justify-content:center;font-size:0.8rem;overflow:hidden}
-.tg-avatar img{width:100%;height:100%;object-fit:cover}
-.tg-bubble{background:var(--ice);border:1px solid var(--glacier);border-radius:14px;padding:10px 14px;font-size:0.87rem;line-height:1.65;color:var(--text)}
-.tg-msg.user .tg-bubble{background:var(--alpine);border-color:var(--alpine);color:var(--white)}
-.tg-bubble p+p{margin-top:8px}
-.tg-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
-.tg-tag{font-size:0.64rem;font-weight:700;letter-spacing:0.7px;text-transform:uppercase;color:var(--deep);background:var(--white);border:1px solid var(--glacier);padding:2px 7px;border-radius:9px}
-.tg-dots{display:inline-flex;gap:4px;align-items:center;padding:3px 0}
-.tg-dots i{width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:0.45;animation:tgPulse 1.25s ease-in-out infinite}
-.tg-dots i:nth-child(2){animation-delay:0.16s}.tg-dots i:nth-child(3){animation-delay:0.32s}
-@keyframes tgPulse{0%,100%{opacity:0.25;transform:translateY(0)}50%{opacity:0.9;transform:translateY(-3px)}}
-.tg-starters{padding:0 20px 15px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
-.tg-starters-lbl{font-size:0.66rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);font-weight:600;width:100%;margin-bottom:2px}
 .tg-chip{background:var(--ice);color:var(--deep);font-family:'DM Sans',sans-serif;font-size:0.76rem;font-weight:600;padding:7px 13px;border-radius:16px;border:1px solid var(--glacier);cursor:pointer;transition:all 0.2s;text-align:left}
 .tg-chip:hover:not(:disabled){background:var(--glacier);color:var(--midnight);transform:translateY(-1px)}
 .tg-chip:disabled{opacity:0.5;cursor:not-allowed}
@@ -628,7 +608,6 @@ grid-template-areas:"chat prefs" "recs nots"}
 .tg-slider::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--alpine);border:2px solid var(--white);box-shadow:0 1px 5px rgba(13,42,66,0.32);cursor:pointer}
 .tg-slider:focus-visible{box-shadow:0 0 0 3px rgba(59,130,180,0.22)}
 .tg-prefs-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 20px 16px;border-top:1px solid var(--ice);margin-top:8px;flex-wrap:wrap}
-.tg-foot-note{font-size:0.7rem;color:var(--muted);line-height:1.45;flex:1;min-width:130px}
 .tg-link{background:none;border:none;font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:700;color:var(--alpine);cursor:pointer;padding:2px 0;white-space:nowrap}
 .tg-link:hover{color:var(--deep);text-decoration:underline}
 
@@ -647,8 +626,6 @@ grid-template-areas:"chat prefs" "recs nots"}
 .tg-rec-score{text-align:right;flex-shrink:0}
 .tg-score-val{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--alpine);line-height:1;font-variant-numeric:tabular-nums}
 .tg-score-lbl{font-size:0.58rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-top:2px}
-.tg-meter{height:6px;background:var(--glacier);border-radius:4px;overflow:hidden;margin:11px 0 12px}
-.tg-meter-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--alpine),var(--gold));transition:width 0.5s ease}
 .tg-why{list-style:none;display:flex;flex-direction:column;gap:7px}
 .tg-why li{font-size:0.8rem;line-height:1.55;color:var(--text);display:flex;gap:8px}
 .tg-why li::before{content:'✓';color:var(--pine);font-weight:700;flex-shrink:0}
@@ -657,14 +634,133 @@ grid-template-areas:"chat prefs" "recs nots"}
 .tg-open:hover{color:var(--deep)}
 .tg-soon{font-size:0.74rem;color:var(--muted)}
 
-/* why not */
-.tg-not{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--glacier);border-radius:var(--radius-sm);padding:12px 14px;background:var(--snow)}
-.tg-not-id{flex:1;min-width:0}
-.tg-not-name{font-size:0.87rem;font-weight:700;color:var(--deep)}
-.tg-not-why{font-size:0.79rem;color:var(--muted);line-height:1.55;margin-top:3px}
-.tg-not-score{flex-shrink:0;text-align:right;font-size:0.76rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.tg-not-score b{display:block;font-size:0.95rem;color:var(--text);font-weight:700}
 .tg-src{font-size:0.68rem;color:var(--muted);letter-spacing:0.3px;padding:0 20px 14px;line-height:1.5}
+
+/* ---- TRIP GO: contract render states ---------------------------------- */
+.tg-page{display:flex;flex-direction:column;gap:16px}
+.tg-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tg-head-photo{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--alpine);flex-shrink:0}
+.tg-head h1{font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--deep);margin:0;line-height:1.1}
+.tg-head p{font-size:0.83rem;color:var(--muted);line-height:1.55;margin:4px 0 0;max-width:62ch}
+.tg-mode{border:1px solid var(--glacier);border-left:3px solid var(--gold);background:var(--ice);border-radius:var(--radius-sm);padding:12px 15px}
+.tg-mode.live{border-left-color:var(--pine)}
+.tg-mode p{font-size:0.8rem;line-height:1.6;color:var(--text);margin:0}
+.tg-mode p+p{margin-top:7px}
+.tg-mode code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.75rem;background:var(--white);border:1px solid var(--glacier);border-radius:4px;padding:1px 5px}
+.tg-ops{color:var(--muted)!important;font-size:0.74rem!important}
+.tg-result{display:flex;flex-direction:column;gap:14px}
+.tg-state{display:flex;flex-direction:column;gap:2px;border-radius:var(--radius-sm);padding:10px 14px;border:1px solid var(--glacier);background:var(--snow)}
+.tg-state b{font-size:0.82rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--deep)}
+.tg-state span{font-size:0.77rem;color:var(--muted);line-height:1.5}
+.tg-state-ranked{border-left:3px solid var(--pine)}
+.tg-state-elicitation_required{border-left:3px solid var(--gold)}
+.tg-state-infeasible{border-left:3px solid #b4534b}
+.tg-stab{border:1px solid var(--glacier);border-radius:var(--radius-sm);padding:12px 14px;background:var(--white)}
+.tg-stab-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.tg-stab-class{font-size:0.63rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:3px 9px;border-radius:11px;background:var(--ice);color:var(--deep);border:1px solid var(--glacier)}
+.tg-stab-stable{background:#e6f2ea;border-color:#bcd9c6;color:#2d6a4f}
+.tg-stab-fragile{background:#fdf2dd;border-color:#e8d3a2;color:#8a6320}
+.tg-stab-volatile{background:#fbe9e7;border-color:#e6bdb7;color:#96413a}
+.tg-stab-say{font-size:0.88rem;font-weight:600;color:var(--deep)}
+.tg-flips{list-style:none;margin:10px 0 0;display:flex;flex-direction:column;gap:6px}
+.tg-flips li{font-size:0.82rem;line-height:1.55;color:var(--text);padding-left:18px;position:relative}
+.tg-flips li::before{content:'⇄';position:absolute;left:0;color:var(--gold);font-weight:700}
+.tg-stab-none{font-size:0.81rem;color:var(--text);line-height:1.55;margin:9px 0 0}
+.tg-stab-meta{font-size:0.71rem;color:var(--muted);line-height:1.5;margin:7px 0 0}
+.tg-cards{display:flex;flex-direction:column;gap:12px}
+.tg-note{margin:11px 0 0;padding:9px 13px;border-left:2px solid var(--glacier);background:var(--snow);font-size:0.81rem;line-height:1.6;color:var(--text)}
+.tg-note cite{display:block;margin-top:5px;font-size:0.67rem;color:var(--muted);font-style:normal}
+.tg-why li{justify-content:space-between;gap:12px}
+.tg-why-num{color:var(--muted);font-size:0.73rem;font-variant-numeric:tabular-nums;white-space:nowrap;flex-shrink:0}
+.tg-behind{font-size:0.77rem;color:var(--muted);margin:9px 0 0}
+.tg-sat{margin-top:12px;border-top:1px solid var(--ice);padding-top:11px}
+.tg-sat-bars{display:flex;flex-direction:column;gap:5px}
+.tg-sat-row{display:flex;align-items:center;gap:9px;font-size:0.78rem}
+.tg-sat-who{width:66px;flex-shrink:0;color:var(--deep);font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.tg-sat-bar{flex:1;height:7px;border-radius:4px;background:var(--glacier);overflow:hidden;min-width:0}
+.tg-sat-bar i{display:block;height:100%;border-radius:4px;background:var(--alpine)}
+.tg-sat-row.low .tg-sat-bar i{background:#b4534b}
+.tg-sat-val{width:40px;flex-shrink:0;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600}
+.tg-sat-stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:9px;font-size:0.71rem;color:var(--muted)}
+.tg-sat-stats b{color:var(--deep);font-weight:700;text-transform:uppercase;letter-spacing:0.6px;margin-right:3px}
+.tg-dissent{margin-top:10px;border:1px solid #e6bdb7;background:#fbe9e7;border-radius:var(--radius-sm);padding:10px 12px}
+.tg-dissent-head{font-size:0.76rem;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#96413a}
+.tg-dissent p{font-size:0.79rem;line-height:1.6;color:var(--text);margin:5px 0 0}
+.tg-sub{border-top:1px solid var(--ice);padding-top:13px}
+.tg-sub h4{font-size:0.68rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 10px}
+.tg-floor-note{font-size:0.76rem;line-height:1.6;color:var(--muted);margin:0 0 11px}
+.tg-floor{border:1px solid #e6bdb7;border-radius:var(--radius-sm);padding:10px 13px;background:#fdf5f4}
+.tg-floor+.tg-floor{margin-top:10px}
+.tg-floor-head{font-size:0.85rem;font-weight:700;color:var(--deep)}
+.tg-floor .tg-sat{margin-top:8px;border-top:none;padding-top:0}
+.tg-cov{display:flex;flex-direction:column;gap:8px}
+.tg-cov-row{border:1px solid var(--glacier);border-radius:var(--radius-sm);padding:9px 12px;background:var(--white)}
+.tg-cov-unbacked{border-left:3px solid #b4534b;background:#fdf5f4}
+.tg-cov-partially_backed{border-left:3px solid var(--gold);background:#fefaf1}
+.tg-cov-backed{border-left:3px solid var(--pine)}
+.tg-cov-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.tg-cov-name{font-size:0.83rem;font-weight:700;color:var(--deep)}
+.tg-cov-state{font-size:0.62rem;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted)}
+.tg-cov-w{margin-left:auto;font-size:0.71rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.tg-cov-why{font-size:0.78rem;line-height:1.6;color:var(--text);margin:5px 0 0}
+.tg-consts{list-style:none;display:flex;flex-direction:column;gap:9px}
+.tg-consts li{font-size:0.78rem;line-height:1.55;color:var(--text)}
+.tg-consts b{color:var(--deep);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.75rem}
+.tg-const-note{display:block;color:var(--muted);font-size:0.73rem;margin-top:3px}
+.tg-prompt{border:1px solid var(--glacier);border-left:3px solid var(--gold);border-radius:var(--radius-sm);padding:13px 15px;background:var(--white)}
+.tg-prompt-q{font-size:0.93rem;font-weight:600;color:var(--deep);line-height:1.5}
+.tg-prompt-opts{display:flex;flex-direction:column;gap:9px;margin-top:11px}
+.tg-opt{border:1px solid var(--glacier);border-radius:var(--radius-sm);padding:10px 12px;background:var(--snow)}
+.tg-opt-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tg-opt-head b{font-size:0.82rem;color:var(--deep);text-transform:capitalize}
+.tg-opt-cost{font-size:0.72rem;font-weight:600;color:#96413a}
+.tg-opt p{font-size:0.78rem;line-height:1.55;color:var(--muted);margin:4px 0 0}
+.tg-q{border:1px solid var(--glacier);border-radius:var(--radius-sm);padding:11px 13px;background:var(--white)}
+.tg-q+.tg-q{margin-top:9px}
+.tg-q-text{font-size:0.85rem;font-weight:600;color:var(--deep);line-height:1.5}
+.tg-q-why{font-size:0.77rem;line-height:1.6;color:var(--muted);margin:5px 0 0}
+.tg-q-assume{font-size:0.73rem;line-height:1.55;color:var(--text);margin:6px 0 0;padding:7px 10px;background:var(--snow);border-radius:5px}
+.tg-bind{border:1px solid var(--glacier);border-left:3px solid #b4534b;border-radius:var(--radius-sm);padding:10px 13px;background:var(--white)}
+.tg-bind+.tg-bind{margin-top:9px}
+.tg-bind-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.tg-bind-head b{font-size:0.85rem;color:var(--deep)}
+.tg-bind-kind{font-size:0.62rem;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted)}
+.tg-bind p{font-size:0.77rem;color:var(--muted);margin:4px 0 0}
+.tg-elims{list-style:none;display:flex;flex-direction:column;gap:6px;max-height:260px;overflow-y:auto}
+.tg-elims li{font-size:0.76rem;line-height:1.5;color:var(--muted)}
+.tg-elims b{color:var(--deep);margin-right:6px}
+.tg-members{display:flex;gap:7px;flex-wrap:wrap;padding:13px 20px 0}
+.tg-member{background:var(--white);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:0.79rem;font-weight:600;padding:6px 14px;border-radius:16px;border:1.5px solid var(--glacier);cursor:pointer;transition:all 0.18s}
+.tg-member.on{background:var(--alpine);border-color:var(--alpine);color:var(--white)}
+.tg-attrs,.tg-modes{padding:0 20px 14px;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.tg-attrs{border-top:1px solid var(--ice);padding-top:13px}
+.tg-attrs-lbl{font-size:0.66rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);font-weight:600;width:100%;margin-bottom:2px}
+.tg-chip span{display:block;font-size:0.62rem;font-weight:700;letter-spacing:0.7px;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.tg-chip-required{background:var(--alpine);border-color:var(--alpine);color:var(--white)}
+.tg-chip-required span{color:rgba(255,255,255,0.82)}
+.tg-chip-preferred{background:var(--ice);border-color:var(--alpine);color:var(--deep)}
+.tg-chip-excluded{background:#fbe9e7;border-color:#e6bdb7;color:#96413a}
+.tg-chip-excluded span{color:#b4534b}
+.tg-attrs-note{width:100%;font-size:0.72rem;line-height:1.55;color:var(--muted);margin:5px 0 0}
+.tg-attrs-note code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.7rem}
+.tg-req{margin:0;padding:12px 20px 16px;background:var(--midnight);color:#cfe3f2;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.68rem;line-height:1.5;max-height:300px;overflow:auto;white-space:pre;overflow-wrap:normal}
+.tg-err{border:1px solid #e6bdb7;background:#fbe9e7;color:#96413a;border-radius:var(--radius-sm);padding:11px 13px;font-size:0.8rem;line-height:1.55}
+.tg-signal{border:1px solid var(--glacier);border-radius:var(--radius-sm);padding:10px 13px;background:var(--snow)}
+.tg-signal-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.tg-signal-head b{font-size:0.79rem;color:var(--deep);text-transform:capitalize}
+.tg-signal-head span{font-size:0.71rem;color:var(--muted)}
+.tg-signal-new{margin-left:auto;font-size:0.65rem!important;font-weight:700;letter-spacing:0.7px;text-transform:uppercase}
+.tg-signal-basis{font-size:0.82rem;line-height:1.6;color:var(--text);margin:6px 0 0}
+.tg-signal-meta{font-size:0.71rem;line-height:1.5;color:var(--muted);margin:5px 0 0}
+.tg-composer{flex-direction:column;align-items:stretch}
+.tg-composer-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tg-sel{font-family:'DM Sans',sans-serif;font-size:0.78rem;color:var(--text);background:var(--white);border:1px solid var(--glacier);border-radius:var(--radius-sm);padding:8px 10px;cursor:pointer;flex:1;min-width:96px}
+.tg-composer-ctl .tg-send{align-self:auto;flex-shrink:0}
+@media(max-width:520px){
+  .tg-head h1{font-size:1.4rem}
+  .tg-sat-who{width:56px}
+  .tg-req{font-size:0.62rem}
+}
 `;
 };
 
@@ -1474,648 +1570,933 @@ function FinderWheel({ trips, factors, onSelect }) {
 }
 
 /* ═══════════════════════════════════════════
-   TRIP GO — MOCK DATA AND THE MERIDIAN SEAM
+   TRIP GO — BOUND TO THE MERIDIAN CONTRACT
 
-   TRIP GO is a third Level 0 collection alongside Ski and Beach: same landing
-   page, same toggle, same theme tokens. Nothing here touches the server. The
-   app makes no network call for TRIP GO at all — the CSP's connect-src stays
-   'self' + Open-Meteo, unchanged.
+   TRIP GO renders the TRIP GO Decision OS. It computes NOTHING. There is no
+   scorer here, no explanation generator, no destination profile table and no
+   intent parser — all four were deleted, not ported and not flagged off. Every
+   number and every sentence on this page arrives in a response payload and is
+   rendered as it was received.
 
-   THE SEAM. Every number and sentence TRIP GO renders arrives through
-   TRIP_GO_API, which has exactly two async methods:
+   THE CONTRACT. `docs/TRIPGO_API_CONTRACT.md` in meridian-platform, served by
+   `apps/ca-tripgo-api` through ca-gateway at `/tripgo`. FIVE operations:
 
-     rank({ preferences })                  -> { recommendations, ruledOut, ... }
-     chat({ message, preferences, history }) -> { reply, preferenceUpdates, ... }
+     GET  /tripgo/operations
+     POST /tripgo/destinations/find
+     POST /tripgo/destinations/rank
+     POST /tripgo/outcomes
+     POST /tripgo/preferences
+     POST /tripgo/eliminations
 
-   Both are Promises with simulated latency, so the UI already runs its real
-   loading states. When Meridian is ready, the two method bodies are replaced
-   with fetch() calls and nothing else in this file changes: the components read
-   only the documented response fields below, never the mock tables. The mock
-   response objects carry requestId/source/basis precisely so a real backend has
-   somewhere to put its own provenance.
+   THERE IS NO SIXTH, AND `chat` IS NOT ONE. The contract says so at length: the
+   server side of the old chat seam was DELETED in Phase 2, serving it would need
+   the one genuinely model-backed surface in the platform, and the Model Gateway
+   routes to nothing while `verified_deployments` is `[]`. So this page does not
+   mock a sixth operation. What the text box used to do is now done by two
+   operations that really exist:
 
-   The destination table is deliberately self-contained mock data. It is keyed by
-   the registry trip ids so a recommendation can deep-link into the existing trip
-   page when that trip is published — but TRIP GO never reads /data/, and works
-   unchanged if the registry is empty.
+     - what the user types  -> POST /tripgo/preferences, the typed words carried
+       VERBATIM in `basis`, then a re-rank. No parsing: the sliders stay the
+       structured input and the text is provenance.
+     - what the system says -> rendered from the `elicitation_required` response
+       state, never generated here.
+
+   THE THREE STATES. `POST /tripgo/destinations/rank` answers with exactly one of
+   `ranked`, `elicitation_required` or `infeasible`, and only the first carries
+   scores. `elicitation_required` is a real answer — "I cannot rank this until you
+   disambiguate X" — and renders as a prompt with its consequences, never as an
+   empty list.
+
+   THE SEAM. `TRIP_GO_BASE_URL` is the only thing that changes to go live. Empty
+   (the default) replays the contract fixtures committed under `data/tripgo/`;
+   set to an origin it POSTs the same request bodies to the real service. The
+   request is built identically either way. Nothing else in this file knows which
+   mode it is in, and no fixture value is ever merged into a live response.
+
+   CSP. Both modes are same-origin (`connect-src 'self'`) — the fixtures are
+   static JSON in this repo, and a deployed gateway is expected to be reachable
+   under this origin's `/tripgo` prefix. `connect-src` does not grow, and no
+   endpoint hostname is committed to this public repo.
    ═══════════════════════════════════════════ */
 
-// The six preference axes. Order here is the order they render.
-const TG_AXES = [
-  { id: 'luxury',    label: 'Luxury',      icon: '🥂', hint: 'Simple and unfussy → five-star everything' },
-  { id: 'food',      label: 'Food',        icon: '🍽',  hint: 'Fuel for the day → eat like it matters' },
-  { id: 'adventure', label: 'Adventure',   icon: '🧭', hint: 'Easy days → push the limits' },
-  { id: 'nature',    label: 'Nature',      icon: '🏔',  hint: 'Town is plenty → big wild scenery' },
-  { id: 'social',    label: 'Social',      icon: '🎉', hint: 'Quiet and private → crowds and nightlife' },
-  { id: 'ease',      label: 'Travel Ease', icon: '✈️', hint: 'The journey is part of it → get me there fast' },
-];
-const TG_AXIS_LABEL = TG_AXES.reduce((m, a) => { m[a.id] = a.label; return m; }, {});
-const TG_DEFAULT_PREFS = { luxury: 50, food: 50, adventure: 50, nature: 50, social: 50, ease: 50 };
+// The seam. '' = replay the committed contract fixtures. An origin = call the
+// service. Changing this line is the ENTIRE change required to go live.
+const TRIP_GO_BASE_URL = '';
 
-// MOCK destination profiles. traits are 0–100 on each axis; hi/lo are the
-// sentences the mock ranker quotes when an axis decides a result. Sparse by
-// design — anything not written here falls back to a generic phrasing.
-const TG_DESTINATIONS = [
-  { id: 'courchevel-2027', name: 'Courchevel 1850', country: 'France', region: 'French Alps', type: 'ski', dates: 'Mar 14–21, 2027',
-    traits: { luxury: 98, food: 94, adventure: 84, nature: 80, social: 56, ease: 48 },
-    hi: { luxury: 'Palace-rated hotels and the deepest five-star bed count in the Alps.',
-          food: 'More Michelin stars than any other ski town on earth, several of them ski-in.',
-          adventure: 'Doorstep access to the 600km Trois Vallées, the largest linked area anywhere.',
-          nature: 'A balcony position over the Saulire with the Vanoise behind it.' },
-    lo: { ease: 'Geneva plus a two-hour mountain transfer — the longest door-to-door day on the list.',
-          social: 'Evenings run polished and private rather than loud.' } },
+// The gateway resolves the trusted tenant server-side; the body must agree with
+// it or the service answers 403 (Tenant Isolation Doctrine 2.2).
+const TRIP_GO_TENANT = 'sandriver';
 
-  { id: 'zermatt-2027', name: 'Zermatt', country: 'Switzerland', region: 'Swiss Alps', type: 'ski', dates: 'Mar 14–21, 2027',
-    traits: { luxury: 84, food: 82, adventure: 92, nature: 99, social: 30, ease: 30 },
-    hi: { nature: 'The Matterhorn standing over a car-free village — the most dramatic setting in the Alps.',
-          adventure: 'The highest lift-served terrain in Europe, with glacier skiing well into spring.',
-          luxury: 'Grand-hotel tradition and genuinely serious spas.',
-          food: 'A dense, high-end restaurant scene for a village with no cars in it.' },
-    lo: { ease: 'Car-free means a train up from Täsch on top of the flight and transfer.',
-          social: 'Quiet once dinner ends — this was never an après town.' } },
+const TG_FIXTURES = 'data/tripgo';
 
-  { id: 'verbier-2027', name: 'Verbier', country: 'Switzerland', region: 'Swiss Alps', type: 'ski', dates: 'Mar 12–19, 2027',
-    traits: { luxury: 86, food: 76, adventure: 95, nature: 88, social: 64, ease: 68 },
-    hi: { adventure: 'Legendary off-piste — the Freeride World Tour holds its finals here.',
-          luxury: 'The chalet standard is exceptional, with real ski-in access.',
-          nature: 'High, open Alpine bowls with the Grand Combin on the skyline.' },
-    lo: { food: 'Dining is strong without being a reason to pick it.',
-          social: 'Lively in bursts rather than reliably busy all week.' } },
-
-  { id: 'stanton-2027', name: 'St. Anton', country: 'Austria', region: 'Austrian Alps', type: 'ski', dates: 'Mar 14–21, 2027',
-    traits: { luxury: 58, food: 66, adventure: 96, nature: 82, social: 99, ease: 78 },
-    hi: { social: 'The benchmark après scene in Europe — the Mooserwirt is going by 3pm.',
-          adventure: 'Steep, snow-sure Arlberg terrain that rewards strong skiers.',
-          ease: 'Trains stop in the village, and both Innsbruck and Zurich are straightforward.',
-          nature: 'Serious Arlberg scale — high, open and snow-sure all week.' },
-    lo: { luxury: 'Comfortable and full of character rather than opulent.',
-          food: 'Hearty Austrian cooking — not where you go for a tasting menu.' } },
-
-  { id: 'kitz-2027', name: 'Kitzbühel', country: 'Austria', region: 'Austrian Alps', type: 'ski', dates: 'Mar 14–21, 2027',
-    traits: { luxury: 76, food: 80, adventure: 74, nature: 72, social: 94, ease: 82 },
-    hi: { social: 'A medieval town with actual nightlife, not a purpose-built resort strip.',
-          ease: 'Under 90 minutes from Munich or Salzburg — the easiest arrival here.',
-          food: 'A proper restaurant town that keeps going after the lifts shut.' },
-    lo: { adventure: 'Lower and gentler than the Arlberg or Chamonix.',
-          nature: 'Rolling and pretty rather than high-alpine.' } },
-
-  { id: 'lech-2027', name: 'Lech am Arlberg', country: 'Austria', region: 'Austrian Alps', type: 'ski', dates: 'Mar 14–21, 2027',
-    traits: { luxury: 90, food: 86, adventure: 78, nature: 86, social: 70, ease: 78 },
-    hi: { luxury: 'Quietly the most exclusive address in Austria, with the hotels to match.',
-          food: 'A dense cluster of gourmet kitchens for a village this size.',
-          nature: 'A snow-sure high Arlberg valley that stays picture-postcard all week.' },
-    lo: { social: 'Refined bars rather than the St. Anton scene one valley over.',
-          adventure: 'Superb intermediate cruising; the extremes are next door.' } },
-
-  { id: 'chamonix-2027', name: 'Chamonix', country: 'France', region: 'French Alps', type: 'ski', dates: 'Mar 14–21, 2027',
-    traits: { luxury: 52, food: 68, adventure: 99, nature: 97, social: 66, ease: 78 },
-    hi: { adventure: 'The Aiguille du Midi and the Vallée Blanche — the most serious terrain in the Alps.',
-          nature: 'Mont Blanc directly overhead; nothing else in Europe is at this scale.',
-          ease: 'An hour from Geneva on a motorway, with no mountain passes.' },
-    lo: { luxury: 'A working mountain town, so beds are functional more than plush.',
-          social: 'Climber bars rather than a resort scene.' } },
-
-  { id: 'valdisere-2027', name: "Val d'Isère", country: 'France', region: 'French Alps', type: 'ski', dates: 'Mar 14–21, 2027',
-    traits: { luxury: 74, food: 72, adventure: 90, nature: 84, social: 76, ease: 48 },
-    hi: { adventure: 'Espace Killy is snow-sure, vast, and carries Olympic pedigree.',
-          social: 'A dependable bar scene that runs late without tipping over.',
-          nature: 'High Tarentaise glaciers that hold their snow long into spring.' },
-    lo: { ease: 'A long transfer up the Tarentaise whichever airport you fly into.',
-          luxury: 'Good hotels, a step below Courchevel or Lech.' } },
-
-  { id: 'altabadia-2026', name: 'Alta Badia', country: 'Italy', region: 'Dolomites', type: 'ski', dates: 'Mar 8–15, 2026',
-    traits: { luxury: 64, food: 97, adventure: 66, nature: 92, social: 46, ease: 50 },
-    hi: { food: 'Michelin-starred Ladin cooking served on the piste — the best mountain food anywhere.',
-          nature: 'The Dolomites are a UNESCO site and look like nowhere else in the Alps.' },
-    lo: { social: 'Family-paced and calm once the sun goes.',
-          adventure: 'Sunny cruising — the Sella Ronda is a tour, not a test.' } },
-
-  { id: 'maldives-2027', name: 'Maldives', country: 'Maldives', region: 'Indian Ocean', type: 'beach', dates: 'Mar 20–28, 2027',
-    traits: { luxury: 97, food: 76, adventure: 72, nature: 95, social: 20, ease: 38 },
-    hi: { luxury: 'Overwater villas with private pools and butler service as the baseline.',
-          nature: 'A house reef a few metres off the deck, in water that looks retouched.' },
-    lo: { social: 'One island, one resort — there is nowhere to go out.',
-          ease: 'Long-haul, then a seaplane transfer at the far end.',
-          food: 'Resort dining only, at resort prices.' } },
-
-  { id: 'borabora-2027', name: 'Bora Bora', country: 'French Polynesia', region: 'South Pacific', type: 'beach', dates: 'Mar 15–23, 2027',
-    traits: { luxury: 95, food: 74, adventure: 62, nature: 97, social: 24, ease: 28 },
-    hi: { nature: 'The lagoon under Mount Otemanu is the most photographed water on the planet.',
-          luxury: 'The original overwater bungalow, still done properly.' },
-    lo: { ease: 'Los Angeles, then Papeete, then a domestic hop — much the longest journey here.',
-          adventure: 'Lagoon tours and snorkelling rather than anything demanding.',
-          social: 'Couples-heavy and quiet after dark.' } },
-
-  { id: 'seychelles-2027', name: 'Seychelles', country: 'Seychelles', region: 'Indian Ocean', type: 'beach', dates: 'Mar 22–30, 2027',
-    traits: { luxury: 82, food: 72, adventure: 76, nature: 96, social: 30, ease: 50 },
-    hi: { nature: 'Granite boulders, jungle interiors and beaches that look sculpted.',
-          adventure: 'Island-hopping, hiking and diving inside a single trip.',
-          luxury: 'A deep bench of private-island resorts without Maldivian pricing.' },
-    lo: { social: 'Low-key by design.',
-          food: 'Creole cooking is good, but the range is narrow.' } },
-
-  { id: 'fiji-2027', name: 'Fiji', country: 'Fiji', region: 'South Pacific', type: 'beach', dates: 'Mar 25 – Apr 2, 2027',
-    traits: { luxury: 72, food: 68, adventure: 82, nature: 90, social: 48, ease: 30 },
-    hi: { adventure: 'World-class diving and surf breaks within reach of one base.',
-          nature: 'Reefs, rainforest and 300 islands to pick between.' },
-    lo: { ease: 'A very long way from anywhere, with an internal transfer on arrival.',
-          luxury: 'Excellent resorts, but thinner at the very top end.' } },
-
-  { id: 'zanzibar-2027', name: 'Zanzibar', country: 'Tanzania', region: 'East Africa', type: 'beach', dates: 'Mar 18–26, 2027',
-    traits: { luxury: 48, food: 90, adventure: 78, nature: 84, social: 60, ease: 50 },
-    hi: { food: 'The Spice Island — the cooking is the reason people come back.',
-          adventure: 'Diving, dhow sailing and Stone Town on the same trip.',
-          social: 'Kendwa and Nungwi have beach bars with a genuine scene.',
-          nature: 'Reef, forest and sandbank in one small island.' },
-    lo: { luxury: 'Boutique and characterful rather than five-star.' } },
-];
-
-const tgClamp = (n) => Math.max(0, Math.min(100, Math.round(n)));
-
-/* Mock match score: how strong the destination is, adjusted by how well it fits
-   what was actually asked for.
-
-   A slider reads as a DIRECTION, not an importance weight — 50 is no opinion,
-   above 50 is "more of this", below 50 is "less of this". That distinction is
-   what makes "no crowds" able to rule a place out: an importance weight can only
-   say how much an axis matters, never that you want the opposite of it.
-
-   base  the destination's all-round strength, so with every slider centred the
-         strongest all-rounder leads rather than the blandest.
-   fit   the desire-weighted lift, normalised by how much desire was expressed,
-         so stating one strong preference moves the ranking as decisively as
-         stating six. Exactly zero while nothing has been asked for. */
-const TG_BASE_FLOOR = 40;
-const TG_BASE_WEIGHT = 0.5;
-const TG_FIT_WEIGHT = 0.42;
-
-// How much a destination's trait pulls on one axis: nothing while the slider
-// sits at 50, positive when the trait runs the way the slider was pushed.
-function tgPull(want, has) {
-  const desire = (want - 50) / 50;
-  const edge = has - 50;
-  // With no desire expressed the axis still counts, quietly, on raw strength —
-  // otherwise the opening view has nothing to say about anywhere.
-  return desire === 0 ? edge / 4 : desire * edge;
-}
-
-function tgScore(prefs, traits) {
-  let desireTotal = 0, lift = 0, quality = 0;
-  TG_AXES.forEach(a => {
-    quality += traits[a.id];
-    desireTotal += Math.abs((prefs[a.id] - 50) / 50);
-    lift += ((prefs[a.id] - 50) / 50) * (traits[a.id] - 50);
-  });
-  const base = TG_BASE_FLOOR + TG_BASE_WEIGHT * (quality / TG_AXES.length);
-  const fit = desireTotal === 0 ? 0 : lift / desireTotal;
-  return Math.max(0, Math.min(100, base + TG_FIT_WEIGHT * fit));
-}
-
-/* The axes that earned a destination its place. An axis pushed DOWN and met
-   with a low trait is a win too, but the written hi[] notes all brag about
-   having a lot of something — quoting one at someone who asked for quiet would
-   argue the opposite of the case being made — so that pairing gets its own
-   phrasing instead. */
-function tgWhy(prefs, dest, limit) {
-  return TG_AXES
-    .map(a => ({ axis: a.id,
-                 wantsLess: prefs[a.id] < 50,
-                 merit: tgPull(prefs[a.id], dest.traits[a.id]) }))
-    // A written lo[] note marks an axis as this destination's weak point, so it
-    // never becomes a selling point — Alta Badia should not be recommended for
-    // adventure two lines above admitting the skiing is a tour, not a test.
-    // Meeting a slider pushed DOWN is exempt: there both readings agree.
-    .filter(x => x.merit > 2 && (x.wantsLess || !dest.lo[x.axis]))
-    .sort((a, b) => b.merit - a.merit)
-    .slice(0, limit)
-    .map(x => x.wantsLess
-      ? `Runs low on ${TG_AXIS_LABEL[x.axis].toLowerCase()}, which is what you asked for.`
-      : (dest.hi[x.axis] || `Rates well on ${TG_AXIS_LABEL[x.axis].toLowerCase()} against the rest of the catalogue.`));
-}
-
-// A recommendation card with no reasons on it is worse than a plain one, so a
-// destination that clears nothing on any axis still says something true.
-function tgWhyOrElse(prefs, dest, limit) {
-  const why = tgWhy(prefs, dest, limit);
-  return why.length ? why : ['Nothing it does is a standout on your current settings — it simply has no weak side either.'];
-}
-
-// The axis that cost a destination the most, in the same currency. The lo[]
-// notes are all shortcoming phrasings, so they are only quoted when the problem
-// is a shortfall; having too much of something the user turned down gets its own
-// wording rather than a sentence pointing the wrong way.
-function tgWhyNot(prefs, dest, leader) {
-  const worst = TG_AXES
-    .map(a => ({ axis: a.id,
-                 tooMuch: prefs[a.id] < 50 && dest.traits[a.id] > 50,
-                 cost: tgPull(prefs[a.id], dest.traits[a.id]) }))
-    .sort((a, b) => a.cost - b.cost)[0];
-  if (worst && worst.cost < 0) {
-    const label = TG_AXIS_LABEL[worst.axis].toLowerCase();
-    return worst.tooMuch
-      ? `More ${label} than you asked for, which is what costs it here.`
-      : (dest.lo[worst.axis] || `Falls short on ${label} next to your top matches.`);
-  }
-  // Nothing actively counts against it — it was simply out-pointed. Saying only
-  // that is a non-answer in a panel headed "Why not?", so name the ground it
-  // gives up to the leader instead.
-  if (leader) {
-    const behind = TG_AXES
-      // Only axes the user did not ask down on. Sitting below the leader on
-      // something they explicitly wanted less of is the point, not the problem.
-      .filter(a => prefs[a.id] >= 50)
-      .map(a => ({ axis: a.id, gap: leader.traits[a.id] - dest.traits[a.id] }))
-      .sort((a, b) => b.gap - a.gap)[0];
-    if (behind && behind.gap > 0) {
-      return dest.lo[behind.axis]
-        || `A step behind ${leader.name} on ${TG_AXIS_LABEL[behind.axis].toLowerCase()}, which is what separates them.`;
-    }
-  }
-  return 'Nothing counts against it on your settings — it just scores a shade below overall.';
-}
-
-function tgRank(prefs) {
-  return TG_DESTINATIONS
-    .map(d => ({ dest: d, score: tgScore(prefs, d.traits) }))
-    .sort((a, b) => b.score - a.score);
-}
-
-/* Keyword → axis rules for the mock chat. A real model does this far better;
-   the point of the preview is that free text and the sliders drive the same
-   preference object, which is the contract Meridian will inherit. */
-const TG_INTENTS = [
-  { axis: 'luxury', dir: 1, say: 'Luxury', words: ['luxur', 'five star', 'five-star', '5 star', '5-star', 'splurge', 'opulent', 'fancy', 'premium', 'spa', 'indulge', 'palace', 'best hotel'] },
-  { axis: 'luxury', dir: -1, say: 'Luxury', words: ['budget', 'cheap', 'affordable', 'value', 'save money', 'not too expensive', 'low key', 'low-key', 'rustic', 'simple'] },
-  { axis: 'food', dir: 1, say: 'Food', words: ['food', 'eat', 'dining', 'restaurant', 'michelin', 'cuisine', 'wine', 'foodie', 'culinary', 'chef', 'meal'] },
-  { axis: 'adventure', dir: 1, say: 'Adventure', words: ['adventure', 'off-piste', 'off piste', 'steep', 'challeng', 'hike', 'hiking', 'climb', 'dive', 'diving', 'surf', 'expert', 'extreme', 'adrenalin', 'powder', 'backcountry', 'ski hard'] },
-  { axis: 'adventure', dir: -1, say: 'Adventure', words: ['relax', 'unwind', 'beginner', 'gentle', 'take it easy', 'lazy'] },
-  { axis: 'nature', dir: 1, say: 'Nature', words: ['nature', 'scenery', 'scenic', 'views', 'mountain', 'wild', 'reef', 'landscape', 'remote', 'off the grid', 'off-grid', 'wilderness'] },
-  { axis: 'social', dir: 1, say: 'Social', words: ['party', 'nightlife', 'apres', 'après', 'social', 'bar', 'club', 'lively', 'buzz', 'group', 'crowd'] },
-  { axis: 'social', dir: -1, say: 'Social', words: ['quiet', 'peaceful', 'secluded', 'private', 'no crowds', 'away from crowds', 'honeymoon', 'romantic', 'calm'] },
-  { axis: 'ease', dir: 1, say: 'Travel Ease', words: ['direct flight', 'nonstop', 'non-stop', 'short flight', 'easy to get', 'quick trip', 'long weekend', 'close to home', 'no transfer'] },
-  { axis: 'ease', dir: -1, say: 'Travel Ease', words: ['far', 'anywhere in the world', 'happy to fly', 'long haul', 'long-haul', 'expedition'] },
-];
-const TG_NUDGE = 35;
-
-const TG_STARTERS = [
-  'Somewhere with unreal food and no crowds',
-  'Big-mountain skiing, the hardest terrain you have',
-  'Five-star and easy to get to',
-  'A proper trip out with the group',
-  'Warm, remote and completely off the grid',
-];
-
-// One mock request id per call, so the panel footers show provenance the way a
-// real Meridian response would. Deterministic counter — no clock, no randomness.
-let tgReq = 0;
-const tgRequestId = (kind) => `mock-${kind}-${String(++tgReq).padStart(4, '0')}`;
+// The five operations, as the contract routes them.
+const TG_OPS = {
+  operations:   { method: 'GET',  path: '/tripgo/operations' },
+  find:         { method: 'POST', path: '/tripgo/destinations/find' },
+  rank:         { method: 'POST', path: '/tripgo/destinations/rank' },
+  outcomes:     { method: 'POST', path: '/tripgo/outcomes' },
+  preferences:  { method: 'POST', path: '/tripgo/preferences' },
+  eliminations: { method: 'POST', path: '/tripgo/eliminations' },
+};
 
 /* ───────────────────────────────────────────
-   TRIP_GO_API — the whole Meridian surface
+   THE SIX SLIDERS
 
-   Replace the two bodies with fetch('/api/tripgo/...') when Meridian lands.
-   The response shapes below are the contract the UI reads; nothing else in
-   this file knows the mock tables exist.
+   Luxury, Food, Adventure, Nature, Social, Travel Ease — the owner fixed this
+   vocabulary and it is not renamed, extended or trimmed here. The ids are the
+   contract's own dimension names, so a slider goes into the request body with no
+   translation layer in between; the LABELS are what the owner fixed and they are
+   unchanged. The engine turns dimensions into factor weights on its side, which
+   is why `apres` could become four dayparts without this file changing.
    ─────────────────────────────────────────── */
-const TRIP_GO_LATENCY_MS = 380;
+const TG_AXES = [
+  { id: 'luxury',      label: 'Luxury',      icon: '🥂', hint: 'Simple and unfussy → five-star everything' },
+  { id: 'food',        label: 'Food',        icon: '🍽',  hint: 'Fuel for the day → eat like it matters' },
+  { id: 'adventure',   label: 'Adventure',   icon: '🧭', hint: 'Easy days → push the limits' },
+  { id: 'nature',      label: 'Nature',      icon: '🏔',  hint: 'Town is plenty → big wild scenery' },
+  { id: 'social',      label: 'Social',      icon: '🎉', hint: 'Quiet and private → crowds and nightlife' },
+  { id: 'travel_ease', label: 'Travel Ease', icon: '✈️', hint: 'The journey is part of it → get me there fast' },
+];
+const TG_AXIS_LABEL = TG_AXES.reduce((m, a) => { m[a.id] = a.label; return m; }, {});
 
-const TRIP_GO_API = {
-  // rank(preferences) -> Promise<{ requestId, source, basis, considered,
-  //   recommendations: [{ destinationId, name, country, region, type, dates,
-  //                       matchScore, whyRecommended: [string] }],
-  //   ruledOut:        [{ destinationId, name, matchScore, behindBy, reason }] }>
-  rank(preferences) {
-    return new Promise(resolve => setTimeout(() => {
-      const ranked = tgRank(preferences);
-      const leader = ranked[0].dest;
-      resolve({
-        requestId: tgRequestId('rank'),
-        source: 'mock',
-        basis: 'all-round strength adjusted by fit across six preference axes',
-        considered: ranked.length,
-        recommendations: ranked.slice(0, 3).map(r => ({
-          destinationId: r.dest.id,
-          name: r.dest.name,
-          country: r.dest.country,
-          region: r.dest.region,
-          type: r.dest.type,
-          dates: r.dest.dates,
-          matchScore: Math.round(r.score * 10) / 10,
-          whyRecommended: tgWhyOrElse(preferences, r.dest, 3),
-        })),
-        ruledOut: ranked.slice(3, 7).map(r => ({
-          destinationId: r.dest.id,
-          name: r.dest.name,
-          matchScore: Math.round(r.score * 10) / 10,
-          behindBy: Math.round((ranked[0].score - r.score) * 10) / 10,
-          reason: tgWhyNot(preferences, r.dest, leader),
-        })),
-      });
-    }, TRIP_GO_LATENCY_MS));
-  },
+// Slider range. The contract's documented requests use 0..5 floats and the engine
+// INFERS the scale as the largest slider value in the request, reporting that
+// inference back in `stability.scale_basis`. Matching the documented range keeps
+// the request we send and the magnitudes the response quotes in the same units.
+const TG_SLIDER_MIN = 0;
+const TG_SLIDER_MAX = 5;
+const TG_SLIDER_STEP = 0.5;
 
-  // chat({ message, preferences, history }) -> Promise<{ requestId, source,
-  //   reply: [string], preferenceUpdates: {axis: value} | null, detected: [string] }>
-  chat({ message, preferences }) {
-    return new Promise(resolve => setTimeout(() => {
-      const text = String(message || '').toLowerCase();
+/* ───────────────────────────────────────────
+   ATTRIBUTE CHIPS ARE CONSTRAINTS, NOT SCORING INPUTS
 
-      // 1. Which axes did the message move? At most one move per axis, decided
-      // by the longest phrase that matched — so "no crowds" beats the bare
-      // "crowd" in the opposite rule instead of both firing and cancelling out.
-      const updates = {};
-      const detected = [];
-      const winner = {};
-      TG_INTENTS.forEach(rule => {
-        let longest = 0;
-        rule.words.forEach(w => { if (text.indexOf(w) > -1 && w.length > longest) longest = w.length; });
-        if (!longest) return;
-        if (!winner[rule.axis] || longest > winner[rule.axis].longest) winner[rule.axis] = { rule, longest };
-      });
-      Object.keys(winner).forEach(axis => {
-        const rule = winner[axis].rule;
-        const next = tgClamp(preferences[axis] + rule.dir * TG_NUDGE);
-        if (next === preferences[axis]) return; // already pinned at the end of the range
-        updates[axis] = next;
-        detected.push(`${rule.say} ${rule.dir > 0 ? '↑' : '↓'}`);
-      });
-      const changed = Object.keys(updates);
-      const nextPrefs = { ...preferences, ...updates };
+   Live music, outdoor, live dancers are `travel.has_attribute` constraints on the
+   REQUEST, in one of the contract's three kinds: required, excluded, preferred.
+   `preferred` never eliminates — it returns a weight for the ranking step.
 
-      // 2. Did the message name a destination we hold?
-      const named = TG_DESTINATIONS.find(d => {
-        const first = d.name.split(' ')[0].toLowerCase();
-        return text.includes(d.name.toLowerCase()) || (first.length > 3 && text.includes(first));
-      });
+   They are deliberately NOT factors. The platform's own note on the predicate:
+   making them factors "would inflate the weight vector and bias ranking toward
+   whichever attributes happened to be enumerated first — a resort with ten tagged
+   attributes would outrank one with two for reasons that are about the CATALOGUE,
+   not the destination."
+   ─────────────────────────────────────────── */
+const TG_ATTRIBUTES = [
+  { id: 'live_music',   label: 'Live music' },
+  { id: 'live_dancers', label: 'Live dancers' },
+  { id: 'outdoor',      label: 'Outdoor' },
+  { id: 'seated',       label: 'Seated' },
+];
+const TG_KINDS = ['off', 'required', 'preferred', 'excluded'];
+const TG_KIND_LABEL = { off: 'any', required: 'required', preferred: 'preferred', excluded: 'excluded' };
 
-      const before = tgRank(preferences);
-      const after = tgRank(nextPrefs);
-      const top = after[0], second = after[1];
-      const reply = [];
+// The party. Seeded from the contract's own documented request
+// (`data/tripgo/rank.ranked.request.json`) so that in fixture mode the request we
+// build and the response we replay describe the same party. Every weight here is
+// editable; in live mode the party is whatever the user has set.
+const TG_SEED_MEMBERS = [
+  { member_id: 'jason',   display_name: 'Jason',
+    dimension_weights: { luxury: 5.0, food: 5.0, adventure: 2.0, nature: 1.0, social: 3.0, travel_ease: 4.0 },
+    aspirations: [], aspirations_stated_by_member: false },
+  { member_id: 'heather', display_name: 'Heather',
+    dimension_weights: { luxury: 4.0, food: 4.0, adventure: 3.0, nature: 4.0, social: 2.0, travel_ease: 3.0 },
+    aspirations: [], aspirations_stated_by_member: false },
+  { member_id: 'spencer', display_name: 'Spencer',
+    dimension_weights: { luxury: 1.0, food: 2.0, adventure: 5.0, nature: 5.0, social: 1.0, travel_ease: 1.0 },
+    aspirations: ['nature', 'social'], aspirations_stated_by_member: true },
+];
 
-      if (changed.length) {
-        const moves = changed.map(a => `${TG_AXIS_LABEL[a]} ${updates[a] > preferences[a] ? 'up' : 'down'} to ${updates[a]}`);
-        const list = moves.length === 1 ? moves[0]
-          : `${moves.slice(0, -1).join(', ')} and ${moves[moves.length - 1]}`;
-        reply.push(`Got it — I have moved ${list}.`);
-        const held = before[0].dest.id === top.dest.id;
-        const lead = tgWhyOrElse(nextPrefs, top.dest, 1)[0];
-        reply.push(`${top.dest.name} ${held ? 'holds the top spot' : 'takes the top spot'} at ${top.score.toFixed(1)}, ahead of ${second.dest.name} at ${second.score.toFixed(1)}. ${lead}`);
-      }
+// The baseline constraint set, verbatim from the contract's documented request.
+const TG_BASE_CONSTRAINTS = [
+  { constraint_id: 'c-status-published', kind: 'required',
+    predicate_id: 'travel.status_is', label: 'trip must be published',
+    params: { statuses: ['published'] } },
+  { constraint_id: 'c-march-2027-window', kind: 'required',
+    predicate_id: 'travel.date_window_overlaps',
+    label: 'trip must overlap 2027-03-14..2027-03-21',
+    params: { start: '2027-03-14', end: '2027-03-21' } },
+  { constraint_id: 'c-budget', kind: 'required',
+    predicate_id: 'travel.within_budget', label: 'within a 12,000 USD budget',
+    params: { budget_total: 12000, currency: 'USD' } },
+];
 
-      if (named) {
-        const at = after.findIndex(r => r.dest.id === named.id);
-        const row = after[at];
-        reply.push(at === 0
-          ? `${named.name} is your leader right now at ${row.score.toFixed(1)}.`
-          : `On where ${named.name} stands: it is #${at + 1} at ${row.score.toFixed(1)}. ${tgWhyNot(nextPrefs, named, top.dest)}`);
-      }
-
-      if (!reply.length) {
-        reply.push('That one I cannot read yet — this preview only matches on the six preference axes, and nothing in your message mapped onto them.');
-        reply.push('Try me on the kind of luxury, food, adventure, nature, social energy or travel time you want — or just drag a slider, and the ranking updates as you go.');
-      }
-
-      resolve({
-        requestId: tgRequestId('chat'),
-        source: 'mock',
-        reply,
-        preferenceUpdates: changed.length ? updates : null,
-        detected,
-      });
-    }, TRIP_GO_LATENCY_MS + 220));
-  },
-};
-
-/* ═══════════════════════════════════════════
-   TRIP GO — the page
-   ═══════════════════════════════════════════ */
-let tgSeq = 0;
-const tgMsgId = () => `tg${++tgSeq}`;
-
-const TG_GREETING = {
-  id: tgMsgId(),
-  role: 'assistant',
-  paras: [
-    "I'm TRIP GO. Tell me what you actually want out of the trip and I'll rank all 14 of Spencer's destinations against it — and show you what I ruled out, and why.",
-    'The sliders on the right do the same job if you would rather point than type. Preview build: replies and match scores come from mock data in your browser, not a live model.',
+// The two the contract documents as producing the other two states.
+const TG_AMBIGUOUS_SEAPLANE = {
+  constraint_id: 'c-no-seaplane-ambiguous',
+  raw_text: 'dislikes seaplanes',
+  readings: [
+    { scope: 'seaplane_only', description: 'Seaplanes specifically. Helicopters and speedboats are acceptable.' },
+    { scope: 'small_aircraft', description: 'Any small aircraft, including helicopters and Twin Otters.' },
+    { scope: 'motion_sensitivity', description: 'Anything that induces motion sickness, including long speedboat transfers.' },
   ],
 };
+const TG_OPEN_QUESTION_BUDGET = {
+  question_id: 'q-total-budget',
+  question: 'What is the total budget for the party, and does it include flights?',
+  elicitation_class: 'blocking',
+};
+const TG_JAPAN_ONLY = {
+  constraint_id: 'c-japan-only', kind: 'required',
+  predicate_id: 'travel.country_in', label: 'destination must be in Japan',
+  params: { countries: ['Japan'] },
+};
 
-function TripGoMessage({ msg }) {
-  const mine = msg.role === 'user';
+/* ───────────────────────────────────────────
+   TRIP_GO_API — one transport, five operations, no arithmetic.
+
+   In fixture mode a request is answered by REPLAYING a committed contract
+   payload. The rule that picks which one is the contract's own, stated in
+   `apps/ca-tripgo-api/README.md`: ambiguous constraints or open questions produce
+   `elicitation_required`; a country-only constraint produces `infeasible`;
+   otherwise `ranked`. Nothing is computed from the request and no field of a
+   fixture is rewritten — the payload is rendered exactly as committed.
+   ─────────────────────────────────────────── */
+function tgFixtureFor(op, body) {
+  if (op === 'operations') return `${TG_FIXTURES}/operations.json`;
+  if (op === 'find') return `${TG_FIXTURES}/find.response.json`;
+  if (op === 'preferences') return `${TG_FIXTURES}/preferences.response.json`;
+  if (op === 'rank') {
+    const ambiguous = (body.ambiguous_constraints || []).length > 0;
+    const questions = (body.open_questions || []).length > 0;
+    if (ambiguous || questions) return `${TG_FIXTURES}/rank.elicitation_required.json`;
+    const countryOnly = (body.constraints || []).some(c => c.predicate_id === 'travel.country_in');
+    if (countryOnly) return `${TG_FIXTURES}/rank.infeasible.json`;
+    return `${TG_FIXTURES}/rank.ranked.json`;
+  }
+  return null;
+}
+
+const TRIP_GO_API = {
+  baseUrl: TRIP_GO_BASE_URL,
+  isLive() { return Boolean(this.baseUrl); },
+
+  async call(op, body) {
+    const spec = TG_OPS[op];
+    if (!spec) throw new Error(`TRIP GO has no operation ${op} — the contract serves five and chat is not one`);
+    if (!this.isLive()) {
+      const url = tgFixtureFor(op, body || {});
+      if (!url) throw new Error(`no committed fixture for ${op}`);
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(`fixture ${url} — HTTP ${r.status}`);
+      return r.json();
+    }
+    const init = {
+      method: spec.method,
+      headers: { 'x-meridian-tenant': TRIP_GO_TENANT },
+    };
+    if (spec.method === 'POST') {
+      init.headers['content-type'] = 'application/json';
+      init.body = JSON.stringify(body);
+    }
+    const r = await fetch(`${this.baseUrl}${spec.path}`, init);
+    if (!r.ok) throw new Error(`${spec.path} — HTTP ${r.status}`);
+    return r.json();
+  },
+
+  operations() { return this.call('operations', {}); },
+  find(body) { return this.call('find', body); },
+  rank(body) { return this.call('rank', body); },
+  outcomes(body) { return this.call('outcomes', body); },
+  preferences(body) { return this.call('preferences', body); },
+  eliminations(body) { return this.call('eliminations', body); },
+};
+
+/* ───────────────────────────────────────────
+   REQUEST BUILDERS. These assemble contract request bodies from UI state. They
+   compute no scores and no sentences — they only carry what the user set.
+   ─────────────────────────────────────────── */
+function tgAttributeConstraints(chips) {
+  return TG_ATTRIBUTES
+    .filter(a => chips[a.id] && chips[a.id] !== 'off')
+    .map(a => ({
+      constraint_id: `c-attr-${a.id}`,
+      kind: chips[a.id],
+      predicate_id: 'travel.has_attribute',
+      label: `${a.label.toLowerCase()} (${TG_KIND_LABEL[chips[a.id]]})`,
+      params: { attribute: a.id },
+    }));
+}
+
+function tgRankRequest({ members, chips, mode }) {
+  const body = {
+    tenant_id: TRIP_GO_TENANT,
+    decision_id: 'dec-tripgo-0003',
+    candidate_set_id: 'cset-tripgo-0003',
+    recommendation_id: 'rec-tripgo-decide',
+    at: '2026-08-17T00:00:00Z',
+    top_n: 3,
+    members: members.map(m => ({
+      member_id: m.member_id,
+      display_name: m.display_name,
+      dimension_weights: { ...m.dimension_weights },
+      aspirations: m.aspirations || [],
+      aspirations_stated_by_member: Boolean(m.aspirations_stated_by_member),
+    })),
+    constraints: (mode === 'infeasible' ? [TG_JAPAN_ONLY] : TG_BASE_CONSTRAINTS)
+      .concat(tgAttributeConstraints(chips)),
+  };
+  if (mode === 'elicitation') {
+    body.ambiguous_constraints = [TG_AMBIGUOUS_SEAPLANE];
+    body.open_questions = [TG_OPEN_QUESTION_BUDGET];
+  }
+  return body;
+}
+
+function tgPreferenceRequest({ text, dimension, direction, signalIndex }) {
+  return {
+    signal_id: `sig-tripgo-ui-${signalIndex}`,
+    tenant_id: TRIP_GO_TENANT,
+    decision_id: 'dec-tripgo-0003',
+    subject_scope: 'user:jw',
+    dimension,
+    direction,
+    weight: 2.0,
+    // VERBATIM. The typed words are the provenance for the signal; nothing here
+    // parses them, and no client-side model reads them.
+    basis: text,
+    stated_at: '2026-08-17T00:06:00Z',
+    supersedes: null,
+  };
+}
+
+/* ───────────────────────────────────────────
+   RENDER HELPERS. Formatting only — no derivation of meaning.
+   ─────────────────────────────────────────── */
+const tgPct = (v) => (v === null || v === undefined || v !== v) ? '—' : `${(v * 100).toFixed(0)}%`;
+const tgNum = (v, d = 2) => (v === null || v === undefined || v !== v) ? '—' : Number(v).toFixed(d);
+
+function TgStateBadge({ state }) {
+  const copy = {
+    ranked: ['Ranked', 'A top set, its stability, and what would change it'],
+    elicitation_required: ['Elicitation required', 'Not ranked — the request has more than one reading'],
+    infeasible: ['Infeasible', 'Understood, and nothing satisfies it'],
+  }[state] || [state, ''];
   return (
-    <div className={`tg-msg ${mine ? 'user' : ''}`}>
-      <div className="tg-avatar">
-        {mine ? <span aria-hidden="true">🧑</span> : <img src={SPENCER_PHOTO} alt="" />}
-      </div>
-      <div className="tg-bubble">
-        {msg.paras.map((p, i) => <p key={i}>{p}</p>)}
-        {msg.detected && msg.detected.length > 0 && (
-          <div className="tg-tags">{msg.detected.map(d => <span key={d} className="tg-tag">{d}</span>)}</div>
-        )}
-      </div>
+    <div className={`tg-state tg-state-${state}`}>
+      <b>{copy[0]}</b>
+      <span>{copy[1]}</span>
     </div>
   );
 }
 
-function TripGoPage({ bookable, onOpen }) {
-  const [prefs, setPrefs] = useState(TG_DEFAULT_PREFS);
-  const [ranking, setRanking] = useState(null);
-  const [rankingPending, setRankingPending] = useState(true);
-  const [messages, setMessages] = useState([TG_GREETING]);
-  const [draft, setDraft] = useState('');
-  const [thinking, setThinking] = useState(false);
-  const [bumped, setBumped] = useState([]);
-  const logRef = useRef(null);
+/* ───────────────────────────────────────────
+   UNBACKED, RENDERED HONESTLY.
 
-  // Ranking always comes back through the API seam, debounced so dragging a
-  // slider is one call rather than one per pixel. A real endpoint drops in here
-  // with no other change.
+   Only `happy_hour` has data today, so Luxury, Food and Nature are UNBACKED and
+   Social is only partially backed. A user who maxes an unbacked slider and sees
+   nothing move is entitled to know why, and the payload says why: every response
+   carries `dimension_coverage` per member, with the dimension's state, the
+   factors it used, the factors that had no data, and — when unbacked — a `reason`
+   sentence. That sentence is rendered as received. None of it is written here.
+   ─────────────────────────────────────────── */
+function TgCoverage({ coverage }) {
+  if (!coverage || coverage.length === 0) return null;
+  const rank = { unbacked: 0, partially_backed: 1, backed: 2 };
+  const sorted = coverage.slice().sort((a, b) => (rank[a.state] ?? 3) - (rank[b.state] ?? 3));
+  return (
+    <div className="tg-cov">
+      {sorted.map(c => (
+        <div key={c.dimension} className={`tg-cov-row tg-cov-${c.state}`}>
+          <div className="tg-cov-head">
+            <span className="tg-cov-name">{c.label || TG_AXIS_LABEL[c.dimension] || c.dimension}</span>
+            <span className="tg-cov-state">{String(c.state || '').replace(/_/g, ' ')}</span>
+            <span className="tg-cov-w">slider {tgNum(c.slider_weight, 1)}</span>
+          </div>
+          {c.reason && <p className="tg-cov-why">{c.reason}</p>}
+          {!c.reason && c.state === 'partially_backed' && (
+            <p className="tg-cov-why">
+              Measured by {(c.factors_used || []).join(', ')}. No data for {(c.factors_without_data || []).join(', ')}, so
+              only part of this slider reached the ranking.
+            </p>
+          )}
+          {!c.reason && c.state === 'backed' && (c.factors_used || []).length > 0 && (
+            <p className="tg-cov-why">Measured by {(c.factors_used || []).join(', ')}.</p>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ───────────────────────────────────────────
+   THE DISSENT FLAG.
+
+   Per-member satisfaction, the minimum, and — on a breach — the dissenting member
+   and the payload's own reason. A high mean hiding one member's near-zero is the
+   exact failure the floor exists to surface, so the minimum is shown beside the
+   mean rather than behind it. A breach FLAGS and never eliminates: every
+   candidate that survived the filters is still in the list.
+   ─────────────────────────────────────────── */
+function TgSatisfaction({ sat, members }) {
+  if (!sat) return null;
+  const byMember = sat.satisfaction_by_member || {};
+  const name = (id) => (members.find(m => m.member_id === id) || {}).display_name || id;
+  return (
+    <div className={`tg-sat ${sat.floor_breached ? 'breached' : ''}`}>
+      <div className="tg-sat-bars">
+        {Object.keys(byMember).sort().map(id => {
+          const v = byMember[id];
+          const low = sat.floor_threshold !== undefined && v < sat.floor_threshold;
+          return (
+            <div key={id} className={`tg-sat-row ${low ? 'low' : ''}`}>
+              <span className="tg-sat-who">{name(id)}</span>
+              <span className="tg-sat-bar"><i style={{ width: `${Math.max(0, Math.min(1, v)) * 100}%` }} /></span>
+              <span className="tg-sat-val">{tgPct(v)}</span>
+            </div>
+          );
+        })}
+      </div>
+      <div className="tg-sat-stats">
+        <span><b>min</b> {tgPct(sat.min_satisfaction)}</span>
+        <span><b>mean</b> {tgPct(sat.mean_satisfaction)}</span>
+        <span><b>spread</b> {tgPct(sat.dissent_spread)}</span>
+        <span><b>floor</b> {tgPct(sat.floor_threshold)}{sat.floor_threshold_is_unfitted ? ' (unfitted)' : ''}</span>
+      </div>
+      {sat.floor_breached && (
+        <div className="tg-dissent">
+          <div className="tg-dissent-head">⚑ Dissent — {name(sat.dissenting_member_id)}</div>
+          <p>{sat.dissent_reason}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ───────────────────────────────────────────
+   FLIP CONDITIONS — a product feature, not a caveat.
+
+   "X ranks first; add 10 points to Nature and Y takes the lead." The payload
+   composes that sentence itself (`FlipCondition.statement`) and it is rendered
+   verbatim. An EMPTY list is a real result and says so with its denominator: the
+   top set held across every perturbation tested. There is no `winner` field
+   anywhere in the payload and none is invented here — the answer is a top SET.
+   ─────────────────────────────────────────── */
+function TgStability({ stability }) {
+  if (!stability) return null;
+  const flips = stability.flip_conditions || [];
+  return (
+    <div className="tg-stab">
+      <div className="tg-stab-head">
+        <span className={`tg-stab-class tg-stab-${stability.stability}`}>{stability.stability}</span>
+        <span className="tg-stab-say">{stability.presentation}</span>
+      </div>
+      {flips.length > 0 ? (
+        <ul className="tg-flips">
+          {flips.map((f, i) => <li key={i}>{f.statement}</li>)}
+        </ul>
+      ) : (
+        <p className="tg-stab-none">
+          No single-point change to any slider moved the lead across {stability.perturbations_tested} perturbations
+          tested.
+        </p>
+      )}
+      <p className="tg-stab-meta">
+        Perturbation {tgNum(stability.absolute_magnitude, 2)} ({tgPct(stability.magnitude_fraction_of_scale)} of a scale
+        of {tgNum(stability.scale, 1)}){stability.magnitude_is_unfitted ? ', magnitude UNFITTED' : ''}. {stability.scale_basis}
+      </p>
+      <p className="tg-stab-meta">{stability.method}</p>
+    </div>
+  );
+}
+
+/* ───────────────────────────────────────────
+   STATE 1 — RANKED
+   ─────────────────────────────────────────── */
+function TgRanked({ payload, members, memberId, onOpen, registryIds }) {
+  const topSet = payload.top_set || [];
+  const scores = (payload.recommendation || {}).scores || {};
+  const satByCandidate = {};
+  (payload.group_satisfaction || []).forEach(s => { satByCandidate[s.candidate_id] = s; });
+  // Every floor breach in the payload, whether or not the candidate is in the top
+  // set. A breach FLAGS and never eliminates, so it must be visible even when the
+  // candidate did not make the shown set — that is the whole point of the floor.
+  const breachedIds = payload.floor_breached_candidate_ids || [];
+  const breached = breachedIds.map(id => satByCandidate[id]).filter(Boolean);
+  const explanations = (payload.explanations_by_member || {})[memberId] || [];
+  const explByCandidate = {};
+  explanations.forEach(e => { explByCandidate[e.candidate_id] = e; });
+  const coverage = (explanations[0] || {}).dimension_coverage || [];
+
+  return (
+    <div className="tg-result">
+      <TgStateBadge state="ranked" />
+      <TgStability stability={payload.stability} />
+
+      <div className="tg-cards">
+        {topSet.map((cid, i) => {
+          const expl = explByCandidate[cid] || {};
+          const sat = satByCandidate[cid];
+          const behind = (expl.why_not_ranked_higher || [])[0];
+          return (
+            <div key={cid} className={`tg-rec ${i === 0 ? 'top' : ''}`}>
+              <div className="tg-rec-top">
+                <div className="tg-rec-id">
+                  <span className="tg-rank">{i + 1}</span>
+                  <span className="tg-rec-name">{cid}</span>
+                  <div className="tg-rec-meta">
+                    in the top set{sat && sat.floor_breached ? ' · dissent flagged' : ''}
+                  </div>
+                </div>
+                <div className="tg-rec-score">
+                  <div className="tg-score-val">{tgNum(scores[cid], 2)}</div>
+                  <div className="tg-score-lbl">score</div>
+                </div>
+              </div>
+
+              {expl.daypart_note && (
+                <blockquote className="tg-note">
+                  {expl.daypart_note}
+                  <cite>{expl.daypart_note_source}</cite>
+                </blockquote>
+              )}
+
+              {(expl.why_selected || []).filter(f => f.defined && f.contribution > 0).length > 0 && (
+                <ul className="tg-why">
+                  {(expl.why_selected || [])
+                    .filter(f => f.defined && f.contribution > 0)
+                    .sort((a, b) => b.contribution - a.contribution)
+                    .map(f => (
+                      <li key={f.factor_id}>
+                        <span>{f.factor_id}</span>
+                        <span className="tg-why-num">
+                          similarity {tgNum(f.similarity, 2)} × weight {tgNum(f.weight, 1)} = {tgNum(f.contribution, 2)}
+                        </span>
+                      </li>
+                    ))}
+                </ul>
+              )}
+
+              {behind && (
+                <p className="tg-behind">
+                  Behind {behind.ahead_candidate_id} by {tgNum(behind.score_delta, 3)}.
+                </p>
+              )}
+
+              <TgSatisfaction sat={sat} members={members} />
+
+              {registryIds.has(cid) && (
+                <div className="tg-rec-foot">
+                  <button className="tg-open" onClick={() => onOpen(cid)}>Open the trip page →</button>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {breached.length > 0 && (
+        <div className="tg-sub">
+          <h4>Satisfaction floor — flagged, not removed</h4>
+          <p className="tg-floor-note">
+            These candidates survived every filter and are still in the running. One member scores below the floor
+            under their OWN weights, so the group can accept the trade-off knowingly — a silent removal would take
+            that choice away. A breach outside the top set is shown for the same reason: a high mean hiding one
+            member's near-zero is exactly what this surfaces.
+          </p>
+          {breached.map(sat => (
+            <div key={sat.candidate_id} className="tg-floor">
+              <div className="tg-floor-head">{sat.candidate_id}</div>
+              <TgSatisfaction sat={sat} members={members} />
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div className="tg-sub">
+        <h4>What measured your sliders, and what did not</h4>
+        <TgCoverage coverage={coverage} />
+      </div>
+
+      {(payload.unfitted_constants || []).length > 0 && (
+        <div className="tg-sub">
+          <h4>Unfitted constants this answer leans on</h4>
+          <ul className="tg-consts">
+            {payload.unfitted_constants.map(c => (
+              <li key={c.name}>
+                <b>{c.name}</b> = {String(c.value)} — {c.what_it_does}
+                <span className="tg-const-note">{c.note_says}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <p className="tg-src">
+        Every factor value is confidence tier {payload.worst_value_confidence_tier} — analyst constructs with no
+        external referent, never to be presented as fact.
+      </p>
+    </div>
+  );
+}
+
+/* ───────────────────────────────────────────
+   STATE 2 — ELICITATION REQUIRED
+
+   A real answer, not an empty list: the request has more than one reading and
+   they remove different options. Rendered as the prompt it is, with each option's
+   own consequence — "removes 2 options, including 1 you would otherwise rank
+   highly" — which is the platform's conversational surface and is composed in the
+   payload, not here. No scores are shown because the payload carries none.
+   ─────────────────────────────────────────── */
+function TgElicitation({ payload }) {
+  const e = payload.elicitation || {};
+  return (
+    <div className="tg-result">
+      <TgStateBadge state="elicitation_required" />
+
+      {(e.prompts || []).map(p => (
+        <div key={p.prompt_id} className="tg-prompt">
+          <div className="tg-prompt-q">{p.question}</div>
+          <div className="tg-prompt-opts">
+            {(p.options || []).map(o => (
+              <div key={o.scope} className="tg-opt">
+                <div className="tg-opt-head">
+                  <b>{o.scope.replace(/_/g, ' ')}</b>
+                  <span className="tg-opt-cost">{o.consequence}</span>
+                </div>
+                <p>{o.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+
+      {(e.blocking_questions || []).length > 0 && (
+        <div className="tg-sub">
+          <h4>Blocking questions</h4>
+          {e.blocking_questions.map(q => (
+            <div key={q.question_id} className="tg-q">
+              <div className="tg-q-text">{q.question}</div>
+              <p className="tg-q-why">{q.why_it_matters}</p>
+              {q.assumption_if_unanswered && (
+                <p className="tg-q-assume">{q.assumption_if_unanswered}</p>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
+      <p className="tg-src">
+        No ranking is shown because the response carries none. Answering the question above is what produces one.
+      </p>
+    </div>
+  );
+}
+
+/* ───────────────────────────────────────────
+   STATE 3 — INFEASIBLE
+
+   We know what was asked and nothing satisfies it. The binding constraints and
+   what each removed come from the payload; the eliminations carry their own
+   `basis` string and it is rendered verbatim.
+   ─────────────────────────────────────────── */
+function TgInfeasible({ payload }) {
+  const expl = payload.explanation || {};
+  return (
+    <div className="tg-result">
+      <TgStateBadge state="infeasible" />
+
+      <div className="tg-sub">
+        <h4>What ruled everything out</h4>
+        {(payload.binding_constraints || []).map(c => (
+          <div key={c.constraint_id} className="tg-bind">
+            <div className="tg-bind-head">
+              <b>{c.label}</b>
+              <span className="tg-bind-kind">{c.kind}</span>
+            </div>
+            <p>Removed {(c.eliminated_candidate_ids || []).length} of the candidate set.</p>
+          </div>
+        ))}
+      </div>
+
+      {(expl.why_alternatives_eliminated || []).length > 0 && (
+        <div className="tg-sub">
+          <h4>Every elimination, with its basis</h4>
+          <ul className="tg-elims">
+            {expl.why_alternatives_eliminated.map(x => (
+              <li key={x.elimination_id}>
+                <b>{x.candidate_id}</b> <span>{x.basis}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <p className="tg-src">
+        An auditable no. Nothing was silently dropped and no near-miss was promoted to fill the gap.
+      </p>
+    </div>
+  );
+}
+
+/* ───────────────────────────────────────────
+   THE PAGE
+   ─────────────────────────────────────────── */
+function TripGoPage({ bookable, onOpen }) {
+  const [members, setMembers] = useState(TG_SEED_MEMBERS);
+  const [memberId, setMemberId] = useState(TG_SEED_MEMBERS[0].member_id);
+  const [chips, setChips] = useState({});
+  const [mode, setMode] = useState('ranked');
+  const [payload, setPayload] = useState(null);
+  const [pending, setPending] = useState(true);
+  const [error, setError] = useState(null);
+  const [ops, setOps] = useState(null);
+  const [log, setLog] = useState([]);
+  const [draft, setDraft] = useState('');
+  const [noteDim, setNoteDim] = useState('social');
+  const [noteDir, setNoteDir] = useState('more');
+  const [sending, setSending] = useState(false);
+  const [showRequest, setShowRequest] = useState(false);
+
+  const registryIds = new Set((bookable || []).map(t => t.id));
+  const request = tgRankRequest({ members, chips, mode });
+
+  // Introspection: assert the surface we built against is the surface served.
   useEffect(() => {
     let live = true;
-    setRankingPending(true);
-    const t = setTimeout(() => {
-      TRIP_GO_API.rank(prefs).then(res => { if (live) { setRanking(res); setRankingPending(false); } });
-    }, 200);
-    return () => { live = false; clearTimeout(t); };
-  }, [prefs]);
+    TRIP_GO_API.operations()
+      .then(r => { if (live) setOps(r); })
+      .catch(() => { if (live) setOps(null); });
+    return () => { live = false; };
+  }, []);
 
-  // Keep the newest message in view without yanking the whole page around.
+  // Ranking. Debounced so dragging a slider is one call, not one per pixel.
   useEffect(() => {
-    const el = logRef.current;
-    if (el) el.scrollTop = el.scrollHeight;
-  }, [messages, thinking]);
+    let live = true;
+    setPending(true);
+    const t = setTimeout(() => {
+      TRIP_GO_API.rank(request)
+        .then(r => { if (live) { setPayload(r); setError(null); setPending(false); } })
+        .catch(err => { if (live) { setError(String(err.message || err)); setPending(false); } });
+    }, 220);
+    return () => { live = false; clearTimeout(t); };
+  }, [JSON.stringify(request)]);
 
-  const send = (raw) => {
-    const body = String(raw || '').trim();
-    if (!body || thinking) return;
-    const history = messages.map(m => ({ role: m.role, text: m.paras.join(' ') }));
-    setMessages(ms => [...ms, { id: tgMsgId(), role: 'user', paras: [body] }]);
-    setDraft('');
-    setThinking(true);
-    TRIP_GO_API.chat({ message: body, preferences: prefs, history }).then(res => {
-      setThinking(false);
-      setMessages(ms => [...ms, { id: tgMsgId(), role: 'assistant', paras: res.reply, detected: res.detected }]);
-      if (res.preferenceUpdates) {
-        setPrefs(p => ({ ...p, ...res.preferenceUpdates }));
-        // Flash the sliders the reply moved, so the link between the two panels
-        // is visible rather than something you have to notice.
-        const moved = Object.keys(res.preferenceUpdates);
-        setBumped(moved);
-        setTimeout(() => setBumped(b => (b === moved ? [] : b)), 1000);
-      }
+  const setWeight = (dim, value) => {
+    setMembers(ms => ms.map(m => m.member_id === memberId
+      ? { ...m, dimension_weights: { ...m.dimension_weights, [dim]: value } }
+      : m));
+  };
+
+  const cycleChip = (id) => {
+    setChips(c => {
+      const cur = c[id] || 'off';
+      return { ...c, [id]: TG_KINDS[(TG_KINDS.indexOf(cur) + 1) % TG_KINDS.length] };
     });
   };
 
-  const onKeyDown = (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(draft); }
+  // A typed note is a PreferenceSignal, not a command. It is POSTed to
+  // /tripgo/preferences with the words carried verbatim in `basis`, and the
+  // stored record comes back and is shown. Nothing here parses the text.
+  const sendNote = () => {
+    const text = draft.trim();
+    if (!text || sending) return;
+    setSending(true);
+    const body = tgPreferenceRequest({
+      text, dimension: noteDim, direction: noteDir, signalIndex: log.length + 1,
+    });
+    TRIP_GO_API.preferences(body)
+      .then(r => {
+        setLog(l => l.concat([{ kind: 'signal', request: body, response: r }]));
+        setDraft('');
+      })
+      .catch(err => setLog(l => l.concat([{ kind: 'error', text: String(err.message || err) }])))
+      .then(() => setSending(false));
   };
 
-  const recs = ranking ? ranking.recommendations : [];
-  const nots = ranking ? ranking.ruledOut : [];
-  const published = new Set(bookable.map(t => t.id));
+  const current = members.find(m => m.member_id === memberId) || members[0];
+  const state = payload && payload.state;
 
   return (
-    <div className="tg">
-      <div className="sh">
-        <h2>🧭 TRIP GO</h2>
-        <p>Say what matters and it ranks every destination against it — with the reasoning, and the near misses.</p>
+    <div className="tg-page">
+      <div className="tg-head">
+        <img src={SPENCER_PHOTO} alt="" className="tg-head-photo" />
+        <div>
+          <h1>TRIP GO</h1>
+          <p>
+            The TRIP GO Decision OS, rendered. Every score, reason and flag on this page arrives in a response
+            payload — nothing is computed in your browser.
+          </p>
+        </div>
+      </div>
+
+      <div className={`tg-mode ${TRIP_GO_API.isLive() ? 'live' : ''}`}>
+        {TRIP_GO_API.isLive() ? (
+          <p><b>Live.</b> Requests go to the TRIP GO service through the gateway.</p>
+        ) : (
+          <p>
+            <b>Contract replay.</b> No TRIP GO endpoint is deployed yet, so requests are built from your sliders and
+            chips — you can read the exact body below — and answered by replaying the committed contract fixtures in{' '}
+            <code>data/tripgo/</code>. <b>Moving a slider therefore changes nothing on this page</b>: the reply is a
+            recording, not a computation. Setting <code>TRIP_GO_BASE_URL</code> is the only change needed to make these
+            same requests real.
+          </p>
+        )}
+        {ops && (
+          <p className="tg-ops">
+            Surface served: {(ops.operations || []).join(', ')}. <b>chat:</b> {ops.chat}
+          </p>
+        )}
       </div>
 
       <div className="tg-layout">
-        {/* ── chat ── */}
-        <div className="tg-card tg-a-chat">
+        {/* ---- sliders, per member ---- */}
+        <div className="tg-card tg-a-prefs">
           <div className="tg-card-head">
             <div className="tg-card-head-txt">
-              <div className="tg-card-title">Trip concierge</div>
-              <div className="tg-card-sub">Describe the trip you want, in your own words</div>
+              <div className="tg-card-title">Six sliders, per member</div>
+              <div className="tg-card-sub">
+                Each member is scored under their OWN weights. Averaging them first would hide the dissent the floor
+                exists to catch.
+              </div>
             </div>
-            <span className="tg-badge">Preview · mock replies</span>
           </div>
 
-          <div className="tg-log" ref={logRef} role="log" aria-live="polite" aria-label="Conversation">
-            {messages.map(m => <TripGoMessage key={m.id} msg={m} />)}
-            {thinking && (
-              <div className="tg-msg">
-                <div className="tg-avatar"><img src={SPENCER_PHOTO} alt="" /></div>
-                <div className="tg-bubble">
-                  <span className="tg-dots" aria-label="Thinking"><i /><i /><i /></span>
+          <div className="tg-members">
+            {members.map(m => (
+              <button
+                key={m.member_id}
+                className={`tg-member ${m.member_id === memberId ? 'on' : ''}`}
+                onClick={() => setMemberId(m.member_id)}
+              >
+                {m.display_name}
+              </button>
+            ))}
+          </div>
+
+          <div className="tg-prefs">
+            {TG_AXES.map(a => (
+              <div key={a.id} className="tg-pref">
+                <div className="tg-pref-top">
+                  <span className="tg-pref-name">{a.icon} {a.label}</span>
+                  <span className="tg-pref-val">{tgNum(current.dimension_weights[a.id], 1)}</span>
                 </div>
+                <input
+                  type="range" className="tg-slider"
+                  min={TG_SLIDER_MIN} max={TG_SLIDER_MAX} step={TG_SLIDER_STEP}
+                  value={current.dimension_weights[a.id]}
+                  aria-label={`${a.label} for ${current.display_name}`}
+                  onChange={e => setWeight(a.id, parseFloat(e.target.value))}
+                />
+                <div className="tg-pref-hint">{a.hint}</div>
               </div>
+            ))}
+          </div>
+
+          <div className="tg-attrs">
+            <div className="tg-attrs-lbl">Attributes — constraints, not scores</div>
+            {TG_ATTRIBUTES.map(a => {
+              const kind = chips[a.id] || 'off';
+              return (
+                <button key={a.id} className={`tg-chip tg-chip-${kind}`} onClick={() => cycleChip(a.id)}>
+                  {a.label}<span>{TG_KIND_LABEL[kind]}</span>
+                </button>
+              );
+            })}
+            <p className="tg-attrs-note">
+              These become <code>travel.has_attribute</code> constraints on the request — required, preferred or
+              excluded. They are never scoring inputs: a destination with ten tagged attributes must not outrank one
+              with two for reasons that are about the catalogue rather than the place.
+            </p>
+          </div>
+
+          <div className="tg-modes">
+            <div className="tg-attrs-lbl">Ask a question with a different answer</div>
+            {[
+              ['ranked', 'Rankable'],
+              ['elicitation', 'Ambiguous'],
+              ['infeasible', 'Japan only'],
+            ].map(([m, label]) => (
+              <button key={m} className={`tg-chip ${mode === m ? 'tg-chip-required' : ''}`} onClick={() => setMode(m)}>
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div className="tg-prefs-foot">
+            <button className="tg-link" onClick={() => setShowRequest(s => !s)}>
+              {showRequest ? 'Hide' : 'Show'} the request body
+            </button>
+          </div>
+          {showRequest && <pre className="tg-req">{JSON.stringify(request, null, 2)}</pre>}
+        </div>
+
+        {/* ---- the answer ---- */}
+        <div className="tg-card tg-a-recs">
+          <div className="tg-card-head">
+            <div className="tg-card-head-txt">
+              <div className="tg-card-title">The answer</div>
+              <div className="tg-card-sub">One of three states. Only one of them carries scores.</div>
+            </div>
+          </div>
+          <div className={`tg-body ${pending ? 'loading' : ''}`}>
+            {error && <div className="tg-err">Could not reach TRIP GO: {error}</div>}
+            {!error && !payload && <p className="tg-soon">Asking TRIP GO…</p>}
+            {!error && payload && state === 'ranked' && (
+              <TgRanked payload={payload} members={members} memberId={memberId} onOpen={onOpen} registryIds={registryIds} />
+            )}
+            {!error && payload && state === 'elicitation_required' && <TgElicitation payload={payload} />}
+            {!error && payload && state === 'infeasible' && <TgInfeasible payload={payload} />}
+            {!error && payload && !['ranked', 'elicitation_required', 'infeasible'].includes(state) && (
+              <div className="tg-err">Unrecognised response state: {String(state)}</div>
             )}
           </div>
+        </div>
 
-          <div className="tg-starters">
-            <span className="tg-starters-lbl">Try one of these</span>
-            {TG_STARTERS.map(s => (
-              <button key={s} className="tg-chip" onClick={() => send(s)} disabled={thinking}>{s}</button>
+        {/* ---- stated preferences ---- */}
+        <div className="tg-card tg-a-note">
+          <div className="tg-card-head">
+            <div className="tg-card-head-txt">
+              <div className="tg-card-title">Say it in your own words</div>
+              <div className="tg-card-sub">
+                Recorded as a preference signal with your words as its basis. Nothing here parses what you type — the
+                sliders are the structured input and this is the provenance.
+              </div>
+            </div>
+          </div>
+
+          <div className="tg-body">
+            {log.length === 0 && <p className="tg-soon">No preference signals recorded yet.</p>}
+            {log.map((entry, i) => (
+              entry.kind === 'error' ? (
+                <div key={i} className="tg-err">{entry.text}</div>
+              ) : (
+                <div key={i} className="tg-signal">
+                  <div className="tg-signal-head">
+                    <b>{entry.response.preference_signal.dimension}</b>
+                    <span>{entry.response.preference_signal.direction}</span>
+                    <span className="tg-signal-new">
+                      {entry.response.created ? 'recorded' : 'already recorded — returned unchanged'}
+                    </span>
+                  </div>
+                  <p className="tg-signal-basis">“{entry.response.preference_signal.basis}”</p>
+                  <p className="tg-signal-meta">
+                    {entry.response.history_for_scope.length} signal(s) for {entry.response.preference_signal.subject_scope}.
+                    Signals supersede, never overwrite, so drift stays visible.
+                  </p>
+                </div>
+              )
             ))}
           </div>
 
           <div className="tg-composer">
             <textarea
-              className="tg-input" rows="1" value={draft} placeholder="Describe your ideal trip…"
-              aria-label="Message TRIP GO"
-              onChange={e => setDraft(e.target.value)} onKeyDown={onKeyDown} />
-            <button className="btn tg-send" onClick={() => send(draft)} disabled={thinking || !draft.trim()}>Send</button>
-          </div>
-        </div>
-
-        {/* ── preferences ── */}
-        <div className="tg-card tg-a-prefs">
-          <div className="tg-card-head">
-            <div className="tg-card-head-txt">
-              <div className="tg-card-title">Trip preferences</div>
-              <div className="tg-card-sub">Dial in the trip you want</div>
+              className="tg-input" rows="2" value={draft}
+              placeholder="e.g. après mattered more than value on the trip call"
+              onChange={e => setDraft(e.target.value)}
+              onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendNote(); } }}
+            />
+            <div className="tg-composer-ctl">
+              <select className="tg-sel" value={noteDim} onChange={e => setNoteDim(e.target.value)} aria-label="Dimension">
+                {TG_AXES.map(a => <option key={a.id} value={a.id}>{a.label}</option>)}
+              </select>
+              <select className="tg-sel" value={noteDir} onChange={e => setNoteDir(e.target.value)} aria-label="Direction">
+                <option value="more">more</option>
+                <option value="less">less</option>
+              </select>
+              <button className="btn tg-send" disabled={!draft.trim() || sending} onClick={() => sendNote()}>
+                Record
+              </button>
             </div>
-          </div>
-          <div className="tg-prefs">
-            {TG_AXES.map(a => (
-              <div key={a.id} className={`tg-pref ${bumped.indexOf(a.id) > -1 ? 'bumped' : ''}`}>
-                <div className="tg-pref-top">
-                  <span className="tg-pref-name"><span aria-hidden="true">{a.icon}</span>{a.label}</span>
-                  <span className="tg-pref-val">{prefs[a.id]}</span>
-                </div>
-                <input
-                  className="tg-slider" type="range" min="0" max="100" step="1" value={prefs[a.id]}
-                  aria-label={a.label} aria-valuetext={`${a.label} ${prefs[a.id]} of 100`}
-                  onChange={e => setPrefs(p => ({ ...p, [a.id]: Number(e.target.value) }))} />
-                <div className="tg-pref-hint">{a.hint}</div>
-              </div>
-            ))}
-          </div>
-          <div className="tg-prefs-foot">
-            <span className="tg-foot-note">Move a slider and the ranking re-scores straight away.</span>
-            <button className="tg-link" onClick={() => setPrefs(TG_DEFAULT_PREFS)}>Reset all</button>
-          </div>
-        </div>
-
-        {/* ── recommendations ── */}
-        <div className="tg-card tg-a-recs">
-          <div className="tg-card-head">
-            <div className="tg-card-head-txt">
-              <div className="tg-card-title">Your matches</div>
-              <div className="tg-card-sub">Ranked against your preferences</div>
-            </div>
-            {rankingPending && <span className="tg-badge">Scoring…</span>}
-          </div>
-          <div className={`tg-body ${rankingPending ? 'loading' : ''}`}>
-            {!ranking && <div className="rest-info"><p>Scoring the catalogue…</p></div>}
-            {recs.map((r, i) => (
-              <div key={r.destinationId} className={`tg-rec ${i === 0 ? 'top' : ''}`}>
-                <div className="tg-rec-top">
-                  <div className="tg-rec-id">
-                    <span className="tg-rank">{i + 1}</span>
-                    <span className="tg-rec-name">{r.name}</span>
-                    <div className="tg-rec-meta">{r.region} · {r.country} · {r.dates}</div>
-                  </div>
-                  <div className="tg-rec-score">
-                    <div className="tg-score-val">{r.matchScore.toFixed(1)}</div>
-                    <div className="tg-score-lbl">match</div>
-                  </div>
-                </div>
-                <div className="tg-meter"><div className="tg-meter-fill" style={{ width: `${r.matchScore}%` }} /></div>
-                <ul className="tg-why">
-                  {r.whyRecommended.map((w, j) => <li key={j}>{w}</li>)}
-                </ul>
-                <div className="tg-rec-foot">
-                  {published.has(r.destinationId)
-                    ? <button className="tg-open" onClick={() => onOpen(r.destinationId)}>Open the trip page →</button>
-                    : <span className="tg-soon">Trip page not published yet</span>}
-                </div>
-              </div>
-            ))}
-          </div>
-          {ranking && (
-            <div className="tg-src">
-              {ranking.considered} destinations scored · {ranking.basis} · {ranking.source} response {ranking.requestId}
-            </div>
-          )}
-        </div>
-
-        {/* ── why not ── */}
-        <div className="tg-card tg-a-nots">
-          <div className="tg-card-head">
-            <div className="tg-card-head-txt">
-              <div className="tg-card-title">Why not?</div>
-              <div className="tg-card-sub">The next best, and what cost them the spot</div>
-            </div>
-          </div>
-          <div className={`tg-body ${rankingPending ? 'loading' : ''}`}>
-            {!ranking && <div className="rest-info"><p>Working out the near misses…</p></div>}
-            {nots.map(n => (
-              <div key={n.destinationId} className="tg-not">
-                <div className="tg-not-id">
-                  <div className="tg-not-name">{n.name}</div>
-                  <div className="tg-not-why">{n.reason}</div>
-                </div>
-                <div className="tg-not-score">
-                  <b>{n.matchScore.toFixed(1)}</b>
-                  {n.behindBy > 0 ? `−${n.behindBy.toFixed(1)} vs #1` : 'level with #1'}
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </div>

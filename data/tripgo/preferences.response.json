@@ -1,0 +1,29 @@
+{
+  "created": true,
+  "history_for_scope": [
+    {
+      "basis": "stated in the trip call: apres mattered more than value",
+      "decision_id": "dec-tripgo-0001",
+      "dimension": "apres",
+      "direction": "more",
+      "signal_id": "sig-tripgo-0001",
+      "stated_at": "2026-08-17T00:06:00Z",
+      "subject_scope": "user:jw",
+      "supersedes": null,
+      "tenant_id": "sandriver",
+      "weight": 2.0
+    }
+  ],
+  "preference_signal": {
+    "basis": "stated in the trip call: apres mattered more than value",
+    "decision_id": "dec-tripgo-0001",
+    "dimension": "apres",
+    "direction": "more",
+    "signal_id": "sig-tripgo-0001",
+    "stated_at": "2026-08-17T00:06:00Z",
+    "subject_scope": "user:jw",
+    "supersedes": null,
+    "tenant_id": "sandriver",
+    "weight": 2.0
+  }
+}

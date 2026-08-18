@@ -1,0 +1,169 @@
+{
+  "candidate_set": {
+    "at": "2026-08-17T00:00:00Z",
+    "candidate_ids": [
+      "chamonix-2027",
+      "courchevel-2027",
+      "kitz-2027",
+      "lech-2027",
+      "stanton-2027",
+      "valdisere-2027",
+      "verbier-2027",
+      "zermatt-2027"
+    ],
+    "candidate_set_id": "cset-tripgo-0001",
+    "decision_id": "dec-tripgo-0001",
+    "tenant_id": "sandriver"
+  },
+  "eliminations": [
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-status-published': trip must be published",
+      "candidate_id": "borabora-2027",
+      "decision_id": "dec-tripgo-0001",
+      "elimination_id": "elim:dec-tripgo-0001:c-status-published:borabora-2027",
+      "recommendation_id": null,
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-status-published': trip must be published",
+      "candidate_id": "fiji-2027",
+      "decision_id": "dec-tripgo-0001",
+      "elimination_id": "elim:dec-tripgo-0001:c-status-published:fiji-2027",
+      "recommendation_id": null,
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-status-published': trip must be published",
+      "candidate_id": "maldives-2027",
+      "decision_id": "dec-tripgo-0001",
+      "elimination_id": "elim:dec-tripgo-0001:c-status-published:maldives-2027",
+      "recommendation_id": null,
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-status-published': trip must be published",
+      "candidate_id": "seychelles-2027",
+      "decision_id": "dec-tripgo-0001",
+      "elimination_id": "elim:dec-tripgo-0001:c-status-published:seychelles-2027",
+      "recommendation_id": null,
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-status-published': trip must be published",
+      "candidate_id": "zanzibar-2027",
+      "decision_id": "dec-tripgo-0001",
+      "elimination_id": "elim:dec-tripgo-0001:c-status-published:zanzibar-2027",
+      "recommendation_id": null,
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+      "candidate_id": "altabadia-2026",
+      "decision_id": "dec-tripgo-0001",
+      "elimination_id": "elim:dec-tripgo-0001:c-march-2027-window:altabadia-2026",
+      "recommendation_id": null,
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+      "candidate_id": "fiji-2027",
+      "decision_id": "dec-tripgo-0001",
+      "elimination_id": "elim:dec-tripgo-0001:c-march-2027-window:fiji-2027",
+      "recommendation_id": null,
+      "tenant_id": "sandriver"
+    },
+    {
+      "agent": "constraint",
+      "at": "2026-08-17T00:00:00Z",
+      "basis": "required constraint 'c-march-2027-window': trip must overlap 2027-03-14..2027-03-21",
+      "candidate_id": "seychelles-2027",
+      "decision_id": "dec-tripgo-0001",
+      "elimination_id": "elim:dec-tripgo-0001:c-march-2027-window:seychelles-2027",
+      "recommendation_id": null,
+      "tenant_id": "sandriver"
+    }
+  ],
+  "infeasible": false,
+  "preferred_weights": [
+    {
+      "factor_id": "happy_hour",
+      "weight": 1.0
+    },
+    {
+      "factor_id": "happy_hour",
+      "weight": 0.5
+    }
+  ],
+  "unverified": {
+    "altabadia-2026": [
+      "c-no-seaplane",
+      "c-budget"
+    ],
+    "borabora-2027": [
+      "c-no-seaplane",
+      "c-budget"
+    ],
+    "chamonix-2027": [
+      "c-no-seaplane",
+      "c-budget"
+    ],
+    "courchevel-2027": [
+      "c-no-seaplane",
+      "c-budget"
+    ],
+    "fiji-2027": [
+      "c-no-seaplane",
+      "c-budget"
+    ],
+    "kitz-2027": [
+      "c-no-seaplane",
+      "c-budget"
+    ],
+    "lech-2027": [
+      "c-no-seaplane",
+      "c-budget"
+    ],
+    "maldives-2027": [
+      "c-no-seaplane",
+      "c-budget"
+    ],
+    "seychelles-2027": [
+      "c-no-seaplane",
+      "c-budget"
+    ],
+    "stanton-2027": [
+      "c-no-seaplane",
+      "c-budget"
+    ],
+    "valdisere-2027": [
+      "c-no-seaplane",
+      "c-budget"
+    ],
+    "verbier-2027": [
+      "c-no-seaplane",
+      "c-budget"
+    ],
+    "zanzibar-2027": [
+      "c-no-seaplane",
+      "c-budget"
+    ],
+    "zermatt-2027": [
+      "c-no-seaplane",
+      "c-budget"
+    ]
+  }
+}
